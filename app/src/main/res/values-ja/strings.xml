@@ -2,14 +2,19 @@
 <resources>
     <string name="app_name">DuctFlow</string>
     <string name="widget_name">DuctFlow 負荷サマリー</string>
-    <string name="widget_description">有効な冷暖房BTU、CFM、目標静圧を表示します。</string>
+    <string name="widget_description">稼働中の住居の冷暖房BTU、CFM、静圧目標を表示します。</string>
     <string name="widget_loading">HVACテレメトリを読み込み中…</string>
-    <string name="shortcut_add_room_short">+ 部屋の負荷</string>
-    <string name="shortcut_add_room_long">部屋の熱ブロックを追加</string>
-    <string name="shortcut_ductulator_short">ダクトレーターダイヤル</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">冷房</string>
+    <string name="widget_heating_upper">暖房</string>
+    <string name="widget_airflow_upper">風量</string>
+
+    <string name="shortcut_add_room_short">+ 部屋負荷</string>
+    <string name="shortcut_add_room_long">部屋の熱負荷ブロックを追加</string>
+    <string name="shortcut_ductulator_short">ダクトレーター</string>
     <string name="shortcut_ductulator_long">等摩擦ダクトレーターを開く</string>
 
-    <string name="studio_mode_floor">フロア</string>
+    <string name="studio_mode_floor">フロアスタジオ</string>
     <string name="studio_mode_ductulator">ダクトレーター</string>
     <string name="studio_mode_schedule">スケジュール</string>
 
@@ -17,7 +22,7 @@
     <string name="action_ai_scan">AIスキャン</string>
     <string name="action_export_csv">CSVエクスポート</string>
     <string name="action_export_pdf">許可証PDF</string>
-    <string name="action_share_text">テキスト共有</string>
+    <string name="action_share_text">テキストを共有</string>
     <string name="action_import_json">JSONインポート</string>
     <string name="action_export_json">JSONエクスポート</string>
     <string name="action_reset_view">ズームリセット</string>
@@ -26,22 +31,114 @@
     <string name="action_save">保存</string>
     <string name="action_cancel">キャンセル</string>
     <string name="action_delete">削除</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_done">完了</string>
+    <string name="action_retry">再試行</string>
+    <string name="action_unlock_pro">Proをアンロック</string>
     <string name="action_restore_purchases">購入を復元</string>
     <string name="action_sync_now">クラウド同期</string>
+    <string name="action_google_sign_in">Googleサインイン</string>
+    <string name="action_sign_out">サインアウト</string>
+    <string name="action_privacy_policy">プライバシーポリシー</string>
 
     <string name="label_cooling_btu">冷房</string>
     <string name="label_heating_btu">暖房</string>
     <string name="label_total_cfm">風量</string>
     <string name="label_static_pressure">静圧</string>
-    <string name="label_tonnage">トン数</string>
-    <string name="label_rooms">部屋</string>
+    <string name="label_tonnage">冷凍能力</string>
+    <string name="label_rooms">部屋数</string>
     <string name="label_pro_badge">PRO</string>
-    <string name="label_free_badge">無料</string>
+    <string name="label_free_badge">FREE</string>
 
-    <string name="empty_rooms_title">熱ブロックがありません</string>
-    <string name="empty_rooms_body">最初の部屋を追加するか、図面をスキャンしてManual J負荷とManual Dダクトを計算します。</string>
+    <string name="ribbon_fallback_project">DuctFlow CAD</string>
+    <string name="ribbon_fallback_zone">オフラインスタジオ</string>
 
-    <string name="paywall_title">DuctFlow Pro Studio</string>
-    <string name="paywall_subtitle">AI図面スキャン、許可証PDF、複数住宅アーカイブ、クラウド同期を解除します。</string>
-    <string name="settings_title">設定 &amp; 同期</string>
+    <string name="floor_loading">サーマルCADスタジオを読み込み中…</string>
+    <string name="floor_error_title">住居ブロックを読み込めません</string>
+    <string name="empty_rooms_title">熱負荷ブロックがありません</string>
+    <string name="empty_rooms_body">最初の部屋を追加するか、平面図の写真をスキャンしてManual JのBTU負荷とManual Dの分岐ダクトを計算します。</string>
+    <string name="pill_cool">冷房</string>
+    <string name="pill_heat">暖房</string>
+    <string name="pill_supply">給気</string>
+    <string name="pill_branch">分岐</string>
+    <string name="pill_regs">吹出口</string>
+
+    <string name="room_editor_title">部屋の外殻</string>
+    <string name="room_field_name">部屋 / ゾーン名</string>
+    <string name="room_field_area">床面積 (sq ft)</string>
+    <string name="room_field_ceiling">天井高 (ft)</string>
+    <string name="room_field_ext_wall">外壁面積 (sq ft)</string>
+    <string name="room_field_window">窓面積 (sq ft)</string>
+    <string name="room_field_wall_r">壁R値</string>
+    <string name="room_field_ceiling_r">天井R値</string>
+    <string name="room_field_shgc">窓SHGC</string>
+    <string name="room_field_occupants">居住人数</string>
+    <string name="room_field_watts">内部発熱 (W)</string>
+    <string name="room_window_exposure">主要な窓の方位</string>
+    <string name="room_dedicated_return">専用還気ダクト</string>
+    <string name="room_error_empty_name">部屋またはゾーン名を入力してください。</string>
+    <string name="room_error_invalid_area">有効な床面積を入力してください (&gt; 0 sq ft)。</string>
+
+    <string name="duct_dial_cfm">ダイヤルCFM</string>
+    <string name="duct_dial_friction">ダイヤル摩擦</string>
+    <string name="duct_airflow_rate">風量</string>
+    <string name="duct_friction_loss_rate">摩擦損失率</string>
+    <string name="duct_trunk_limits_title">メイン幹ダクトの騒音制限</string>
+    <string name="duct_trunk_limits_trunk">幹ダクトしきい値: &lt;= 900 FPM最適</string>
+    <string name="duct_trunk_limits_branch">分岐ダクトしきい値: &lt;= 750 FPM最適</string>
+    <string name="duct_rect_depth">矩形幹ダクトの深さ</string>
+    <string name="duct_exact_round">正確な丸ダクト</string>
+    <string name="duct_std_sheet_metal">標準板金</string>
+    <string name="duct_rect_equivalent">矩形相当</string>
+    <string name="duct_actual_friction">実摩擦</string>
+    <string name="duct_acoustic_rating">音響評価</string>
+    <string name="duct_main_trunk_chip">メイン幹ダクト (%1$d CFM)</string>
+
+    <string name="schedule_loading">住居の負荷スケジュールを読み込み中…</string>
+    <string name="schedule_exports_title">製造 &amp; 許可証エクスポート</string>
+    <string name="schedule_trunk_sizing_title">メイン幹ダクト &amp; プレナムのサイジング</string>
+    <string name="schedule_equipment_matrix_title">2ステージ vs インバーターヒートポンプマトリックス</string>
+    <string name="schedule_equipment_upgrade_hint">Proにアップグレードして、2ステージ可変速およびインバーター変調の段階曲線を比較します。</string>
+
+    <string name="ai_sheet_title">AI図面 &amp; 窓スケジュールスキャナー</string>
+    <string name="ai_sheet_subtitle">権限不要のAndroidフォトピッカー経由でFirebase AI Logic (gemini-2.5-flash)を使用し、部屋の面積、ガラスSHGC、R値、および調整のヒントを抽出します。</string>
+    <string name="ai_pick_floorplan">平面図を選択</string>
+    <string name="ai_sample_scan">サンプルスキャン</string>
+    <string name="ai_extracting">部屋の熱負荷ブロックを抽出中…</string>
+    <string name="ai_import_rooms">%1$d個の部屋ブロックをインポート</string>
+
+    <string name="paywall_title">DuctFlow Pro スタジオ</string>
+    <string name="paywall_subtitle">AI図面スキャン、ブランド入り許可証PDF、複数ハウスのアーカイブ、およびクラウド見積もり同期のロックを解除します。</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash 平面図 &amp; 窓スケジュール写真スキャン</string>
+    <string name="paywall_benefit_pdf">施主および建築確認申請向け Manual J/D PDFレポート</string>
+    <string name="paywall_benefit_archive">無制限の複数ハウス案件アーカイブ &amp; 2ステージ/インバーターマトリックス</string>
+    <string name="paywall_benefit_sync">複数端末間での見積もり・施工業者向けクラウド同期</string>
+    <string name="paywall_pending_purchase">Google Playでの購入確認待ちです。確認が取れ次第、Proのロックが自動的に解除されます。</string>
+    <string name="paywall_debug_title">デバッグ / Proプレビューテスト</string>
+    <string name="paywall_debug_subtitle">QA評価用にPro権限をオフラインでシミュレート</string>
+    <string name="paywall_auto_renew_terms">Google Play定期購入の設定で期間終了の少なくとも24時間前までにキャンセルしない限り、サブスクリプションは自動更新されます。</string>
+
+    <string name="settings_title">スタジオ設定 &amp; 同期</string>
+    <string name="settings_climate_targets">気候ゾーン &amp; 設計目標</string>
+    <string name="settings_target_static_wc">目標静圧: %1$s in. w.g.</string>
+    <string name="settings_appearance_units">外観 &amp; 単位</string>
+    <string name="settings_dynamic_color_title">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_subtitle">Android 12以降の壁紙アクセントを使用</string>
+    <string name="settings_metric_title">メートル法テレメトリ (kW / L/s)</string>
+    <string name="settings_metric_subtitle">米国の単位と並行してリボンの負荷をkWおよびL/sで表示</string>
+    <string name="settings_debug_title">デバッグ / Proプレビューテスト</string>
+    <string name="settings_debug_subtitle">すべてのPro CAD機能をオフラインでプレビュー (%1$s)</string>
+    <string name="settings_cloud_sync_title">オプションのクラウド見積もり同期</string>
+    <string name="settings_cloud_signed_in">サインイン済み: %1$s</string>
+    <string name="settings_cloud_tenant_hint">オプションのGoogleサインイン (テナント %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">オフラインプレビューモード (コアCADスタジオは100%オフラインで動作します)</string>
+    <string name="settings_no_browser_toast">プライバシーポリシーのリンクを開くブラウザアプリが見つかりません。</string>
+
+    <string name="archive_title">住居案件アーカイブ</string>
+    <string name="archive_create_pro">新しい住居案件を作成</string>
+    <string name="archive_create_free">新しい住居案件を作成 (Pro 複数ハウスアーカイブ)</string>
+    <string name="archive_field_name">住居名</string>
+    <string name="archive_field_address">現場住所 (任意)</string>
+    <string name="archive_btn_create">案件を作成</string>
+    <string name="archive_btn_unlock">複数案件のロックを解除</string>
 </resources>

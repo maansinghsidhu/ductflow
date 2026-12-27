@@ -2,14 +2,19 @@
 <resources>
     <string name="app_name">DuctFlow</string>
     <string name="widget_name">Riepilogo Carico DuctFlow</string>
-    <string name="widget_description">Mostra BTU di riscaldamento/raffreddamento attivi, CFM e pressione statica target.</string>
+    <string name="widget_description">Mostra BTU di riscaldamento/raffreddamento della residenza attiva, CFM e pressione statica target.</string>
     <string name="widget_loading">Caricamento telemetria HVAC…</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">RAFFREDDAMENTO</string>
+    <string name="widget_heating_upper">RISCALDAMENTO</string>
+    <string name="widget_airflow_upper">PORTATA ARIA</string>
+
     <string name="shortcut_add_room_short">+ Carico Stanza</string>
     <string name="shortcut_add_room_long">Aggiungi Blocco Termico Stanza</string>
     <string name="shortcut_ductulator_short">Dial Ductulator</string>
-    <string name="shortcut_ductulator_long">Apri Ductulator ad Atrito Costante</string>
+    <string name="shortcut_ductulator_long">Apri Ductulator a Attrito Uguale</string>
 
-    <string name="studio_mode_floor">Pianta</string>
+    <string name="studio_mode_floor">Studio Pianta</string>
     <string name="studio_mode_ductulator">Ductulator</string>
     <string name="studio_mode_schedule">Programma</string>
 
@@ -20,28 +25,120 @@
     <string name="action_share_text">Condividi Testo</string>
     <string name="action_import_json">Importa JSON</string>
     <string name="action_export_json">Esporta JSON</string>
-    <string name="action_reset_view">Ripristina Zoom</string>
+    <string name="action_reset_view">Reimposta Zoom</string>
     <string name="action_settings">Impostazioni</string>
     <string name="action_upgrade_pro">Passa a Pro</string>
     <string name="action_save">Salva</string>
     <string name="action_cancel">Annulla</string>
     <string name="action_delete">Elimina</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_done">Fatto</string>
+    <string name="action_retry">Riprova</string>
+    <string name="action_unlock_pro">Sblocca Pro</string>
     <string name="action_restore_purchases">Ripristina Acquisti</string>
-    <string name="action_sync_now">Sincronizza</string>
+    <string name="action_sync_now">Sincronizza Cloud</string>
+    <string name="action_google_sign_in">Accedi con Google</string>
+    <string name="action_sign_out">Disconnettiti</string>
+    <string name="action_privacy_policy">Informativa sulla Privacy</string>
 
     <string name="label_cooling_btu">Raffreddamento</string>
     <string name="label_heating_btu">Riscaldamento</string>
-    <string name="label_total_cfm">Portata Aria</string>
+    <string name="label_total_cfm">Portata d\'aria</string>
     <string name="label_static_pressure">Statica</string>
     <string name="label_tonnage">Tonnellaggio</string>
     <string name="label_rooms">Stanze</string>
     <string name="label_pro_badge">PRO</string>
     <string name="label_free_badge">GRATIS</string>
 
-    <string name="empty_rooms_title">Nessun Blocco Termico</string>
-    <string name="empty_rooms_body">Aggiungi la tua prima stanza o scansiona una planimetria per calcolare i carichi Manual J e condotti Manual D.</string>
+    <string name="ribbon_fallback_project">CAD DuctFlow</string>
+    <string name="ribbon_fallback_zone">Studio Offline</string>
 
-    <string name="paywall_title">DuctFlow Pro Studio</string>
-    <string name="paywall_subtitle">Sblocca scansione IA di piante, PDF per permessi, archivio multi-casa e sync cloud.</string>
-    <string name="settings_title">Impostazioni &amp; Sincronizzazione</string>
+    <string name="floor_loading">Caricamento studio CAD termico…</string>
+    <string name="floor_error_title">Impossibile caricare i blocchi della residenza</string>
+    <string name="empty_rooms_title">Nessun Blocco Termico</string>
+    <string name="empty_rooms_body">Aggiungi la tua prima stanza o scansiona la foto di una pianta per calcolare i carichi BTU Manual J e i condotti Manual D.</string>
+    <string name="pill_cool">Freddo</string>
+    <string name="pill_heat">Caldo</string>
+    <string name="pill_supply">Mandata</string>
+    <string name="pill_branch">Diram.</string>
+    <string name="pill_regs">Regs</string>
+
+    <string name="room_editor_title">Involucro Stanza</string>
+    <string name="room_field_name">Nome Stanza / Zona</string>
+    <string name="room_field_area">Superficie Pavimento (sq ft)</string>
+    <string name="room_field_ceiling">Soffitto (ft)</string>
+    <string name="room_field_ext_wall">Parete Est. (sq ft)</string>
+    <string name="room_field_window">Finestra (sq ft)</string>
+    <string name="room_field_wall_r">Valore R Parete</string>
+    <string name="room_field_ceiling_r">Valore R Soffitto</string>
+    <string name="room_field_shgc">SHGC Finestra</string>
+    <string name="room_field_occupants">Occupanti</string>
+    <string name="room_field_watts">Watt Interni</string>
+    <string name="room_window_exposure">Esposizione Dominante Finestra</string>
+    <string name="room_dedicated_return">Condotto di Ritorno Dedicato</string>
+    <string name="room_error_empty_name">Inserisci il nome di una stanza o zona.</string>
+    <string name="room_error_invalid_area">Inserisci una superficie valida (&gt; 0 sq ft).</string>
+
+    <string name="duct_dial_cfm">CFM Quadrante</string>
+    <string name="duct_dial_friction">Attrito Quadrante</string>
+    <string name="duct_airflow_rate">Tasso di Portata d\'Aria</string>
+    <string name="duct_friction_loss_rate">Tasso di Perdita per Attrito</string>
+    <string name="duct_trunk_limits_title">Limiti Acustici Tronco Principale</string>
+    <string name="duct_trunk_limits_trunk">Soglia tronco: &lt;= 900 FPM ottimale</string>
+    <string name="duct_trunk_limits_branch">Soglia diramazione: &lt;= 750 FPM ottimale</string>
+    <string name="duct_rect_depth">Profondità Tronco Rettangolare</string>
+    <string name="duct_exact_round">Tondo Esatto</string>
+    <string name="duct_std_sheet_metal">Lamiera Standard</string>
+    <string name="duct_rect_equivalent">Rettangolare Equivalente</string>
+    <string name="duct_actual_friction">Attrito Effettivo</string>
+    <string name="duct_acoustic_rating">Classificazione Acustica</string>
+    <string name="duct_main_trunk_chip">Tronco Principale (%1$d CFM)</string>
+
+    <string name="schedule_loading">Caricamento programma carichi residenza…</string>
+    <string name="schedule_exports_title">Esportazioni di Fabbricazione e Permessi</string>
+    <string name="schedule_trunk_sizing_title">Dimensionamento Tronco e Plenum</string>
+    <string name="schedule_equipment_matrix_title">Matrice Pompa di Calore 2 Stadi vs Inverter</string>
+    <string name="schedule_equipment_upgrade_hint">Aggiorna a Pro per confrontare le curve di modulazione a 2 stadi e velocità variabile Inverter.</string>
+
+    <string name="ai_sheet_title">Scanner IA Piante e Programma Finestre</string>
+    <string name="ai_sheet_subtitle">Usa Firebase AI Logic (gemini-2.5-flash) tramite selettore foto Android senza permessi per estrarre aree, SHGC, valori R e consigli.</string>
+    <string name="ai_pick_floorplan">Scegli Pianta</string>
+    <string name="ai_sample_scan">Scansione di Esempio</string>
+    <string name="ai_extracting">Estrazione blocchi termici stanze…</string>
+    <string name="ai_import_rooms">Importa %1$d Blocchi Stanza</string>
+
+    <string name="paywall_title">Studio DuctFlow Pro</string>
+    <string name="paywall_subtitle">Sblocca scansione IA di piante, PDF di permesso con marchio, archivio multi-casa e sincronizzazione cloud.</string>
+    <string name="paywall_benefit_ai">Scansione fotografica di piante e finestre con Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_pdf">Rapporto PDF Manual J/D professionale per proprietario e comune</string>
+    <string name="paywall_benefit_archive">Archivio lavori illimitato e matrice 2 stadi/inverter</string>
+    <string name="paywall_benefit_sync">Sincronizzazione cloud multi-dispositivo da estimatore a installatore</string>
+    <string name="paywall_pending_purchase">Il tuo acquisto Google Play è in attesa di conferma. Pro si sblocca automaticamente.</string>
+    <string name="paywall_debug_title">Debug / Test Anteprima Pro</string>
+    <string name="paywall_debug_subtitle">Simula diritti Pro offline per valutazione QA</string>
+    <string name="paywall_auto_renew_terms">Gli abbonamenti si rinnovano automaticamente se non annullati almeno 24 ore prima su Google Play.</string>
+
+    <string name="settings_title">Impostazioni Studio e Sincronizzazione</string>
+    <string name="settings_climate_targets">Zona Climatica e Obiettivi di Progetto</string>
+    <string name="settings_target_static_wc">Pressione Statica Target: %1$s in. w.g.</string>
+    <string name="settings_appearance_units">Aspetto e Unità</string>
+    <string name="settings_dynamic_color_title">Colore Dinamico Material You</string>
+    <string name="settings_dynamic_color_subtitle">Usa accenti sfondo Android 12+</string>
+    <string name="settings_metric_title">Telemetria Metrica (kW / L/s)</string>
+    <string name="settings_metric_subtitle">Mostra carichi in kW e L/s oltre alle unità US</string>
+    <string name="settings_debug_title">Debug / Test Anteprima Pro</string>
+    <string name="settings_debug_subtitle">Anteprima funzioni CAD Pro offline (%1$s)</string>
+    <string name="settings_cloud_sync_title">Sincronizzazione Cloud Opzionale</string>
+    <string name="settings_cloud_signed_in">Accesso effettuato: %1$s</string>
+    <string name="settings_cloud_tenant_hint">Google Sign-In Opzionale (Tenant %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">Modalità Anteprima Offline (lo studio CAD funziona al 100% offline)</string>
+    <string name="settings_no_browser_toast">Nessun browser trovato per il link sulla privacy.</string>
+
+    <string name="archive_title">Archivio Lavori Residenziali</string>
+    <string name="archive_create_pro">Crea Nuovo Lavoro Residenziale</string>
+    <string name="archive_create_free">Crea Nuovo Lavoro (Archivio Pro Multi-Casa)</string>
+    <string name="archive_field_name">Nome Residenza</string>
+    <string name="archive_field_address">Indirizzo Cantiere (Opzionale)</string>
+    <string name="archive_btn_create">Crea Lavoro</string>
+    <string name="archive_btn_unlock">Sblocca Multi-Lavoro</string>
 </resources>

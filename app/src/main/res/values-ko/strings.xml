@@ -2,15 +2,20 @@
 <resources>
     <string name="app_name">DuctFlow</string>
     <string name="widget_name">DuctFlow 부하 요약</string>
-    <string name="widget_description">활성 냉난방 BTU, CFM 및 정압 목표를 표시합니다.</string>
-    <string name="widget_loading">HVAC 원격 측정 로딩 중…</string>
-    <string name="shortcut_add_room_short">+ 방 부하</string>
-    <string name="shortcut_add_room_long">방 열 차단 블록 추가</string>
-    <string name="shortcut_ductulator_short">덕레이터 다이얼</string>
-    <string name="shortcut_ductulator_long">동일 마찰 덕레이터 열기</string>
+    <string name="widget_description">활성 주거지의 냉난방 BTU, CFM 및 정압 목표를 표시합니다.</string>
+    <string name="widget_loading">HVAC 원격 측정 로드 중…</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">냉방</string>
+    <string name="widget_heating_upper">난방</string>
+    <string name="widget_airflow_upper">풍량</string>
 
-    <string name="studio_mode_floor">도면</string>
-    <string name="studio_mode_ductulator">덕레이터</string>
+    <string name="shortcut_add_room_short">+ 방 부하</string>
+    <string name="shortcut_add_room_long">방 열부하 블록 추가</string>
+    <string name="shortcut_ductulator_short">덕터레이터</string>
+    <string name="shortcut_ductulator_long">동일 마찰 덕터레이터 열기</string>
+
+    <string name="studio_mode_floor">도면 스튜디오</string>
+    <string name="studio_mode_ductulator">덕터레이터</string>
     <string name="studio_mode_schedule">일정</string>
 
     <string name="action_add_room">방 추가</string>
@@ -22,26 +27,118 @@
     <string name="action_export_json">JSON 내보내기</string>
     <string name="action_reset_view">확대/축소 초기화</string>
     <string name="action_settings">설정</string>
-    <string name="action_upgrade_pro">Pro 업그레이드</string>
+    <string name="action_upgrade_pro">Pro로 업그레이드</string>
     <string name="action_save">저장</string>
     <string name="action_cancel">취소</string>
     <string name="action_delete">삭제</string>
+    <string name="action_close">닫기</string>
+    <string name="action_done">완료</string>
+    <string name="action_retry">다시 시도</string>
+    <string name="action_unlock_pro">Pro 잠금 해제</string>
     <string name="action_restore_purchases">구매 복원</string>
     <string name="action_sync_now">클라우드 동기화</string>
+    <string name="action_google_sign_in">Google 로그인</string>
+    <string name="action_sign_out">로그아웃</string>
+    <string name="action_privacy_policy">개인정보 처리방침</string>
 
     <string name="label_cooling_btu">냉방</string>
     <string name="label_heating_btu">난방</string>
     <string name="label_total_cfm">풍량</string>
     <string name="label_static_pressure">정압</string>
-    <string name="label_tonnage">톤수</string>
+    <string name="label_tonnage">냉동 톤수</string>
     <string name="label_rooms">방</string>
     <string name="label_pro_badge">PRO</string>
-    <string name="label_free_badge">무료</string>
+    <string name="label_free_badge">FREE</string>
 
-    <string name="empty_rooms_title">열 블록이 없습니다</string>
-    <string name="empty_rooms_body">첫 번째 방을 추가하거나 도면 사진을 스캔하여 Manual J 부하와 Manual D 덕트를 계산하세요.</string>
+    <string name="ribbon_fallback_project">DuctFlow CAD</string>
+    <string name="ribbon_fallback_zone">오프라인 스튜디오</string>
 
-    <string name="paywall_title">DuctFlow Pro Studio</string>
-    <string name="paywall_subtitle">AI 도면 스캔, 허가증 PDF, 다중 주택 아카이브 및 클라우드 동기화를 잠금 해제하세요.</string>
-    <string name="settings_title">설정 &amp; 동기화</string>
+    <string name="floor_loading">써멀 CAD 스튜디오 로드 중…</string>
+    <string name="floor_error_title">주거지 블록을 로드할 수 없습니다</string>
+    <string name="empty_rooms_title">열부하 블록이 없습니다</string>
+    <string name="empty_rooms_body">첫 번째 방을 추가하거나 평면도 사진을 스캔하여 Manual J BTU 부하 및 Manual D 분기 덕트를 계산하세요.</string>
+    <string name="pill_cool">냉방</string>
+    <string name="pill_heat">난방</string>
+    <string name="pill_supply">급기</string>
+    <string name="pill_branch">분기</string>
+    <string name="pill_regs">디퓨저</string>
+
+    <string name="room_editor_title">방 외피</string>
+    <string name="room_field_name">방 / 존 이름</string>
+    <string name="room_field_area">바닥 면적 (sq ft)</string>
+    <string name="room_field_ceiling">천장 높이 (ft)</string>
+    <string name="room_field_ext_wall">외벽 면적 (sq ft)</string>
+    <string name="room_field_window">창문 면적 (sq ft)</string>
+    <string name="room_field_wall_r">벽 R-값</string>
+    <string name="room_field_ceiling_r">천장 R-값</string>
+    <string name="room_field_shgc">창문 SHGC</string>
+    <string name="room_field_occupants">거주 인원</string>
+    <string name="room_field_watts">내부 발열 (W)</string>
+    <string name="room_window_exposure">주요 창문 향</string>
+    <string name="room_dedicated_return">전용 환기 덕트</string>
+    <string name="room_error_empty_name">방 또는 존 이름을 입력하세요.</string>
+    <string name="room_error_invalid_area">유효한 바닥 면적을 입력하세요 (&gt; 0 sq ft).</string>
+
+    <string name="duct_dial_cfm">다이얼 CFM</string>
+    <string name="duct_dial_friction">다이얼 마찰</string>
+    <string name="duct_airflow_rate">풍량</string>
+    <string name="duct_friction_loss_rate">마찰 손실률</string>
+    <string name="duct_trunk_limits_title">메인 트렁크 소음 제한</string>
+    <string name="duct_trunk_limits_trunk">트렁크 임계값: &lt;= 900 FPM 최적</string>
+    <string name="duct_trunk_limits_branch">분기 임계값: &lt;= 750 FPM 최적</string>
+    <string name="duct_rect_depth">사각 트렁크 깊이</string>
+    <string name="duct_exact_round">정밀 원형</string>
+    <string name="duct_std_sheet_metal">표준 판금</string>
+    <string name="duct_rect_equivalent">사각 환산</string>
+    <string name="duct_actual_friction">실제 마찰</string>
+    <string name="duct_acoustic_rating">음향 등급</string>
+    <string name="duct_main_trunk_chip">메인 트렁크 (%1$d CFM)</string>
+
+    <string name="schedule_loading">주거지 부하 일정 로드 중…</string>
+    <string name="schedule_exports_title">제작 &amp; 허가증 내보내기</string>
+    <string name="schedule_trunk_sizing_title">메인 트렁크 &amp; 플레넘 사이징</string>
+    <string name="schedule_equipment_matrix_title">2스테이지 vs 인버터 히트펌프 매트릭스</string>
+    <string name="schedule_equipment_upgrade_hint">Pro로 업그레이드하여 2스테이지 가변속 및 인버터 변조 곡선을 비교하세요.</string>
+
+    <string name="ai_sheet_title">AI 도면 &amp; 창문 일정 스캐너</string>
+    <string name="ai_sheet_subtitle">권한이 필요 없는 안드로이드 포토 피커를 통해 Firebase AI Logic (gemini-2.5-flash)을 사용하여 방 면적, 유리 SHGC, R-값 및 밸런싱 팁을 추출합니다.</string>
+    <string name="ai_pick_floorplan">평면도 선택</string>
+    <string name="ai_sample_scan">샘플 스캔</string>
+    <string name="ai_extracting">방 열부하 블록 추출 중…</string>
+    <string name="ai_import_rooms">%1$d개의 방 블록 가져오기</string>
+
+    <string name="paywall_title">DuctFlow Pro 스튜디오</string>
+    <string name="paywall_subtitle">AI 도면 스캔, 브랜드 허가증 PDF, 다중 주택 아카이브 및 클라우드 견적 동기화 잠금을 해제하세요.</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash 평면도 &amp; 창문 일정 사진 스캔</string>
+    <string name="paywall_benefit_pdf">건축주 및 인허가 관청 제출용 Manual J/D PDF 보고서</string>
+    <string name="paywall_benefit_archive">무제한 다중 주택 작업 아카이브 &amp; 2스테이지/인버터 매트릭스</string>
+    <string name="paywall_benefit_sync">견적가와 시공사 간의 멀티 디바이스 클라우드 동기화</string>
+    <string name="paywall_pending_purchase">Google Play 구매 확인 대기 중입니다. 확인이 완료되면 Pro가 자동으로 잠금 해제됩니다.</string>
+    <string name="paywall_debug_title">디버그 / Pro 미리보기 테스트</string>
+    <string name="paywall_debug_subtitle">QA 평가를 위해 오프라인에서 Pro 권한 시뮬레이션</string>
+    <string name="paywall_auto_renew_terms">Google Play 정기 결제 설정에서 기간 종료 최소 24시간 전에 취소하지 않으면 구독이 자동으로 갱신됩니다.</string>
+
+    <string name="settings_title">스튜디오 설정 &amp; 동기화</string>
+    <string name="settings_climate_targets">기후 존 &amp; 설계 목표</string>
+    <string name="settings_target_static_wc">목표 정압: %1$s in. w.g.</string>
+    <string name="settings_appearance_units">외관 &amp; 단위</string>
+    <string name="settings_dynamic_color_title">Material You 다이내믹 컬러</string>
+    <string name="settings_dynamic_color_subtitle">Android 12+ 월페이퍼 악센트 사용</string>
+    <string name="settings_metric_title">미터법 원격 측정 (kW / L/s)</string>
+    <string name="settings_metric_subtitle">미국 단위와 함께 리본 부하를 kW 및 L/s로 표시</string>
+    <string name="settings_debug_title">디버그 / Pro 미리보기 테스트</string>
+    <string name="settings_debug_subtitle">오프라인에서 모든 Pro CAD 기능 미리보기 (%1$s)</string>
+    <string name="settings_cloud_sync_title">선택적 클라우드 견적 동기화</string>
+    <string name="settings_cloud_signed_in">로그인됨: %1$s</string>
+    <string name="settings_cloud_tenant_hint">선택적 Google 로그인 (테넌트 %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">오프라인 미리보기 모드 (코어 CAD 스튜디오는 100% 오프라인으로 작동합니다)</string>
+    <string name="settings_no_browser_toast">개인정보 처리방침 링크를 열 브라우저 앱을 찾을 수 없습니다.</string>
+
+    <string name="archive_title">주거지 작업 아카이브</string>
+    <string name="archive_create_pro">새 주거지 작업 만들기</string>
+    <string name="archive_create_free">새 주거지 작업 만들기 (Pro 다중 주택 아카이브)</string>
+    <string name="archive_field_name">주거지 이름</string>
+    <string name="archive_field_address">시공 현장 주소 (선택 사항)</string>
+    <string name="archive_btn_create">작업 만들기</string>
+    <string name="archive_btn_unlock">다중 작업 잠금 해제</string>
 </resources>

@@ -2,46 +2,143 @@
 <resources>
     <string name="app_name">DuctFlow</string>
     <string name="widget_name">DuctFlow लोड सारांश</string>
-    <string name="widget_description">सक्रिय हीटिंग/कूलिंग BTU, CFM और स्थिर दबाव लक्ष्य दिखाता है।</string>
+    <string name="widget_description">सक्रिय निवास हीटिंग/कूलिंग BTU, CFM, और स्टेटिक प्रेशर लक्ष्य दिखाता है।</string>
     <string name="widget_loading">HVAC टेलीमेट्री लोड हो रही है…</string>
-    <string name="shortcut_add_room_short">+ कमरा लोड</string>
-    <string name="shortcut_add_room_long">कमरा थर्मल ब्लॉक जोड़ें</string>
-    <string name="shortcut_ductulator_short">डक्ट्यूulator डायल</string>
-    <string name="shortcut_ductulator_long">समान घर्षण डक्ट्यूulator खोलें</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">कूलिंग</string>
+    <string name="widget_heating_upper">हीटिंग</string>
+    <string name="widget_airflow_upper">एयरफ्लो</string>
 
-    <string name="studio_mode_floor">फ्लोर</string>
-    <string name="studio_mode_ductulator">डक्ट्यूulator</string>
-    <string name="studio_mode_schedule">अनुसूची</string>
+    <string name="shortcut_add_room_short">+ रूम लोड</string>
+    <string name="shortcut_add_room_long">रूम थर्मल ब्लॉक जोड़ें</string>
+    <string name="shortcut_ductulator_short">डक्ट्यूलेटर डायल</string>
+    <string name="shortcut_ductulator_long">समान-घर्षण डक्ट्यूलेटर खोलें</string>
 
-    <string name="action_add_room">कमरा जोड़ें</string>
+    <string name="studio_mode_floor">फ्लोर स्टूडियो</string>
+    <string name="studio_mode_ductulator">डक्ट्यूलेटर</string>
+    <string name="studio_mode_schedule">शेड्यूल</string>
+
+    <string name="action_add_room">रूम जोड़ें</string>
     <string name="action_ai_scan">AI स्कैन</string>
-    <string name="action_export_csv">CSV निर्यात</string>
+    <string name="action_export_csv">CSV निर्यात करें</string>
     <string name="action_export_pdf">परमिट PDF</string>
     <string name="action_share_text">टेक्स्ट साझा करें</string>
-    <string name="action_import_json">JSON आयात</string>
-    <string name="action_export_json">JSON निर्यात</string>
+    <string name="action_import_json">JSON आयात करें</string>
+    <string name="action_export_json">JSON निर्यात करें</string>
     <string name="action_reset_view">ज़ूम रीसेट करें</string>
     <string name="action_settings">सेटिंग्स</string>
-    <string name="action_upgrade_pro">प्रो अपग्रेड</string>
+    <string name="action_upgrade_pro">प्रो अपग्रेड करें</string>
     <string name="action_save">सहेजें</string>
     <string name="action_cancel">रद्द करें</string>
     <string name="action_delete">हटाएं</string>
-    <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
-    <string name="action_sync_now">सिंक करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_done">हो गया</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+    <string name="action_unlock_pro">प्रो अनलॉक करें</string>
+    <string name="action_restore_purchases">खरीद पुनर्स्थापित करें</string>
+    <string name="action_sync_now">क्लाउड सिंक</string>
+    <string name="action_google_sign_in">गूगल साइन-इन</string>
+    <string name="action_sign_out">साइन आउट</string>
+    <string name="action_privacy_policy">गोपनीयता नीति</string>
 
     <string name="label_cooling_btu">कूलिंग</string>
     <string name="label_heating_btu">हीटिंग</string>
-    <string name="label_total_cfm">वायु प्रवाह</string>
-    <string name="label_static_pressure">स्थिर</string>
-    <string name="label_tonnage">टनटेज</string>
-    <string name="label_rooms">कमरे</string>
+    <string name="label_total_cfm">एयरफ्लो</string>
+    <string name="label_static_pressure">स्टेटिक</string>
+    <string name="label_tonnage">टननेज</string>
+    <string name="label_rooms">रूम्स</string>
     <string name="label_pro_badge">PRO</string>
-    <string name="label_free_badge">मुफ्त</string>
+    <string name="label_free_badge">FREE</string>
 
-    <string name="empty_rooms_title">कोई थर्मल ब्लॉक नहीं</string>
-    <string name="empty_rooms_body">Manual J लोड और Manual D डक्ट की गणना के लिए अपना पहला कमरा जोड़ें या फ़्लोрप्लान स्कैन करें।</string>
+    <string name="ribbon_fallback_project">DuctFlow CAD</string>
+    <string name="ribbon_fallback_zone">ऑफ़लाइन स्टूडियो</string>
 
-    <string name="paywall_title">DuctFlow Pro Studio</string>
-    <string name="paywall_subtitle">AI ब्लूप्रिंट स्कैन, परमिट PDF, मल्टी-हाउस arşiv और क्लाउड सिंक अनलॉक करें।</string>
-    <string name="settings_title">सेटिंग्स और सिंक</string>
+    <string name="floor_loading">थर्मल CAD स्टूडियो लोड हो रहा है…</string>
+    <string name="floor_error_title">निवास ब्लॉक लोड करने में असमर्थ</string>
+    <string name="empty_rooms_title">अभी तक कोई थर्मल ब्लॉक नहीं</string>
+    <string name="empty_rooms_body">Manual J BTU लोड और Manual D शाखा डक्ट की गणना करने के लिए अपना पहला कमरा जोड़ें या फ़्लोरप्लान फोटो स्कैन करें।</string>
+    <string name="pill_cool">कूल</string>
+    <string name="pill_heat">हीट</string>
+    <string name="pill_supply">सप्लाई</string>
+    <string name="pill_branch">शाखा</string>
+    <string name="pill_regs">रजिस्टर्स</string>
+
+    <string name="room_editor_title">रूम एनVELOPE</string>
+    <string name="room_field_name">रूम / ज़ोन का नाम</string>
+    <string name="room_field_area">फ़्लोर क्षेत्र (sq ft)</string>
+    <string name="room_field_ceiling">छत (ft)</string>
+    <string name="room_field_ext_wall">बाहरी दीवार (sq ft)</string>
+    <string name="room_field_window">खिड़की (sq ft)</string>
+    <string name="room_field_wall_r">दीवार R-वैल्यू</string>
+    <string name="room_field_ceiling_r">छत R-वैल्यू</string>
+    <string name="room_field_shgc">खिड़की SHGC</string>
+    <string name="room_field_occupants">निवासी</string>
+    <string name="room_field_watts">आंतरिक वॉट</string>
+    <string name="room_window_exposure">प्रमुख खिड़की एक्सपोज़र</string>
+    <string name="room_dedicated_return">समर्पित रिटर्न डक्ट</string>
+    <string name="room_error_empty_name">एक रूम या ज़ोन का नाम दर्ज करें।</string>
+    <string name="room_error_invalid_area">एक वैध फ़्लोर क्षेत्र दर्ज करें (&gt; 0 sq ft)।</string>
+
+    <string name="duct_dial_cfm">डायल CFM</string>
+    <string name="duct_dial_friction">डायल घर्षण</string>
+    <string name="duct_airflow_rate">एयरफ्लो दर</string>
+    <string name="duct_friction_loss_rate">घर्षण हानि दर</string>
+    <string name="duct_trunk_limits_title">मुख्य ट्रंक ध्वस्टिक सीमाएं</string>
+    <string name="duct_trunk_limits_trunk">ट्रंक सीमा: &lt;= 900 FPM इष्टतम</string>
+    <string name="duct_trunk_limits_branch">शाखा सीमा: &lt;= 750 FPM इष्टतम</string>
+    <string name="duct_rect_depth">आयताकार ट्रंक गहराई</string>
+    <string name="duct_exact_round">सटीक गोल</string>
+    <string name="duct_std_sheet_metal">मानक शीट मेटल</string>
+    <string name="duct_rect_equivalent">आयताकार समतुल्य</string>
+    <string name="duct_actual_friction">वास्तविक घर्षण</string>
+    <string name="duct_acoustic_rating">ध्वस्टिक रेटिंग</string>
+    <string name="duct_main_trunk_chip">मुख्य ट्रंक (%1$d CFM)</string>
+
+    <string name="schedule_loading">निवास लोड शेड्यूल लोड हो रहा है…</string>
+    <string name="schedule_exports_title">फैब्रिकेशन और परमिट निर्यात</string>
+    <string name="schedule_trunk_sizing_title">मुख्य ट्रंक और प्लेनम साइज़िंग</string>
+    <string name="schedule_equipment_matrix_title">2-स्टेज बनाम इन्वर्टर हीट पंप मैट्रिक्स</string>
+    <string name="schedule_equipment_upgrade_hint">2-स्टेज वेरिएबल और इन्वर्टर मॉड्यूलेटिंग कर्व्स की तुलना करने के लिए प्रो में अपग्रेड करें।</string>
+
+    <string name="ai_sheet_title">AI ब्लूप्रिंट और विंडो शेड्यूल स्कैनर</string>
+    <string name="ai_sheet_subtitle">रूम क्षेत्रों, ग्लास SHGC, R-वैल्यू और संतुलन युक्तियों को निकालने के लिए शून्य-अनुमति एंड्रॉइड फोटो पिकर के माध्यम से Firebase AI Logic (gemini-2.5-flash) का उपयोग करता है।</string>
+    <string name="ai_pick_floorplan">फ़्लोरप्लान चुनें</string>
+    <string name="ai_sample_scan">नमूना स्कैन</string>
+    <string name="ai_extracting">रूम थर्मल ब्लॉक निकाले जा रहे हैं…</string>
+    <string name="ai_import_rooms">%1$d रूम ब्लॉक आयात करें</string>
+
+    <string name="paywall_title">DuctFlow प्रो स्टूडियो</string>
+    <string name="paywall_subtitle">AI ब्लूप्रिंट स्कैन, ब्रांडेड परमिट PDF, बहु-घर أرشیف, और क्लाउड Estimator सिंक अनलॉक करें।</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash फ़्लोरप्लान और विंडो शेड्यूल फोटो स्कैन</string>
+    <string name="paywall_benefit_pdf">ब्रांडेड homeowner और परमिट-ऑफ़िस Manual J/D PDF रिपोर्ट</string>
+    <string name="paywall_benefit_archive">असीमित बहु-घर जॉब आर्काइव और 2-स्टेज/इन्वर्टर मैट्रिक्स</string>
+    <string name="paywall_benefit_sync">मल्टी-डिवाइस एस्टीमेटर-से-इंस्टॉलर क्लाउड सिंक</string>
+    <string name="paywall_pending_purchase">आपकी Google Play खरीद पुष्टि की प्रतीक्षा कर रही है। साफ़ होने पर प्रो स्वचालित रूप से अनलॉक हो जाता है।</string>
+    <string name="paywall_debug_title">डिबग / टेस्ट प्रो पूर्वावलोकन</string>
+    <string name="paywall_debug_subtitle">QA मूल्यांकन के लिए ऑफ़लाइन प्रो एंटाइटेलमेंट सिमुलेट करें</string>
+    <string name="paywall_auto_renew_terms">Google Play सब्सक्रिप्शन में बिलिंग अवधि समाप्त होने से कम से कम 24 घंटे پہلے ರദ്ਦ না করলে subscriptions স্বয়ংক্রিয়ভাবে نويك होती हैं।</string>
+
+    <string name="settings_title">स्टूडियो सेटिंग्स और सिंक</string>
+    <string name="settings_climate_targets">जलवायु ज़ोन और डिज़ाइन लक्ष्य</string>
+    <string name="settings_target_static_wc">लक्ष्य स्टेटिक प्रेशर: %1$s in. w.g.</string>
+    <string name="settings_appearance_units">रूप और इकाइयां</string>
+    <string name="settings_dynamic_color_title">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_dynamic_color_subtitle">Android 12+ वॉलपेपर अक्षरों का उपयोग करें</string>
+    <string name="settings_metric_title">मेट्रिक टेलीमेट्री (kW / L/s)</string>
+    <string name="settings_metric_subtitle">यूएस इकाइयों के साथ-साथ kW और L/s में रिबन लोड प्रदर्शित करें</string>
+    <string name="settings_debug_title">डिबग / टेस्ट प्रो पूर्वावलोकन</string>
+    <string name="settings_debug_subtitle">ऑफ़लाइन सभी प्रो CAD सुविधाओं का पूर्वावलोकन करें (%1$s)</string>
+    <string name="settings_cloud_sync_title">वैकल्पिक क्लाउड एस्टीमेटर सिंक</string>
+    <string name="settings_cloud_signed_in">साइन इन किया गया: %1$s</string>
+    <string name="settings_cloud_tenant_hint">वैकल्पिक Google साइन-ইন (Tenant %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">ऑफ़लाइन पूर्वावलोकन मोड (कोर CAD स्टूडियो 100% ऑफ़लाइन काम करता है)</string>
+    <string name="settings_no_browser_toast">गोपनीयता नीति लिंक के लिए कोई ब्राउज़र ऐप नहीं मिला।</string>
+
+    <string name="archive_title">निवास जॉब आर्काइव</string>
+    <string name="archive_create_pro">नया निवास जॉब बनाएं</string>
+    <string name="archive_create_free">नया निवास जॉब बनाएं (प्रो बहु-घर आर्काइव)</string>
+    <string name="archive_field_name">निवास का नाम</string>
+    <string name="archive_field_address">जॉबसाइट का पता (वैकल्पिक)</string>
+    <string name="archive_btn_create">जॉब बनाएं</string>
+    <string name="archive_btn_unlock">मल्टी-जॉब अनलॉक करें</string>
 </resources>

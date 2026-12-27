@@ -27,16 +27,20 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.northfield.ductflow.BuildConfig
 import com.northfield.ductflow.R
 import com.northfield.ductflow.data.billing.EntitlementState
 import com.northfield.ductflow.ui.theme.monoTelemetryStyle
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun ProPaywallSheet(
     entitlement: EntitlementState,
@@ -54,6 +58,7 @@ fun ProPaywallSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -69,10 +74,10 @@ fun ProPaywallSheet(
             )
 
             val proBenefits = listOf(
-                "Gemini 2.5 Flash floorplan & window schedule photo scan",
-                "Branded homeowner & permit-office Manual J/D PDF report",
-                "Unlimited multi-house job archive & 2-stage/inverter matrix",
-                "Multi-device estimator-to-installer cloud sync",
+                stringResource(R.string.paywall_benefit_ai),
+                stringResource(R.string.paywall_benefit_pdf),
+                stringResource(R.string.paywall_benefit_archive),
+                stringResource(R.string.paywall_benefit_sync),
             )
             proBenefits.forEach { benefit ->
                 Row(
@@ -94,8 +99,7 @@ fun ProPaywallSheet(
                     color = MaterialTheme.colorScheme.secondaryContainer,
                 ) {
                     Text(
-                        text = "Your Google Play purchase is pending confirmation. " +
-                            "Pro unlocks automatically once cleared.",
+                        text = stringResource(R.string.paywall_pending_purchase),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(12.dp),
@@ -158,35 +162,43 @@ fun ProPaywallSheet(
                 }
             }
 
-            Surface(
-                shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant,
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+            if (BuildConfig.DEBUG) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "Debug / Test Pro Preview",
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        Text(
-                            text = "Simulate Pro entitlement offline for QA evaluation",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.paywall_debug_title),
+                                style = MaterialTheme.typography.titleMedium,
+                            )
+                            Text(
+                                text = stringResource(R.string.paywall_debug_subtitle),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = entitlement.isDebugPreviewEnabled,
+                            onCheckedChange = onToggleDebugPreview,
+                            modifier = Modifier.testTag("paywall_debug_pro_switch"),
                         )
                     }
-                    Switch(
-                        checked = entitlement.isDebugPreviewEnabled,
-                        onCheckedChange = onToggleDebugPreview,
-                        modifier = Modifier.testTag("paywall_debug_pro_switch"),
-                    )
                 }
             }
+
+            Text(
+                text = stringResource(R.string.paywall_auto_renew_terms),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
 
             Row(
                 modifier = Modifier
@@ -209,7 +221,7 @@ fun ProPaywallSheet(
                         .weight(1f)
                         .defaultMinSize(minHeight = 48.dp),
                 ) {
-                    Text("Close")
+                    Text(stringResource(R.string.action_close))
                 }
             }
             Spacer(Modifier.padding(bottom = 8.dp))

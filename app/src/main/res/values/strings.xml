@@ -4,6 +4,11 @@
     <string name="widget_name">DuctFlow Load Summary</string>
     <string name="widget_description">Shows active residence heating/cooling BTU, CFM, and static pressure target.</string>
     <string name="widget_loading">Loading HVAC telemetry…</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">COOLING</string>
+    <string name="widget_heating_upper">HEATING</string>
+    <string name="widget_airflow_upper">AIRFLOW</string>
+
     <string name="shortcut_add_room_short">+ Room Load</string>
     <string name="shortcut_add_room_long">Add Room Thermal Block</string>
     <string name="shortcut_ductulator_short">Ductulator Dial</string>
@@ -26,8 +31,15 @@
     <string name="action_save">Save</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_delete">Delete</string>
+    <string name="action_close">Close</string>
+    <string name="action_done">Done</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_unlock_pro">Unlock Pro</string>
     <string name="action_restore_purchases">Restore Purchases</string>
     <string name="action_sync_now">Sync Cloud</string>
+    <string name="action_google_sign_in">Google Sign-In</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_privacy_policy">Privacy Policy</string>
 
     <string name="label_cooling_btu">Cooling</string>
     <string name="label_heating_btu">Heating</string>
@@ -38,10 +50,95 @@
     <string name="label_pro_badge">PRO</string>
     <string name="label_free_badge">FREE</string>
 
+    <string name="ribbon_fallback_project">DuctFlow CAD</string>
+    <string name="ribbon_fallback_zone">Offline Studio</string>
+
+    <string name="floor_loading">Loading thermal CAD studio…</string>
+    <string name="floor_error_title">Unable to load residence blocks</string>
     <string name="empty_rooms_title">No Thermal Blocks Yet</string>
     <string name="empty_rooms_body">Add your first room or scan a floorplan photo to calculate Manual J BTU loads and Manual D branch ducts.</string>
+    <string name="pill_cool">Cool</string>
+    <string name="pill_heat">Heat</string>
+    <string name="pill_supply">Supply</string>
+    <string name="pill_branch">Branch</string>
+    <string name="pill_regs">Regs</string>
+
+    <string name="room_editor_title">Room Envelope</string>
+    <string name="room_field_name">Room / Zone Name</string>
+    <string name="room_field_area">Floor Area (sq ft)</string>
+    <string name="room_field_ceiling">Ceiling (ft)</string>
+    <string name="room_field_ext_wall">Ext. Wall (sq ft)</string>
+    <string name="room_field_window">Window (sq ft)</string>
+    <string name="room_field_wall_r">Wall R-Value</string>
+    <string name="room_field_ceiling_r">Ceiling R-Value</string>
+    <string name="room_field_shgc">Window SHGC</string>
+    <string name="room_field_occupants">Occupants</string>
+    <string name="room_field_watts">Internal Watts</string>
+    <string name="room_window_exposure">Dominant Window Exposure</string>
+    <string name="room_dedicated_return">Dedicated Return Duct</string>
+    <string name="room_error_empty_name">Enter a room or zone name.</string>
+    <string name="room_error_invalid_area">Enter a valid floor area (&gt; 0 sq ft).</string>
+
+    <string name="duct_dial_cfm">Dial CFM</string>
+    <string name="duct_dial_friction">Dial Friction</string>
+    <string name="duct_airflow_rate">Airflow Rate</string>
+    <string name="duct_friction_loss_rate">Friction Loss Rate</string>
+    <string name="duct_trunk_limits_title">Main Trunk Acoustic Limits</string>
+    <string name="duct_trunk_limits_trunk">Trunk threshold: &lt;= 900 FPM optimal</string>
+    <string name="duct_trunk_limits_branch">Branch threshold: &lt;= 750 FPM optimal</string>
+    <string name="duct_rect_depth">Rectangular Trunk Depth</string>
+    <string name="duct_exact_round">Exact Round</string>
+    <string name="duct_std_sheet_metal">Std Sheet Metal</string>
+    <string name="duct_rect_equivalent">Rect Equivalent</string>
+    <string name="duct_actual_friction">Actual Friction</string>
+    <string name="duct_acoustic_rating">Acoustic Rating</string>
+    <string name="duct_main_trunk_chip">Main Trunk (%1$d CFM)</string>
+
+    <string name="schedule_loading">Loading residence load schedule…</string>
+    <string name="schedule_exports_title">Fabrication &amp; Permit Exports</string>
+    <string name="schedule_trunk_sizing_title">Main Trunk &amp; Plenum Sizing</string>
+    <string name="schedule_equipment_matrix_title">2-Stage vs. Inverter Heat Pump Matrix</string>
+    <string name="schedule_equipment_upgrade_hint">Upgrade to Pro to compare 2-Stage Variable &amp; Inverter Modulating staging curves.</string>
+
+    <string name="ai_sheet_title">AI Blueprint &amp; Window Schedule Scanner</string>
+    <string name="ai_sheet_subtitle">Uses Firebase AI Logic (gemini-2.5-flash) via zero-permission Android Photo Picker to extract room areas, glass SHGC, R-values, and balancing tips.</string>
+    <string name="ai_pick_floorplan">Pick Floorplan</string>
+    <string name="ai_sample_scan">Sample Scan</string>
+    <string name="ai_extracting">Extracting room thermal blocks…</string>
+    <string name="ai_import_rooms">Import %1$d Room Blocks</string>
 
     <string name="paywall_title">DuctFlow Pro Studio</string>
     <string name="paywall_subtitle">Unlock AI blueprint scanning, branded permit PDFs, multi-house archive, and cloud estimator sync.</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash floorplan &amp; window schedule photo scan</string>
+    <string name="paywall_benefit_pdf">Branded homeowner &amp; permit-office Manual J/D PDF report</string>
+    <string name="paywall_benefit_archive">Unlimited multi-house job archive &amp; 2-stage/inverter matrix</string>
+    <string name="paywall_benefit_sync">Multi-device estimator-to-installer cloud sync</string>
+    <string name="paywall_pending_purchase">Your Google Play purchase is pending confirmation. Pro unlocks automatically once cleared.</string>
+    <string name="paywall_debug_title">Debug / Test Pro Preview</string>
+    <string name="paywall_debug_subtitle">Simulate Pro entitlement offline for QA evaluation</string>
+    <string name="paywall_auto_renew_terms">Subscriptions auto-renew unless canceled at least 24 hours before the end of the billing period in Google Play Subscriptions.</string>
+
     <string name="settings_title">Studio Settings &amp; Sync</string>
+    <string name="settings_climate_targets">Climate Zone &amp; Design Targets</string>
+    <string name="settings_target_static_wc">Target Static Pressure: %1$s in. w.g.</string>
+    <string name="settings_appearance_units">Appearance &amp; Units</string>
+    <string name="settings_dynamic_color_title">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_subtitle">Use Android 12+ wallpaper accents</string>
+    <string name="settings_metric_title">Metric Telemetry (kW / L/s)</string>
+    <string name="settings_metric_subtitle">Display ribbon loads in kW and L/s alongside US units</string>
+    <string name="settings_debug_title">Debug / Test Pro Preview</string>
+    <string name="settings_debug_subtitle">Preview all Pro CAD features offline (%1$s)</string>
+    <string name="settings_cloud_sync_title">Optional Cloud Estimator Sync</string>
+    <string name="settings_cloud_signed_in">Signed in: %1$s</string>
+    <string name="settings_cloud_tenant_hint">Optional Google Sign-In (Tenant %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">Offline Preview Mode (core CAD studio works 100% offline)</string>
+    <string name="settings_no_browser_toast">No browser app found for privacy policy link.</string>
+
+    <string name="archive_title">Residence Job Archive</string>
+    <string name="archive_create_pro">Create New Residence Job</string>
+    <string name="archive_create_free">Create New Residence Job (Pro Multi-House Archive)</string>
+    <string name="archive_field_name">Residence Name</string>
+    <string name="archive_field_address">Jobsite Address (Optional)</string>
+    <string name="archive_btn_create">Create Job</string>
+    <string name="archive_btn_unlock">Unlock Multi-Job</string>
 </resources>

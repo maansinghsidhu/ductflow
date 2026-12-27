@@ -1,0 +1,35 @@
+appId: com.northfield.ductflow
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "floor_zone_canvas"
+    timeout: 10000
+- assertVisible:
+    id: "telemetry_cooling"
+- assertVisible: "Great Room"
+- tapOn:
+    id: "add_room_button"
+- assertVisible: "Room Envelope"
+- tapOn:
+    id: "room_name_input"
+- eraseText: 20
+- inputText: "Sunroom Addition"
+- tapOn:
+    id: "room_area_input"
+- eraseText: 10
+- inputText: "260"
+- tapOn:
+    id: "room_window_input"
+- eraseText: 10
+- inputText: "72"
+- hideKeyboard
+- tapOn:
+    id: "room_save_button"
+- scrollUntilVisible:
+    element: "Sunroom Addition"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "Sunroom Addition"
+- takeScreenshot: ".maestro/screenshots/01-block-load-room-entry"

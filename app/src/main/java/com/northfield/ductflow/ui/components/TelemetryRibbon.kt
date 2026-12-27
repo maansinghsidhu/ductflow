@@ -80,14 +80,15 @@ fun TelemetryRibbon(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = summary?.project?.name ?: "DuctFlow CAD",
+                                text = summary?.project?.name ?: stringResource(R.string.ribbon_fallback_project),
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
                             Text(
-                                text = summary?.project?.climateZone?.label ?: "Offline Studio",
+                                text = summary?.project?.climateZone?.label
+                                    ?: stringResource(R.string.ribbon_fallback_zone),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,

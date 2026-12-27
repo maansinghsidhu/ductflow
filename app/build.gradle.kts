@@ -96,6 +96,12 @@ android {
         jvmTarget = "17"
     }
 
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true

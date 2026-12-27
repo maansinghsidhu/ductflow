@@ -3,6 +3,7 @@ package com.northfield.ductflow.ui.screens
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,10 +31,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.northfield.ductflow.BuildConfig
@@ -47,7 +51,7 @@ import com.northfield.ductflow.domain.HvacProject
 import com.northfield.ductflow.ui.theme.monoTelemetryStyle
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsSyncSheet(
     activeProject: HvacProject?,
@@ -74,6 +78,7 @@ fun SettingsSyncSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -84,7 +89,7 @@ fun SettingsSyncSheet(
             )
 
             if (activeProject != null) {
-                Text("Climate Zone & Design Targets", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.settings_climate_targets), style = MaterialTheme.typography.titleMedium)
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -110,7 +115,7 @@ fun SettingsSyncSheet(
 
                 val wcText = String.format(Locale.US, "%.2f", activeProject.targetStaticPressureWc)
                 Text(
-                    text = "Target Static Pressure: $wcText in. w.g.",
+                    text = stringResource(R.string.settings_target_static_wc, wcText),
                     style = monoTelemetryStyle(13f, FontWeight.SemiBold),
                 )
                 Slider(
@@ -125,7 +130,7 @@ fun SettingsSyncSheet(
 
             HorizontalDivider()
 
-            Text("Appearance & Units", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_appearance_units), style = MaterialTheme.typography.titleMedium)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ThemeModePreference.entries.forEach { mode ->
                     FilterChip(
@@ -138,30 +143,32 @@ fun SettingsSyncSheet(
             }
 
             SettingToggleRow(
-                title = "Material You Dynamic Color",
-                subtitle = "Override Clean Thermal CAD palette with wallpaper tones",
+                title = stringResource(R.string.settings_dynamic_color_title),
+                subtitle = stringResource(R.string.settings_dynamic_color_subtitle),
                 checked = preferences.useDynamicColor,
                 onCheckedChange = onDynamicColorChanged,
                 testTag = "dynamic_color_switch",
             )
             SettingToggleRow(
-                title = "Metric Telemetry (kW / L/s)",
-                subtitle = "Display ribbon loads in kW and L/s alongside US units",
+                title = stringResource(R.string.settings_metric_title),
+                subtitle = stringResource(R.string.settings_metric_subtitle),
                 checked = preferences.useMetricDisplay,
                 onCheckedChange = onMetricDisplayChanged,
                 testTag = "metric_units_switch",
             )
-            SettingToggleRow(
-                title = "Debug / Test Pro Preview",
-                subtitle = "Preview all Pro CAD features offline (${entitlement.tier.name})",
-                checked = entitlement.isDebugPreviewEnabled,
-                onCheckedChange = onDebugProPreviewChanged,
-                testTag = "settings_debug_pro_switch",
-            )
+            if (BuildConfig.DEBUG) {
+                SettingToggleRow(
+                    title = stringResource(R.string.settings_debug_title),
+                    subtitle = stringResource(R.string.settings_debug_subtitle, entitlement.tier.name),
+                    checked = entitlement.isDebugPreviewEnabled,
+                    onCheckedChange = onDebugProPreviewChanged,
+                    testTag = "settings_debug_pro_switch",
+                )
+            }
 
             HorizontalDivider()
 
-            Text("Optional Cloud Estimator Sync", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.settings_cloud_sync_title), style = MaterialTheme.typography.titleMedium)
             Surface(
                 shape = RoundedCornerShape(12.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant,
@@ -174,11 +181,14 @@ fun SettingsSyncSheet(
                 ) {
                     Text(
                         text = if (cloudSync.isSignedIn) {
-                            "Signed in: ${cloudSync.userEmail ?: cloudSync.userId}"
+                            stringResource(
+                                R.string.settings_cloud_signed_in,
+                                cloudSync.userEmail ?: cloudSync.userId.orEmpty(),
+                            )
                         } else if (cloudSync.isFirebaseConfigured) {
-                            "Optional Google Sign-In (Tenant ${BuildConfig.FIREBASE_TENANT_ID})"
+                            stringResource(R.string.settings_cloud_tenant_hint, BuildConfig.FIREBASE_TENANT_ID)
                         } else {
-                            "Offline Preview Mode (core CAD studio works 100% offline)"
+                            stringResource(R.string.settings_cloud_offline_hint)
                         },
                         style = MaterialTheme.typography.bodySmall,
                     )
@@ -198,7 +208,7 @@ fun SettingsSyncSheet(
                                     .weight(1f)
                                     .defaultMinSize(minHeight = 48.dp),
                             ) {
-                                Text("Google Sign-In")
+                                Text(stringResource(R.string.action_google_sign_in))
                             }
                         } else {
                             OutlinedButton(
@@ -208,7 +218,7 @@ fun SettingsSyncSheet(
                                     .weight(1f)
                                     .defaultMinSize(minHeight = 48.dp),
                             ) {
-                                Text("Sign Out")
+                                Text(stringResource(R.string.action_sign_out))
                             }
                         }
                         Button(
@@ -231,19 +241,26 @@ fun SettingsSyncSheet(
                     .padding(bottom = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                val noBrowserMsg = stringResource(R.string.settings_no_browser_toast)
                 OutlinedButton(
                     onClick = {
                         runCatching {
                             context.startActivity(
                                 Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_POLICY_URL)),
                             )
+                        }.onFailure {
+                            Toast.makeText(
+                                context,
+                                noBrowserMsg,
+                                Toast.LENGTH_SHORT,
+                            ).show()
                         }
                     },
                     modifier = Modifier
                         .weight(1f)
                         .defaultMinSize(minHeight = 48.dp),
                 ) {
-                    Text("Privacy Policy")
+                    Text(stringResource(R.string.action_privacy_policy))
                 }
                 Button(
                     onClick = onDismiss,
@@ -251,7 +268,7 @@ fun SettingsSyncSheet(
                         .weight(1f)
                         .defaultMinSize(minHeight = 48.dp),
                 ) {
-                    Text("Done")
+                    Text(stringResource(R.string.action_done))
                 }
             }
             Spacer(Modifier.padding(bottom = 8.dp))

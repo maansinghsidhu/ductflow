@@ -4,7 +4,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -26,8 +25,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,6 +40,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextMeasurer
@@ -48,6 +48,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.northfield.ductflow.R
@@ -55,8 +57,10 @@ import com.northfield.ductflow.domain.DuctVelocityZone
 import com.northfield.ductflow.domain.RoomLoadResult
 import com.northfield.ductflow.ui.theme.DuctFlowColors
 import com.northfield.ductflow.ui.theme.IbmPlexMonoFamily
+import com.northfield.ductflow.ui.theme.LocalIsDarkTheme
 import com.northfield.ductflow.ui.theme.PlusJakartaSansFamily
 import java.util.Locale
+import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
 @Composable
@@ -67,23 +71,27 @@ fun FloorZoneCanvas(
     onSelectRoom: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val isDark = isSystemInDarkTheme() || MaterialTheme.colorScheme.background == DuctFlowColors.DarkBackground
+    val isDark = LocalIsDarkTheme.current
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
     val bgColor = if (isDark) Color(0xFF0A1622) else Color(0xFFE9EFF6)
     val gridColor = if (isDark) Color(0xFF193047) else Color(0xFFD0DCE9)
+    val barTrackColor = if (isDark) Color(0xFF476480) else Color(0xFF7D92A8)
     val cardFill = if (isDark) Color(0xFF14283D) else Color(0xFFFFFFFF)
-    val cardStroke = if (isDark) Color(0xFF2D4C6B) else Color(0xFF9BB0C4)
+    val cardStroke = if (isDark) Color(0xFF6685A4) else Color(0xFF60778F)
     val selectedStroke = MaterialTheme.colorScheme.primary
     val primaryInk = MaterialTheme.colorScheme.onSurface
     val secondaryInk = MaterialTheme.colorScheme.onSurfaceVariant
     val supplyColor = MaterialTheme.colorScheme.primary
     val returnColor = MaterialTheme.colorScheme.secondary
 
-    var zoom by remember { mutableFloatStateOf(1.0f) }
-    var panOffset by remember { mutableStateOf(Offset.Zero) }
+    var zoom by rememberSaveable { mutableFloatStateOf(1.0f) }
+    var panX by rememberSaveable { mutableFloatStateOf(0f) }
+    var panY by rememberSaveable { mutableFloatStateOf(0f) }
+    val panOffset = Offset(panX, panY)
     val textMeasurer = rememberTextMeasurer()
 
-    val blockRects = remember(roomResults) {
-        buildRoomRects(roomResults)
+    val blockRects = remember(roomResults, fontScale) {
+        buildRoomRects(roomResults, fontScale)
     }
 
     Surface(
@@ -93,7 +101,7 @@ fun FloorZoneCanvas(
             .testTag("floor_zone_canvas"),
         shape = RoundedCornerShape(14.dp),
         color = bgColor,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
     ) {
         Box(modifier = Modifier.fillMaxSize().clipToBounds()) {
             Canvas(
@@ -102,7 +110,8 @@ fun FloorZoneCanvas(
                     .pointerInput(roomResults) {
                         detectTransformGestures { _, pan, gestureZoom, _ ->
                             zoom = (zoom * gestureZoom).coerceIn(0.65f, 2.4f)
-                            panOffset += pan
+                            panX += pan.x
+                            panY += pan.y
                         }
                     }
                     .pointerInput(blockRects) {
@@ -203,11 +212,13 @@ fun FloorZoneCanvas(
 
                     val padX = screenTopLeft.x + 14f * zoom
                     val padY = screenTopLeft.y + 10f * zoom
+                    val maxLabelWidth = (screenSize.width - 24f * zoom).roundToInt().coerceAtLeast(16)
                     if (screenSize.width > 95f && screenSize.height > 75f) {
                         drawCompactLabel(
                             textMeasurer = textMeasurer,
                             text = result.room.name.take(18),
                             topLeft = Offset(padX, padY),
+                            maxWidthPx = maxLabelWidth,
                             style = TextStyle(
                                 fontFamily = PlusJakartaSansFamily,
                                 fontWeight = FontWeight.Bold,
@@ -220,7 +231,8 @@ fun FloorZoneCanvas(
                         drawCompactLabel(
                             textMeasurer = textMeasurer,
                             text = cfmLabel,
-                            topLeft = Offset(padX, padY + 19f * zoom),
+                            topLeft = Offset(padX, padY + 19f * fontScale * zoom),
+                            maxWidthPx = maxLabelWidth,
                             style = TextStyle(
                                 fontFamily = IbmPlexMonoFamily,
                                 fontWeight = FontWeight.SemiBold,
@@ -231,7 +243,8 @@ fun FloorZoneCanvas(
                         drawCompactLabel(
                             textMeasurer = textMeasurer,
                             text = "${result.totalCoolingBtu} BTU · ${result.branchDuct.velocityFpm} FPM",
-                            topLeft = Offset(padX, padY + 35f * zoom),
+                            topLeft = Offset(padX, padY + 35f * fontScale * zoom),
+                            maxWidthPx = maxLabelWidth,
                             style = TextStyle(
                                 fontFamily = IbmPlexMonoFamily,
                                 fontWeight = FontWeight.Normal,
@@ -248,7 +261,7 @@ fun FloorZoneCanvas(
                         val returnRatio = (result.returnCfm / maxRef).coerceIn(0f, 1f)
 
                         drawRoundRect(
-                            color = gridColor,
+                            color = barTrackColor,
                             topLeft = Offset(padX, barY),
                             size = Size(barWidth, 5f * zoom),
                             cornerRadius = CornerRadius(3f, 3f),
@@ -282,7 +295,7 @@ fun FloorZoneCanvas(
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)),
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         IconButton(
@@ -317,7 +330,8 @@ fun FloorZoneCanvas(
                         IconButton(
                             onClick = {
                                 zoom = 1.0f
-                                panOffset = Offset.Zero
+                                panX = 0f
+                                panY = 0f
                             },
                             modifier = Modifier
                                 .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
@@ -336,15 +350,19 @@ fun FloorZoneCanvas(
     }
 }
 
-private fun buildRoomRects(roomResults: List<RoomLoadResult>): List<Pair<RoomLoadResult, Rect>> =
+private fun buildRoomRects(
+    roomResults: List<RoomLoadResult>,
+    fontScale: Float,
+): List<Pair<RoomLoadResult, Rect>> =
     roomResults.mapIndexed { idx, result ->
         val col = idx % 2
         val row = idx / 2
+        val scale = fontScale.coerceAtLeast(1f)
         val baseX = if (result.room.canvasX > 0f) result.room.canvasX else 32f + col * 265f
-        val baseY = if (result.room.canvasY > 0f) result.room.canvasY else 48f + row * 150f
+        val baseY = if (result.room.canvasY > 0f) result.room.canvasY else 48f + row * (150f * scale)
         val w = (sqrt(result.room.floorAreaSqFt.toFloat()).coerceIn(12f, 28f) * 10.5f)
             .coerceIn(175f, 250f)
-        val h = 112f
+        val h = 112f * scale
         result to Rect(baseX, baseY, baseX + w, baseY + h)
     }
 
@@ -368,10 +386,17 @@ private fun DrawScope.drawCompactLabel(
     textMeasurer: TextMeasurer,
     text: String,
     topLeft: Offset,
+    maxWidthPx: Int,
     style: TextStyle,
 ) {
     runCatching {
-        val measured = textMeasurer.measure(text = text, style = style, maxLines = 1)
+        val measured = textMeasurer.measure(
+            text = text,
+            style = style,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            constraints = Constraints(maxWidth = maxWidthPx),
+        )
         drawText(textLayoutResult = measured, topLeft = topLeft)
     }
 }

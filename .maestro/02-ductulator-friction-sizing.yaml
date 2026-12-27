@@ -1,0 +1,35 @@
+appId: com.northfield.ductflow
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible:
+      id: "mode_ductulator"
+    timeout: 10000
+- tapOn:
+    id: "mode_ductulator"
+- assertVisible:
+    id: "ductulator_dial"
+- assertVisible:
+    id: "dial_round_size"
+- scrollUntilVisible:
+    element:
+      id: "cfm_preset_600"
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: "cfm_preset_600"
+- assertVisible: "600 CFM"
+- tapOn:
+    id: "cfm_preset_1000"
+- assertVisible: "1000 CFM"
+- scrollUntilVisible:
+    element:
+      id: "dial_mode_friction"
+    direction: UP
+    timeout: 5000
+- tapOn:
+    id: "dial_mode_friction"
+- tapOn:
+    id: "sync_main_trunk_chip"
+- takeScreenshot: ".maestro/screenshots/02-ductulator-friction-sizing"

@@ -2,32 +2,44 @@
 <resources>
     <string name="app_name">DuctFlow</string>
     <string name="widget_name">DuctFlow Yük Özeti</string>
-    <string name="widget_description">Aktif ısıtma/soğutma BTU, CFM ve statik basınç hedefini gösterir.</string>
+    <string name="widget_description">Aktif konut ısıtma/soğutma BTU\'sunu, CFM\'yi ve hedef statik basıncı gösterir.</string>
     <string name="widget_loading">HVAC telemetrisi yükleniyor…</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">SOĞUTMA</string>
+    <string name="widget_heating_upper">ISITMA</string>
+    <string name="widget_airflow_upper">HAVA AKIŞI</string>
+
     <string name="shortcut_add_room_short">+ Oda Yükü</string>
     <string name="shortcut_add_room_long">Oda Isıl Bloğu Ekle</string>
     <string name="shortcut_ductulator_short">Ductulator Kadranı</string>
-    <string name="shortcut_ductulator_long">Eşit Sürtünmeli Ductulator Aç</string>
+    <string name="shortcut_ductulator_long">Eşit Sürtünmeli Ductulator\'ü Aç</string>
 
-    <string name="studio_mode_floor">Kat Planı</string>
+    <string name="studio_mode_floor">Plan Stüdyosu</string>
     <string name="studio_mode_ductulator">Ductulator</string>
-    <string name="studio_mode_schedule">Takvim</string>
+    <string name="studio_mode_schedule">Program</string>
 
     <string name="action_add_room">Oda Ekle</string>
-    <string name="action_ai_scan">YZ Tarama</string>
-    <string name="action_export_csv">CSV Dışarı Aktar</string>
-    <string name="action_export_pdf">Ruhsat PDF</string>
+    <string name="action_ai_scan">AI Tarama</string>
+    <string name="action_export_csv">CSV Dışa Aktar</string>
+    <string name="action_export_pdf">Ruhsat PDF\'i</string>
     <string name="action_share_text">Metin Paylaş</string>
     <string name="action_import_json">JSON İçe Aktar</string>
-    <string name="action_export_json">JSON Dışarı Aktar</string>
+    <string name="action_export_json">JSON Dışa Aktar</string>
     <string name="action_reset_view">Yakınlaştırmayı Sıfırla</string>
     <string name="action_settings">Ayarlar</string>
     <string name="action_upgrade_pro">Pro\'ya Yükselt</string>
     <string name="action_save">Kaydet</string>
     <string name="action_cancel">İptal</string>
     <string name="action_delete">Sil</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_done">Bitti</string>
+    <string name="action_retry">Tekrar Dene</string>
+    <string name="action_unlock_pro">Pro\'yu Kilidini Aç</string>
     <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
     <string name="action_sync_now">Bulut Eşitleme</string>
+    <string name="action_google_sign_in">Google ile Oturum Aç</string>
+    <string name="action_sign_out">Oturumu Kapat</string>
+    <string name="action_privacy_policy">Gizlilik Politikası</string>
 
     <string name="label_cooling_btu">Soğutma</string>
     <string name="label_heating_btu">Isıtma</string>
@@ -38,10 +50,95 @@
     <string name="label_pro_badge">PRO</string>
     <string name="label_free_badge">ÜCRETSİZ</string>
 
-    <string name="empty_rooms_title">Henüz Isıl Blok Yok</string>
-    <string name="empty_rooms_body">Manual J yüklerini ve Manual D kanallarını hesaplamak için ilk odanızı ekleyin veya plan tarayın.</string>
+    <string name="ribbon_fallback_project">DuctFlow CAD</string>
+    <string name="ribbon_fallback_zone">Çevrimdışı Stüdyo</string>
 
-    <string name="paywall_title">DuctFlow Pro Studio</string>
-    <string name="paywall_subtitle">YZ plan tarama, ruhsat PDF\'leri, çoklu ev arşivi ve bulut senkronizasyonunu kilidini açın.</string>
-    <string name="settings_title">Ayarlar ve Eşitleme</string>
+    <string name="floor_loading">Isıl CAD stüdyosu yükleniyor…</string>
+    <string name="floor_error_title">Konut blokları yüklenemedi</string>
+    <string name="empty_rooms_title">Henüz Isıl Blok Yok</string>
+    <string name="empty_rooms_body">Manual J BTU yüklerini ve Manual D kanal boyutlarını hesaplamak için ilk odanızı ekleyin veya plan fotoğrafı tarayın.</string>
+    <string name="pill_cool">Soğuk</string>
+    <string name="pill_heat">Isı</string>
+    <string name="pill_supply">Besleme</string>
+    <string name="pill_branch">Branşman</string>
+    <string name="pill_regs">Regs</string>
+
+    <string name="room_editor_title">Oda Kabuğu</string>
+    <string name="room_field_name">Oda / Bölge Adı</string>
+    <string name="room_field_area">Zemin Alanı (sq ft)</string>
+    <string name="room_field_ceiling">Tavan (ft)</string>
+    <string name="room_field_ext_wall">Dış Duvar (sq ft)</string>
+    <string name="room_field_window">Pencere (sq ft)</string>
+    <string name="room_field_wall_r">Duvar R-Değeri</string>
+    <string name="room_field_ceiling_r">Tavan R-Değeri</string>
+    <string name="room_field_shgc">Pencere SHGC</string>
+    <string name="room_field_occupants">Kişi Sayısı</string>
+    <string name="room_field_watts">İç Watt</string>
+    <string name="room_window_exposure">Baskın Pencere Yönü</string>
+    <string name="room_dedicated_return">Özel Dönüş Kanalı</string>
+    <string name="room_error_empty_name">Bir oda veya bölge adı girin.</string>
+    <string name="room_error_invalid_area">Geçerli bir zemin alanı girin (&gt; 0 sq ft).</string>
+
+    <string name="duct_dial_cfm">Kadran CFM</string>
+    <string name="duct_dial_friction">Kadran Sürtünmesi</string>
+    <string name="duct_airflow_rate">Hava Akış Oranı</string>
+    <string name="duct_friction_loss_rate">Sürtünme Kayıp Oranı</string>
+    <string name="duct_trunk_limits_title">Ana Kanal Akustik Sınırları</string>
+    <string name="duct_trunk_limits_trunk">Ana kanal eşiği: &lt;= 900 FPM optimal</string>
+    <string name="duct_trunk_limits_branch">Branşman eşiği: &lt;= 750 FPM optimal</string>
+    <string name="duct_rect_depth">Dikdörtgen Ana Kanal Derinliği</string>
+    <string name="duct_exact_round">Tam Yuvarlak</string>
+    <string name="duct_std_sheet_metal">Standart Sac Metal</string>
+    <string name="duct_rect_equivalent">Eşdeğer Dikdörtgen</string>
+    <string name="duct_actual_friction">Gerçek Sürtünme</string>
+    <string name="duct_acoustic_rating">Akustik Sınıflandırma</string>
+    <string name="duct_main_trunk_chip">Ana Kanal (%1$d CFM)</string>
+
+    <string name="schedule_loading">Konut yük programı yükleniyor…</string>
+    <string name="schedule_exports_title">İmalat ve Ruhsat Dışa Aktarımları</string>
+    <string name="schedule_trunk_sizing_title">Ana Kanal ve Plenum Boyutlandırma</string>
+    <string name="schedule_equipment_matrix_title">2 Kademeli vs. Inverter Isı Pompası Matrisi</string>
+    <string name="schedule_equipment_upgrade_hint">2 Kademeli ve Değişken Hızlı Inverter modülasyon eğrilerini karşılaştırmak için Pro\'ya yükseltin.</string>
+
+    <string name="ai_sheet_title">AI Plan &amp; Pencere Programı Tarayıcısı</string>
+    <string name="ai_sheet_subtitle">Oda alanlarını, SHGC, R-değerlerini ve ipuçlarını çıkarmak için izinsiz Android Fotoğraf Seçici ile Firebase AI Logic (gemini-2.5-flash) kullanır.</string>
+    <string name="ai_pick_floorplan">Plan Seç</string>
+    <string name="ai_sample_scan">Örnek Tarama</string>
+    <string name="ai_extracting">Oda ısıl blokları çıkarılıyor…</string>
+    <string name="ai_import_rooms">%1$d Oda Bloğunu İçeri Aktar</string>
+
+    <string name="paywall_title">DuctFlow Pro Stüdyo</string>
+    <string name="paywall_subtitle">AI plan taramayı, markalı ruhsat PDF\'lerini, çoklu ev arşivini ve bulut senkronizasyonunu açın.</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash plan ve pencere programı fotoğraf taraması</string>
+    <string name="paywall_benefit_pdf">Ev sahibi ve ruhsat bürosu için profesyonel Manual J/D PDF raporu</string>
+    <string name="paywall_benefit_archive">Sınırsız çoklu ev iş arşivi ve 2 kademeli/inverter matrisi</string>
+    <string name="paywall_benefit_sync">Tahminden montaja cihazlar arası bulut senkronizasyonu</string>
+    <string name="paywall_pending_purchase">Google Play satın alımınız onay bekliyor. Onaylandığında Pro otomatik açılır.</string>
+    <string name="paywall_debug_title">Hata Ayıkla / Pro Önizlemeyi Test Et</string>
+    <string name="paywall_debug_subtitle">QA değerlendirmesi için çevrimdışı Pro hakkını simüle et</string>
+    <string name="paywall_auto_renew_terms">Abonelikler, Google Play Abonelikleri\'nden en az 24 saat önce iptal edilmediği sürece otomatik yenilenir.</string>
+
+    <string name="settings_title">Stüdyo Ayarları ve Eşitleme</string>
+    <string name="settings_climate_targets">İklim Bölgesi ve Tasarım Hedefleri</string>
+    <string name="settings_target_static_wc">Hedef Statik Basınç: %1$s in. w.g.</string>
+    <string name="settings_appearance_units">Görünüm ve Birimler</string>
+    <string name="settings_dynamic_color_title">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_subtitle">Android 12+ duvar kağıdı vurgularını kullan</string>
+    <string name="settings_metric_title">Metrik Telemetri (kW / L/s)</string>
+    <string name="settings_metric_subtitle">ABD birimlerinin yanı sıra kW ve L/s cinsinden yükleri göster</string>
+    <string name="settings_debug_title">Hata Ayıkla / Pro Önizlemeyi Test Et</string>
+    <string name="settings_debug_subtitle">Tüm CAD Pro özelliklerini çevrimdışı önizle (%1$s)</string>
+    <string name="settings_cloud_sync_title">İsteğe Bağlı Bulut Tahminci Eşitlemesi</string>
+    <string name="settings_cloud_signed_in">Oturum açıldı: %1$s</string>
+    <string name="settings_cloud_tenant_hint">İsteğe Bağlı Google Girişi (Kiracı %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">Çevrimdışı Önizleme Modu (CAD stüdyosu %100 çevrimdışı çalışır)</string>
+    <string name="settings_no_browser_toast">Gizlilik politikası bağlantısı için tarayıcı uygulaması bulunamadı.</string>
+
+    <string name="archive_title">Konut İş Arşivi</string>
+    <string name="archive_create_pro">Yeni Konut Projesi Oluştur</string>
+    <string name="archive_create_free">Yeni Konut Projesi Oluştur (Pro Çoklu Ev Arşivi)</string>
+    <string name="archive_field_name">Konut Adı</string>
+    <string name="archive_field_address">Şantiye Adresi (İsteğe Bağlı)</string>
+    <string name="archive_btn_create">Proje Oluştur</string>
+    <string name="archive_btn_unlock">Çoklu Projeyi Aç</string>
 </resources>
