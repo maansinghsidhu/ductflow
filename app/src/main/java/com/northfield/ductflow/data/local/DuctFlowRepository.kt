@@ -17,6 +17,7 @@ class DuctFlowRepository(
     private val context: Context,
     private val dao: DuctFlowDao,
     private val preferences: PreferencesRepository,
+    private val enableWidgetSync: Boolean = true,
 ) {
     fun observeProjects(): Flow<List<HvacProject>> =
         dao.observeProjects().map { list -> list.map { it.toDomain() } }
@@ -243,6 +244,7 @@ class DuctFlowRepository(
         withContext(Dispatchers.IO) { dao.getRoomsForProject(projectId).map { it.toDomain() } }
 
     private suspend fun refreshWidgetsSafely() {
+        if (!enableWidgetSync) return
         runCatching {
             DuctFlowWidget().updateAll(context)
         }

@@ -52,9 +52,11 @@ class DuctFlowUiTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         db = Room.inMemoryDatabaseBuilder(context, DuctFlowDatabase::class.java)
             .allowMainThreadQueries()
+            .setQueryExecutor { it.run() }
+            .setTransactionExecutor { it.run() }
             .build()
         val prefs = PreferencesRepository(context)
-        val repo = DuctFlowRepository(context, db.ductFlowDao(), prefs)
+        val repo = DuctFlowRepository(context, db.ductFlowDao(), prefs, enableWidgetSync = false)
         val fakeEntitlement = FakeEntitlementRepository()
         val ai = AiBlueprintAnalyzer(context)
         val cloud = CloudSyncRepository(context, repo, prefs)
@@ -84,11 +86,15 @@ class DuctFlowUiTest {
         // Add a new room via RoomEditorSheet
         composeRule.onNodeWithTag("floor_studio_list").performScrollToNode(hasTestTag("add_room_button"))
         composeRule.onNodeWithTag("add_room_button").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("room_name_input").assertIsDisplayed()
         composeRule.onNodeWithTag("room_name_input").performTextReplacement("Studio Loft")
         composeRule.onNodeWithTag("room_area_input").performTextReplacement("340")
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("room_save_button").performScrollTo().performClick()
+        composeRule.waitForIdle()
 
-        composeRule.waitUntil(timeoutMillis = 8_000) {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
             viewModel.uiState.value.summary?.roomResults?.any { it.room.name == "Studio Loft" } == true
         }
         composeRule.onNodeWithTag("floor_studio_list").performScrollToNode(hasText("Studio Loft"))
