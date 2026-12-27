@@ -41,8 +41,16 @@ class DuctFlowRepository(
 
     private suspend fun seedInitialResidence(): String {
         val seedProjectId = "proj-oakridge-ranch"
-        val seedProject = HvacProject(
-            id = seedProjectId,
+        dao.upsertProject(buildSeedProject(seedProjectId).toEntity())
+        dao.upsertRooms(buildSeedRooms(seedProjectId).map { it.toEntity() })
+        preferences.setActiveProjectId(seedProjectId)
+        refreshWidgetsSafely()
+        return seedProjectId
+    }
+
+    private fun buildSeedProject(projectId: String): HvacProject =
+        HvacProject(
+            id = projectId,
             name = "Oakridge Ranch · 2,140 sf",
             address = "412 Maple Ridge Ct",
             climateZone = ClimateZonePreset.ZONE_4_MIXED,
@@ -56,10 +64,12 @@ class DuctFlowRepository(
             trunkHeightInches = 8,
             updatedAtEpochMs = System.currentTimeMillis(),
         )
-        val seedRooms = listOf(
+
+    private fun buildSeedRooms(projectId: String): List<RoomBlock> =
+        listOf(
             RoomBlock(
                 id = "room-great-room",
-                projectId = seedProjectId,
+                projectId = projectId,
                 name = "Great Room",
                 floorAreaSqFt = 540.0,
                 ceilingHeightFt = 10.0,
@@ -82,7 +92,7 @@ class DuctFlowRepository(
             ),
             RoomBlock(
                 id = "room-kitchen-nook",
-                projectId = seedProjectId,
+                projectId = projectId,
                 name = "Kitchen & Nook",
                 floorAreaSqFt = 360.0,
                 ceilingHeightFt = 9.0,
@@ -105,7 +115,7 @@ class DuctFlowRepository(
             ),
             RoomBlock(
                 id = "room-primary-suite",
-                projectId = seedProjectId,
+                projectId = projectId,
                 name = "Primary Suite",
                 floorAreaSqFt = 410.0,
                 ceilingHeightFt = 9.0,
@@ -128,7 +138,7 @@ class DuctFlowRepository(
             ),
             RoomBlock(
                 id = "room-north-bed",
-                projectId = seedProjectId,
+                projectId = projectId,
                 name = "North Bedroom",
                 floorAreaSqFt = 260.0,
                 ceilingHeightFt = 8.5,
@@ -150,12 +160,6 @@ class DuctFlowRepository(
                 sortOrder = 3,
             ),
         )
-        dao.upsertProject(seedProject.toEntity())
-        dao.upsertRooms(seedRooms.map { it.toEntity() })
-        preferences.setActiveProjectId(seedProjectId)
-        refreshWidgetsSafely()
-        return seedProjectId
-    }
 
     suspend fun saveProject(project: HvacProject) {
         withContext(Dispatchers.IO) {
