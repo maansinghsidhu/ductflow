@@ -6,12 +6,11 @@ import androidx.room.Database
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
-import androidx.room.Insert
-import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.Upsert
 import com.northfield.ductflow.domain.ClimateZonePreset
 import com.northfield.ductflow.domain.HvacProject
 import com.northfield.ductflow.domain.RoomBlock
@@ -178,16 +177,16 @@ interface DuctFlowDao {
     @Query("SELECT * FROM room_blocks ORDER BY sortOrder ASC")
     suspend fun getAllRooms(): List<RoomBlockEntity>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertProject(project: ProjectEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertProjects(projects: List<ProjectEntity>)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertRoom(room: RoomBlockEntity)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun upsertRooms(rooms: List<RoomBlockEntity>)
 
     @Query("DELETE FROM room_blocks WHERE id = :roomId")
