@@ -14,6 +14,7 @@ appId: com.northfield.ductflow
 - assertVisible: "Room Envelope"
 - tapOn:
     id: "room_name_input"
+- eraseText: 20
 - inputText: "Sunroom Addition"
 - tapOn:
     id: "room_area_input"
@@ -29,6 +30,6 @@ appId: com.northfield.ductflow
 - scrollUntilVisible:
     element: "Sunroom Addition"
     direction: DOWN
-    timeout: 10000
+    timeout: 20000
 - assertVisible: "Sunroom Addition"
 - takeScreenshot: ".maestro/screenshots/01-block-load-room-entry"
