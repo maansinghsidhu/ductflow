@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DuctFlow</string>
+    <string name="widget_name">Resumen de Carga DuctFlow</string>
+    <string name="widget_description">Muestra BTU de calefacción/refrigeración activa, CFM y presión estática objetivo.</string>
+    <string name="widget_loading">Cargando telemetría HVAC…</string>
+    <string name="shortcut_add_room_short">+ Carga de Sala</string>
+    <string name="shortcut_add_room_long">Añadir Bloque Térmico de Sala</string>
+    <string name="shortcut_ductulator_short">Dial Ductulator</string>
+    <string name="shortcut_ductulator_long">Abrir Ductulator de Fricción Igual</string>
+
+    <string name="studio_mode_floor">Plano</string>
+    <string name="studio_mode_ductulator">Ductulator</string>
+    <string name="studio_mode_schedule">Horario</string>
+
+    <string name="action_add_room">Añadir Sala</string>
+    <string name="action_ai_scan">Escaneo IA</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="action_export_pdf">PDF Permiso</string>
+    <string name="action_share_text">Compartir Texto</string>
+    <string name="action_import_json">Importar JSON</string>
+    <string name="action_export_json">Exportar JSON</string>
+    <string name="action_reset_view">Restablecer Zoom</string>
+    <string name="action_settings">Ajustes</string>
+    <string name="action_upgrade_pro">Mejorar Pro</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+    <string name="action_sync_now">Sincronizar</string>
+
+    <string name="label_cooling_btu">Refrigeración</string>
+    <string name="label_heating_btu">Calefacción</string>
+    <string name="label_total_cfm">Flujo de Aire</string>
+    <string name="label_static_pressure">Estática</string>
+    <string name="label_tonnage">Tonelaje</string>
+    <string name="label_rooms">Salas</string>
+    <string name="label_pro_badge">PRO</string>
+    <string name="label_free_badge">GRATIS</string>
+
+    <string name="empty_rooms_title">Sin Bloques Térmicos Aún</string>
+    <string name="empty_rooms_body">Agrega tu primera sala o escanea una foto de plano para calcular cargas Manual J y conductos Manual D.</string>
+
+    <string name="paywall_title">DuctFlow Pro Studio</string>
+    <string name="paywall_subtitle">Desbloquea escaneo IA de planos, PDFs de permisos, archivo de múltiples casas y sincronización en la nube.</string>
+    <string name="settings_title">Ajustes y Sincronización</string>
+</resources>

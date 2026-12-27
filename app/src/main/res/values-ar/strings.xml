@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DuctFlow</string>
+    <string name="widget_name">ملخص أحمال DuctFlow</string>
+    <string name="widget_description">يعرض وحدات BTU النشطة للتدفئة والتبريد، تدفق الهواء CFM والضغط الاستاتيكي.</string>
+    <string name="widget_loading">جاري تحميل قراءات HVAC…</string>
+    <string name="shortcut_add_room_short">+ حمل الغرفة</string>
+    <string name="shortcut_add_room_long">إضافة كتلة حرارية للغرفة</string>
+    <string name="shortcut_ductulator_short">قرص حساب المجاري</string>
+    <string name="shortcut_ductulator_long">فتح حاسبة المجاري ذات الاحتكاك المتساوي</string>
+
+    <string name="studio_mode_floor">المخطط</string>
+    <string name="studio_mode_ductulator">حاسبة المجاري</string>
+    <string name="studio_mode_schedule">الجدول</string>
+
+    <string name="action_add_room">إضافة غرفة</string>
+    <string name="action_ai_scan">مسح بالذكاء الاصطناعي</string>
+    <string name="action_export_csv">تصدير CSV</string>
+    <string name="action_export_pdf">PDF التراخيص</string>
+    <string name="action_share_text">مشاركة النص</string>
+    <string name="action_import_json">استيراد JSON</string>
+    <string name="action_export_json">تصدير JSON</string>
+    <string name="action_reset_view">إعادة تعيين التقريب</string>
+    <string name="action_settings">الإعدادات</string>
+    <string name="action_upgrade_pro">ترقية Pro</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+    <string name="action_sync_now">مزامنة السحاب</string>
+
+    <string name="label_cooling_btu">التبريد</string>
+    <string name="label_heating_btu">التدفئة</string>
+    <string name="label_total_cfm">تدفق الهواء</string>
+    <string name="label_static_pressure">الاستاتيكي</string>
+    <string name="label_tonnage">التبريد بالطن</string>
+    <string name="label_rooms">الغرف</string>
+    <string name="label_pro_badge">PRO</string>
+    <string name="label_free_badge">مجاني</string>
+
+    <string name="empty_rooms_title">لا توجد كتل حرارية بعد</string>
+    <string name="empty_rooms_body">أضف غرفتك الأولى أو امسح مخططاً ضوئياً لحساب أحمال Manual J ومجاري Manual D.</string>
+
+    <string name="paywall_title">DuctFlow Pro Studio</string>
+    <string name="paywall_subtitle">افتح مسح المخططات بالذكاء الاصطناعي، ملفات PDF للتراخيص، أرشيف المنازل والمزامنة السحابية.</string>
+    <string name="settings_title">الإعدادات والمزامنة</string>
+</resources>

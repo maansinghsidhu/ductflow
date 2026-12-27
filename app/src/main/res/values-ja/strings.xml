@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DuctFlow</string>
+    <string name="widget_name">DuctFlow 負荷サマリー</string>
+    <string name="widget_description">有効な冷暖房BTU、CFM、目標静圧を表示します。</string>
+    <string name="widget_loading">HVACテレメトリを読み込み中…</string>
+    <string name="shortcut_add_room_short">+ 部屋の負荷</string>
+    <string name="shortcut_add_room_long">部屋の熱ブロックを追加</string>
+    <string name="shortcut_ductulator_short">ダクトレーターダイヤル</string>
+    <string name="shortcut_ductulator_long">等摩擦ダクトレーターを開く</string>
+
+    <string name="studio_mode_floor">フロア</string>
+    <string name="studio_mode_ductulator">ダクトレーター</string>
+    <string name="studio_mode_schedule">スケジュール</string>
+
+    <string name="action_add_room">部屋を追加</string>
+    <string name="action_ai_scan">AIスキャン</string>
+    <string name="action_export_csv">CSVエクスポート</string>
+    <string name="action_export_pdf">許可証PDF</string>
+    <string name="action_share_text">テキスト共有</string>
+    <string name="action_import_json">JSONインポート</string>
+    <string name="action_export_json">JSONエクスポート</string>
+    <string name="action_reset_view">ズームリセット</string>
+    <string name="action_settings">設定</string>
+    <string name="action_upgrade_pro">Proにアップグレード</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_delete">削除</string>
+    <string name="action_restore_purchases">購入を復元</string>
+    <string name="action_sync_now">クラウド同期</string>
+
+    <string name="label_cooling_btu">冷房</string>
+    <string name="label_heating_btu">暖房</string>
+    <string name="label_total_cfm">風量</string>
+    <string name="label_static_pressure">静圧</string>
+    <string name="label_tonnage">トン数</string>
+    <string name="label_rooms">部屋</string>
+    <string name="label_pro_badge">PRO</string>
+    <string name="label_free_badge">無料</string>
+
+    <string name="empty_rooms_title">熱ブロックがありません</string>
+    <string name="empty_rooms_body">最初の部屋を追加するか、図面をスキャンしてManual J負荷とManual Dダクトを計算します。</string>
+
+    <string name="paywall_title">DuctFlow Pro Studio</string>
+    <string name="paywall_subtitle">AI図面スキャン、許可証PDF、複数住宅アーカイブ、クラウド同期を解除します。</string>
+    <string name="settings_title">設定 &amp; 同期</string>
+</resources>

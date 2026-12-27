@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DuctFlow</string>
+    <string name="widget_name">DuctFlow 부하 요약</string>
+    <string name="widget_description">활성 냉난방 BTU, CFM 및 정압 목표를 표시합니다.</string>
+    <string name="widget_loading">HVAC 원격 측정 로딩 중…</string>
+    <string name="shortcut_add_room_short">+ 방 부하</string>
+    <string name="shortcut_add_room_long">방 열 차단 블록 추가</string>
+    <string name="shortcut_ductulator_short">덕레이터 다이얼</string>
+    <string name="shortcut_ductulator_long">동일 마찰 덕레이터 열기</string>
+
+    <string name="studio_mode_floor">도면</string>
+    <string name="studio_mode_ductulator">덕레이터</string>
+    <string name="studio_mode_schedule">일정</string>
+
+    <string name="action_add_room">방 추가</string>
+    <string name="action_ai_scan">AI 스캔</string>
+    <string name="action_export_csv">CSV 내보내기</string>
+    <string name="action_export_pdf">허가증 PDF</string>
+    <string name="action_share_text">텍스트 공유</string>
+    <string name="action_import_json">JSON 가져오기</string>
+    <string name="action_export_json">JSON 내보내기</string>
+    <string name="action_reset_view">확대/축소 초기화</string>
+    <string name="action_settings">설정</string>
+    <string name="action_upgrade_pro">Pro 업그레이드</string>
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_restore_purchases">구매 복원</string>
+    <string name="action_sync_now">클라우드 동기화</string>
+
+    <string name="label_cooling_btu">냉방</string>
+    <string name="label_heating_btu">난방</string>
+    <string name="label_total_cfm">풍량</string>
+    <string name="label_static_pressure">정압</string>
+    <string name="label_tonnage">톤수</string>
+    <string name="label_rooms">방</string>
+    <string name="label_pro_badge">PRO</string>
+    <string name="label_free_badge">무료</string>
+
+    <string name="empty_rooms_title">열 블록이 없습니다</string>
+    <string name="empty_rooms_body">첫 번째 방을 추가하거나 도면 사진을 스캔하여 Manual J 부하와 Manual D 덕트를 계산하세요.</string>
+
+    <string name="paywall_title">DuctFlow Pro Studio</string>
+    <string name="paywall_subtitle">AI 도면 스캔, 허가증 PDF, 다중 주택 아카이브 및 클라우드 동기화를 잠금 해제하세요.</string>
+    <string name="settings_title">설정 &amp; 동기화</string>
+</resources>

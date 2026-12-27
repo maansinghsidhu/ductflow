@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DuctFlow</string>
+    <string name="widget_name">Resumo de Carga DuctFlow</string>
+    <string name="widget_description">Mostra BTU de aquecimento/resfriamento ativo, CFM e pressão estática alvo.</string>
+    <string name="widget_loading">Carregando telemetria HVAC…</string>
+    <string name="shortcut_add_room_short">+ Carga de Cômodo</string>
+    <string name="shortcut_add_room_long">Adicionar Bloco Térmico de Cômodo</string>
+    <string name="shortcut_ductulator_short">Dial Ductulator</string>
+    <string name="shortcut_ductulator_long">Abrir Ductulator de Fricção Igual</string>
+
+    <string name="studio_mode_floor">Planta</string>
+    <string name="studio_mode_ductulator">Ductulator</string>
+    <string name="studio_mode_schedule">Cronograma</string>
+
+    <string name="action_add_room">Adicionar Cômodo</string>
+    <string name="action_ai_scan">Varredura IA</string>
+    <string name="action_export_csv">Exportar CSV</string>
+    <string name="action_export_pdf">PDF Permissão</string>
+    <string name="action_share_text">Compartilhar Texto</string>
+    <string name="action_import_json">Importar JSON</string>
+    <string name="action_export_json">Exportar JSON</string>
+    <string name="action_reset_view">Redefinir Zoom</string>
+    <string name="action_settings">Configurações</string>
+    <string name="action_upgrade_pro">Atualizar Pro</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+    <string name="action_sync_now">Sincronizar Nuvem</string>
+
+    <string name="label_cooling_btu">Resfriamento</string>
+    <string name="label_heating_btu">Aquecimento</string>
+    <string name="label_total_cfm">Vazão de Ar</string>
+    <string name="label_static_pressure">Estática</string>
+    <string name="label_tonnage">Tonelagem</string>
+    <string name="label_rooms">Cômodos</string>
+    <string name="label_pro_badge">PRO</string>
+    <string name="label_free_badge">GRÁTIS</string>
+
+    <string name="empty_rooms_title">Nenhum Bloco Térmico Ainda</string>
+    <string name="empty_rooms_body">Adicione seu primeiro cômodo ou escaneie uma foto de planta para calcular cargas Manual J e dutos Manual D.</string>
+
+    <string name="paywall_title">DuctFlow Pro Studio</string>
+    <string name="paywall_subtitle">Desbloqueie escaneamento de planta por IA, PDFs de licença, arquivo multi-casa e sincronização cloud.</string>
+    <string name="settings_title">Configurações &amp; Sincronização</string>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="add_room_load"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_room"
+        android:shortcutShortLabel="@string/shortcut_add_room_short"
+        android:shortcutLongLabel="@string/shortcut_add_room_long">
+        <intent
+            android:action="com.northfield.ductflow.action.ADD_ROOM"
+            android:targetPackage="com.northfield.ductflow"
+            android:targetClass="com.northfield.ductflow.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="ductulator_dial"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_dial"
+        android:shortcutShortLabel="@string/shortcut_ductulator_short"
+        android:shortcutLongLabel="@string/shortcut_ductulator_long">
+        <intent
+            android:action="com.northfield.ductflow.action.DUCTULATOR"
+            android:targetPackage="com.northfield.ductflow"
+            android:targetClass="com.northfield.ductflow.MainActivity" />
+    </shortcut>
+</shortcuts>
