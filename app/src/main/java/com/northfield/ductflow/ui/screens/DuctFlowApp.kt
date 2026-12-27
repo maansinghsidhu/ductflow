@@ -48,6 +48,7 @@ import com.northfield.ductflow.ui.theme.DuctFlowTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -95,11 +96,19 @@ fun DuctFlowApp(
                 runCatching {
                     withContext(Dispatchers.IO) {
                         context.contentResolver.openInputStream(uri)?.use { input ->
-                            val buffer = input.readNBytes(ScheduleCodec.MAX_IMPORT_JSON_BYTES + 1)
-                            require(buffer.size <= ScheduleCodec.MAX_IMPORT_JSON_BYTES) {
-                                "Import file exceeds 1 MB limit."
+                            val out = ByteArrayOutputStream()
+                            val chunk = ByteArray(8192)
+                            var totalRead = 0
+                            while (true) {
+                                val read = input.read(chunk)
+                                if (read <= 0) break
+                                totalRead += read
+                                require(totalRead <= ScheduleCodec.MAX_IMPORT_JSON_BYTES) {
+                                    "Import file exceeds 1 MB limit."
+                                }
+                                out.write(chunk, 0, read)
                             }
-                            String(buffer, Charsets.UTF_8)
+                            out.toString(Charsets.UTF_8.name())
                         }.orEmpty()
                     }
                 }.onSuccess { rawJson ->
