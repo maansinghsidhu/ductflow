@@ -3,6 +3,7 @@ package com.northfield.ductflow.ui
 import android.content.Context
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -11,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Density
 import androidx.room.Room
@@ -90,7 +92,9 @@ class DuctFlowUiTest {
         composeRule.onNodeWithTag("room_name_input").performTextReplacement("Studio Loft")
         composeRule.onNodeWithTag("room_area_input").performTextReplacement("340")
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("room_save_button").assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("room_save_button")
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
 
         composeRule.waitUntil(timeoutMillis = 10_000) {

@@ -214,9 +214,11 @@ fun FloorZoneCanvas(
                                 color = primaryInk,
                             ),
                         )
+                        val cfmLabel = "${result.supplyCfm} CFM · " +
+                            "${result.branchDuct.standardRoundDiameterIn}\" Rd"
                         drawCompactLabel(
                             textMeasurer = textMeasurer,
-                            text = "${result.supplyCfm} CFM · ${result.branchDuct.standardRoundDiameterIn}\" Rd",
+                            text = cfmLabel,
                             topLeft = Offset(padX, padY + 19f * zoom),
                             style = TextStyle(
                                 fontFamily = IbmPlexMonoFamily,
@@ -349,21 +351,18 @@ private fun buildRoomRects(roomResults: List<RoomLoadResult>): List<Pair<RoomLoa
 private fun velocityColor(
     zone: DuctVelocityZone,
     isDark: Boolean,
-): Color =
-    when (zone) {
-        DuctVelocityZone.QUIET -> {
-            if (isDark) DuctFlowColors.AcousticQuietDark else DuctFlowColors.AcousticQuietLight
-        }
-        DuctVelocityZone.OPTIMAL -> {
-            if (isDark) DuctFlowColors.AcousticOptimalDark else DuctFlowColors.AcousticOptimalLight
-        }
-        DuctVelocityZone.CAUTION -> {
-            if (isDark) DuctFlowColors.AcousticCautionDark else DuctFlowColors.AcousticCautionLight
-        }
-        DuctVelocityZone.NOISY -> {
-            if (isDark) DuctFlowColors.AcousticNoisyDark else DuctFlowColors.AcousticNoisyLight
-        }
+): Color {
+    val quiet = if (isDark) DuctFlowColors.AcousticQuietDark else DuctFlowColors.AcousticQuietLight
+    val optimal = if (isDark) DuctFlowColors.AcousticOptimalDark else DuctFlowColors.AcousticOptimalLight
+    val caution = if (isDark) DuctFlowColors.AcousticCautionDark else DuctFlowColors.AcousticCautionLight
+    val noisy = if (isDark) DuctFlowColors.AcousticNoisyDark else DuctFlowColors.AcousticNoisyLight
+    return when (zone) {
+        DuctVelocityZone.QUIET -> quiet
+        DuctVelocityZone.OPTIMAL -> optimal
+        DuctVelocityZone.CAUTION -> caution
+        DuctVelocityZone.NOISY -> noisy
     }
+}
 
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCompactLabel(
     textMeasurer: TextMeasurer,
