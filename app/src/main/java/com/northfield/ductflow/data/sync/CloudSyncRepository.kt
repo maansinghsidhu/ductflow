@@ -105,7 +105,10 @@ class CloudSyncRepository(
             val result = try {
                 credentialManager.getCredential(activity, request)
             } catch (noCred: NoCredentialException) {
-                error("No Google account found on this device. Sign in to Google Play first.")
+                throw IllegalStateException(
+                    "No Google account found on this device. Sign in to Google Play first.",
+                    noCred,
+                )
             }
             val googleIdTokenCredential = GoogleIdTokenCredential.createFrom(result.credential.data)
             val firebaseCredential = GoogleAuthProvider.getCredential(googleIdTokenCredential.idToken, null)
