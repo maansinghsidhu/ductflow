@@ -99,15 +99,16 @@ class DuctFlowViewModel(
     private val _snackbarMessages = MutableSharedFlow<String>(extraBufferCapacity = 8)
     val snackbarMessages: SharedFlow<String> = _snackbarMessages.asSharedFlow()
 
-    private var bootstrapJob: Job? = null
+    private var seedJob: Job? = null
+    private var observeJob: Job? = null
 
     init {
         bootstrap()
     }
 
     private fun bootstrap() {
-        bootstrapJob?.cancel()
-        bootstrapJob = viewModelScope.launch {
+        seedJob?.cancel()
+        seedJob = viewModelScope.launch {
             runCatching {
                 repository.ensureSeededAndResolveActiveProject()
                 cloudSyncRepository.refreshStatus()
@@ -138,8 +139,8 @@ class DuctFlowViewModel(
             }
         }
 
-        bootstrapJob?.cancel()
-        bootstrapJob = viewModelScope.launch {
+        observeJob?.cancel()
+        observeJob = viewModelScope.launch {
             combine(
                 activeRoomsFlow,
                 entitlementRepository.state,

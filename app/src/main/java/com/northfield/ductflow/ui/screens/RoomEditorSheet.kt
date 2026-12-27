@@ -58,7 +58,9 @@ fun RoomEditorSheet(
         mutableStateOf(initialRoom.windowAreaSqFt.toInt().toString())
     }
     var wallRText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.wallRValue.toInt().toString()) }
-    var ceilingRText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.ceilingRValue.toInt().toString()) }
+    var ceilingRText by rememberSaveable(initialRoom.id) {
+        mutableStateOf(initialRoom.ceilingRValue.toInt().toString())
+    }
     var shgcText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.windowShgc.toString()) }
     var occupantsText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.occupantCount.toString()) }
     var wattsText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.internalWatts.toInt().toString()) }
