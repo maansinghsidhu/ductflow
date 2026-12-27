@@ -336,8 +336,8 @@ fun FloorZoneCanvas(
     }
 }
 
-private fun buildRoomRects(roomResults: List<RoomLoadResult>): List<Pair<RoomLoadResult, Rect>> {
-    return roomResults.mapIndexed { idx, result ->
+private fun buildRoomRects(roomResults: List<RoomLoadResult>): List<Pair<RoomLoadResult, Rect>> =
+    roomResults.mapIndexed { idx, result ->
         val col = idx % 2
         val row = idx / 2
         val baseX = if (result.room.canvasX > 0f) result.room.canvasX else 32f + col * 265f
@@ -347,7 +347,6 @@ private fun buildRoomRects(roomResults: List<RoomLoadResult>): List<Pair<RoomLoa
         val h = 112f
         result to Rect(baseX, baseY, baseX + w, baseY + h)
     }
-}
 
 private fun velocityColor(
     zone: DuctVelocityZone,

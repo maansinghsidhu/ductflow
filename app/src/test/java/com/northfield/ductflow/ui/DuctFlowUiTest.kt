@@ -32,6 +32,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -97,9 +98,20 @@ class DuctFlowUiTest {
             .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitForIdle()
 
-        composeRule.waitUntil(timeoutMillis = 10_000) {
-            viewModel.uiState.value.summary?.roomResults?.any { it.room.name == "Studio Loft" } == true
+        val deadlineMs = System.currentTimeMillis() + 10_000L
+        while (System.currentTimeMillis() < deadlineMs) {
+            composeRule.waitForIdle()
+            val rooms = viewModel.uiState.value.summary?.roomResults.orEmpty()
+            if (rooms.any { it.room.name == "Studio Loft" }) break
+            Thread.sleep(50L)
         }
+        val stateAfterSave = viewModel.uiState.value
+        val roomNames = stateAfterSave.summary?.roomResults?.map { it.room.name }.orEmpty()
+        assertTrue(
+            "Expected Studio Loft in rooms=$roomNames " +
+                "(editorOpen=${stateAfterSave.isRoomEditorOpen}, err=${stateAfterSave.errorMessage})",
+            roomNames.contains("Studio Loft"),
+        )
         composeRule.onNodeWithTag("floor_studio_list").performScrollToNode(hasText("Studio Loft"))
         composeRule.onNodeWithText("Studio Loft").assertIsDisplayed()
 
