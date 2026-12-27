@@ -22,7 +22,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        viewModel.handleShortcutAction(intent?.action)
+        if (savedInstanceState == null) {
+            viewModel.handleShortcutAction(intent?.action)
+        }
 
         setContent {
             val windowSizeClass = calculateWindowSizeClass(this)

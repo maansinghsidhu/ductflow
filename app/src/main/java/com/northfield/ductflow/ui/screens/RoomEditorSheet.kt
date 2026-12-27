@@ -25,40 +25,46 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.ductflow.R
 import com.northfield.ductflow.domain.RoomBlock
 import com.northfield.ductflow.domain.WindowOrientation
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun RoomEditorSheet(
     initialRoom: RoomBlock,
     onSave: (RoomBlock) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var name by remember(initialRoom.id) { mutableStateOf(initialRoom.name) }
-    var areaText by remember(initialRoom.id) { mutableStateOf(initialRoom.floorAreaSqFt.toInt().toString()) }
-    var heightText by remember(initialRoom.id) { mutableStateOf(initialRoom.ceilingHeightFt.toString()) }
-    var wallAreaText by remember(initialRoom.id) {
+    var name by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.name) }
+    var areaText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.floorAreaSqFt.toInt().toString()) }
+    var heightText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.ceilingHeightFt.toString()) }
+    var wallAreaText by rememberSaveable(initialRoom.id) {
         mutableStateOf(initialRoom.exteriorWallAreaSqFt.toInt().toString())
     }
-    var windowAreaText by remember(initialRoom.id) { mutableStateOf(initialRoom.windowAreaSqFt.toInt().toString()) }
-    var wallRText by remember(initialRoom.id) { mutableStateOf(initialRoom.wallRValue.toInt().toString()) }
-    var ceilingRText by remember(initialRoom.id) { mutableStateOf(initialRoom.ceilingRValue.toInt().toString()) }
-    var shgcText by remember(initialRoom.id) { mutableStateOf(initialRoom.windowShgc.toString()) }
-    var occupantsText by remember(initialRoom.id) { mutableStateOf(initialRoom.occupantCount.toString()) }
-    var wattsText by remember(initialRoom.id) { mutableStateOf(initialRoom.internalWatts.toInt().toString()) }
-    var orientation by remember(initialRoom.id) { mutableStateOf(initialRoom.primaryWindowOrientation) }
-    var hasReturn by remember(initialRoom.id) { mutableStateOf(initialRoom.hasDedicatedReturn) }
-    var validationError by remember { mutableStateOf<String?>(null) }
+    var windowAreaText by rememberSaveable(initialRoom.id) {
+        mutableStateOf(initialRoom.windowAreaSqFt.toInt().toString())
+    }
+    var wallRText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.wallRValue.toInt().toString()) }
+    var ceilingRText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.ceilingRValue.toInt().toString()) }
+    var shgcText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.windowShgc.toString()) }
+    var occupantsText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.occupantCount.toString()) }
+    var wattsText by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.internalWatts.toInt().toString()) }
+    var orientation by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.primaryWindowOrientation) }
+    var hasReturn by rememberSaveable(initialRoom.id) { mutableStateOf(initialRoom.hasDedicatedReturn) }
+    var validationError by rememberSaveable { mutableStateOf<String?>(null) }
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
@@ -69,6 +75,7 @@ fun RoomEditorSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -86,6 +93,9 @@ fun RoomEditorSheet(
                 Text(
                     text = "Room Envelope",
                     style = MaterialTheme.typography.titleMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
                 )
                 Button(
                     onClick = {
@@ -213,17 +223,17 @@ fun RoomEditorSheet(
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                     )
+                }
+
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = shgcText,
                         onValueChange = { shgcText = it },
-                        label = { Text("SHGC") },
+                        label = { Text("Window SHGC") },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                     )
-                }
-
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
                         value = occupantsText,
                         onValueChange = { occupantsText = it },
@@ -232,15 +242,16 @@ fun RoomEditorSheet(
                         singleLine = true,
                         modifier = Modifier.weight(1f),
                     )
-                    OutlinedTextField(
-                        value = wattsText,
-                        onValueChange = { wattsText = it },
-                        label = { Text("Internal Watts") },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        singleLine = true,
-                        modifier = Modifier.weight(1f),
-                    )
                 }
+
+                OutlinedTextField(
+                    value = wattsText,
+                    onValueChange = { wattsText = it },
+                    label = { Text("Internal Watts") },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
 
                 Text("Dominant Window Exposure", style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -259,7 +270,11 @@ fun RoomEditorSheet(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Dedicated Return Duct", style = MaterialTheme.typography.bodyMedium)
+                    Text(
+                        text = "Dedicated Return Duct",
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f).padding(end = 12.dp),
+                    )
                     Switch(
                         checked = hasReturn,
                         onCheckedChange = { hasReturn = it },

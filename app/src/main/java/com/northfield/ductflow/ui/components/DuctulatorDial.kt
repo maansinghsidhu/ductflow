@@ -2,11 +2,14 @@ package com.northfield.ductflow.ui.components
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,11 +29,13 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.ductflow.domain.DuctSizingResult
 import com.northfield.ductflow.domain.DuctVelocityZone
 import com.northfield.ductflow.ui.DialAdjustTarget
 import com.northfield.ductflow.ui.theme.DuctFlowColors
+import com.northfield.ductflow.ui.theme.LocalIsDarkTheme
 import com.northfield.ductflow.ui.theme.monoTelemetryStyle
 import java.util.Locale
 import kotlin.math.PI
@@ -47,14 +52,14 @@ fun DuctulatorDial(
     onFrictionChanged: (Double) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val isDark = isSystemInDarkTheme() || MaterialTheme.colorScheme.background == DuctFlowColors.DarkBackground
+    val isDark = LocalIsDarkTheme.current
     val haptics = LocalHapticFeedback.current
     var lastHapticBucket by remember { mutableIntStateOf(-1) }
 
     val primaryColor = MaterialTheme.colorScheme.primary
     val secondaryColor = MaterialTheme.colorScheme.secondary
-    val trackBg = MaterialTheme.colorScheme.surfaceVariant
-    val tickColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
+    val trackBg = if (isDark) Color(0xFF476480) else Color(0xFF8CA0B5)
+    val tickColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
 
     val zoneColor = when (sizing.velocityZone) {
         DuctVelocityZone.QUIET -> {
@@ -82,13 +87,15 @@ fun DuctulatorDial(
 
     Box(
         modifier = modifier
-            .size(276.dp)
+            .sizeIn(maxWidth = 276.dp, maxHeight = 276.dp)
+            .fillMaxWidth()
+            .aspectRatio(1f)
             .testTag("ductulator_dial"),
         contentAlignment = Alignment.Center,
     ) {
         Canvas(
             modifier = Modifier
-                .size(276.dp)
+                .fillMaxSize()
                 .pointerInput(adjustTarget) {
                     detectDragGestures { change, _ ->
                         change.consume()
@@ -176,7 +183,7 @@ fun DuctulatorDial(
 
             // Inner Velocity Acoustic Threshold Arc
             drawArc(
-                color = trackBg.copy(alpha = 0.7f),
+                color = trackBg.copy(alpha = 0.85f),
                 startAngle = startAngleDeg,
                 sweepAngle = sweepTotalDeg,
                 useCenter = false,
@@ -201,42 +208,51 @@ fun DuctulatorDial(
                 y = center.y + (outerRadius * sin(handleRad)).toFloat(),
             )
             drawCircle(
-                color = Color.White,
-                radius = 13f,
+                color = if (isDark) Color(0xFF0D1B2A) else Color.White,
+                radius = 14f,
                 center = handlePos,
             )
             drawCircle(
                 color = activeColor,
-                radius = 9f,
+                radius = 10f,
                 center = handlePos,
             )
         }
 
         Column(
+            modifier = Modifier.padding(horizontal = 42.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(
                 text = "${sizing.standardRoundDiameterIn}\" Ø",
-                style = monoTelemetryStyle(30f, FontWeight.Bold),
+                style = monoTelemetryStyle(26f, FontWeight.Bold),
                 color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.testTag("dial_round_size"),
             )
             Text(
                 text = "${sizing.cfm} CFM · ${sizing.velocityFpm} FPM",
-                style = monoTelemetryStyle(13f, FontWeight.SemiBold),
+                style = monoTelemetryStyle(12f, FontWeight.SemiBold),
                 color = zoneColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.testTag("dial_velocity_readout"),
             )
             Text(
                 text = "Rect ${sizing.rectangularWidthIn}×${sizing.rectangularHeightIn}\"",
-                style = monoTelemetryStyle(12f, FontWeight.Medium),
+                style = monoTelemetryStyle(11.5f, FontWeight.Medium),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = "${String.format(Locale.US, "%.2f", sizing.frictionRatePer100Ft)} in.wc/100ft",
-                style = monoTelemetryStyle(11f, FontWeight.Normal),
+                style = monoTelemetryStyle(10.5f, FontWeight.Normal),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }

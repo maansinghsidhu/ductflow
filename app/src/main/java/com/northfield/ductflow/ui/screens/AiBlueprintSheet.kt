@@ -32,14 +32,18 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.ductflow.domain.AiBlueprintAnalysis
 import com.northfield.ductflow.ui.theme.monoTelemetryStyle
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
 @Composable
 fun AiBlueprintSheet(
     isAnalyzing: Boolean,
@@ -66,6 +70,7 @@ fun AiBlueprintSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -96,7 +101,7 @@ fun AiBlueprintSheet(
                 ) {
                     Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Pick Floorplan")
+                    Text("Pick Floorplan", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 FilledTonalButton(
                     onClick = onRunSampleScan,
@@ -161,7 +166,11 @@ fun AiBlueprintSheet(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
-                                Text(room.name, style = MaterialTheme.typography.titleMedium)
+                                Text(
+                                    text = room.name,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    modifier = Modifier.weight(1f).padding(end = 8.dp),
+                                )
                                 Text(
                                     text = "${room.floorAreaSqFt.toInt()} sf · ${room.orientation.label}",
                                     style = monoTelemetryStyle(12f, FontWeight.SemiBold),

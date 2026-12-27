@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.ductflow.domain.ProjectLoadSummary
 import com.northfield.ductflow.ui.DialAdjustTarget
@@ -68,7 +69,7 @@ fun DuctulatorScreen(
                     .defaultMinSize(minHeight = 48.dp)
                     .testTag("dial_mode_cfm"),
             ) {
-                Text("Dial CFM")
+                Text("Dial CFM", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             SegmentedButton(
                 selected = state.adjustTarget == DialAdjustTarget.FRICTION_RATE,
@@ -78,7 +79,7 @@ fun DuctulatorScreen(
                     .defaultMinSize(minHeight = 48.dp)
                     .testTag("dial_mode_friction"),
             ) {
-                Text("Dial Friction")
+                Text("Dial Friction", maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
 
@@ -132,7 +133,11 @@ fun DuctulatorScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Airflow Rate", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = "Airflow Rate",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f).padding(end = 8.dp),
+                    )
                     Text(
                         text = "${state.cfm} CFM",
                         style = monoTelemetryStyle(15f, FontWeight.Bold),
@@ -166,7 +171,11 @@ fun DuctulatorScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text("Friction Loss Rate", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = "Friction Loss Rate",
+                        style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.weight(1f).padding(end = 8.dp),
+                    )
                     Text(
                         text = "${String.format(Locale.US, "%.2f", state.frictionRate)} in.wc/100ft",
                         style = monoTelemetryStyle(14f, FontWeight.Bold),

@@ -1,0 +1,41 @@
+appId: com.northfield.ductflow
+---
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible:
+      id: "mode_schedule"
+    timeout: 10000
+- tapOn:
+    id: "mode_schedule"
+- assertVisible:
+    id: "schedule_export_screen"
+- assertVisible: "Main Trunk & Plenum Sizing"
+- tapOn:
+    id: "export_csv_button"
+- waitForAnimationToEnd
+- pressKey: back
+- extendedWaitUntil:
+    visible:
+      id: "schedule_export_screen"
+    timeout: 5000
+- tapOn:
+    id: "tier_badge_button"
+- scrollUntilVisible:
+    element:
+      id: "paywall_debug_pro_switch"
+    direction: DOWN
+    timeout: 5000
+- tapOn:
+    id: "paywall_debug_pro_switch"
+- scrollUntilVisible:
+    element: "Close"
+    direction: DOWN
+    timeout: 5000
+- tapOn: "Close"
+- scrollUntilVisible:
+    element: "2-Stage vs. Inverter Heat Pump Matrix"
+    direction: DOWN
+    timeout: 5000
+- assertNotVisible: "Unlock Pro"
+- takeScreenshot: ".maestro/screenshots/03-csv-schedule-export"

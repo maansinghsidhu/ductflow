@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.northfield.ductflow.BuildConfig
 import com.northfield.ductflow.data.AppContainer
 import com.northfield.ductflow.data.ai.AiBlueprintAnalyzer
 import com.northfield.ductflow.data.billing.EntitlementRepository
@@ -26,6 +27,7 @@ import com.northfield.ductflow.domain.ProjectLoadSummary
 import com.northfield.ductflow.domain.RoomBlock
 import com.northfield.ductflow.domain.ScheduleCodec
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -97,12 +99,15 @@ class DuctFlowViewModel(
     private val _snackbarMessages = MutableSharedFlow<String>(extraBufferCapacity = 8)
     val snackbarMessages: SharedFlow<String> = _snackbarMessages.asSharedFlow()
 
+    private var bootstrapJob: Job? = null
+
     init {
         bootstrap()
     }
 
     private fun bootstrap() {
-        viewModelScope.launch {
+        bootstrapJob?.cancel()
+        bootstrapJob = viewModelScope.launch {
             runCatching {
                 repository.ensureSeededAndResolveActiveProject()
                 cloudSyncRepository.refreshStatus()
@@ -133,7 +138,8 @@ class DuctFlowViewModel(
             }
         }
 
-        viewModelScope.launch {
+        bootstrapJob?.cancel()
+        bootstrapJob = viewModelScope.launch {
             combine(
                 activeRoomsFlow,
                 entitlementRepository.state,
@@ -442,6 +448,7 @@ class DuctFlowViewModel(
     }
 
     fun setDebugProPreview(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         viewModelScope.launch {
             entitlementRepository.setDebugProPreview(enabled)
             _snackbarMessages.tryEmit(

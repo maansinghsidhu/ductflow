@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.northfield.ductflow.R
 import com.northfield.ductflow.domain.ProjectLoadSummary
@@ -56,7 +57,23 @@ fun ScheduleExportScreen(
     onOpenPaywall: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    if (summary == null) return
+    if (summary == null) {
+        Surface(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+                .testTag("schedule_export_screen"),
+            shape = RoundedCornerShape(14.dp),
+            color = MaterialTheme.colorScheme.surface,
+        ) {
+            Text(
+                text = "Loading residence load schedule…",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(16.dp),
+            )
+        }
+        return
+    }
 
     LazyColumn(
         modifier = modifier
@@ -129,7 +146,11 @@ fun ScheduleExportScreen(
                         ) {
                             Icon(Icons.Outlined.Description, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(stringResource(R.string.action_export_json))
+                            Text(
+                                text = stringResource(R.string.action_export_json),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                         OutlinedButton(
                             onClick = onImportJsonBackup,
@@ -138,7 +159,11 @@ fun ScheduleExportScreen(
                                 .defaultMinSize(minHeight = 48.dp)
                                 .testTag("import_json_button"),
                         ) {
-                            Text(stringResource(R.string.action_import_json))
+                            Text(
+                                text = stringResource(R.string.action_import_json),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
                         }
                     }
                 }
@@ -199,7 +224,13 @@ fun ScheduleExportScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Text(row.room.name, style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = row.room.name,
+                            style = MaterialTheme.typography.titleMedium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f).padding(end = 8.dp),
+                        )
                         Text(
                             text = "${row.supplyCfm} CFM · ${row.branchDuct.standardRoundDiameterIn}\" Rd",
                             style = monoTelemetryStyle(13f, FontWeight.Bold),
@@ -235,6 +266,7 @@ fun ScheduleExportScreen(
                         Text(
                             text = "2-Stage vs. Inverter Heat Pump Matrix",
                             style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.weight(1f).padding(end = 8.dp),
                         )
                         if (!isPro) {
                             OutlinedButton(

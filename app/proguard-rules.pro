@@ -1,7 +1,7 @@
 # R8 Full Mode Keep Rules for DuctFlow
 
 # Kotlinx Serialization (AI Blueprint JSON + Project Backup JSON)
--keepattributes *Annotation*, InnerClasses
+-keepattributes *Annotation*, InnerClasses, Signature, Exceptions
 -dontnote kotlinx.serialization.AnnotationsKt
 -keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
 -keepclasseswithmembers class kotlinx.serialization.json.** { kotlinx.serialization.KSerializer serializer(...); }
@@ -11,6 +11,9 @@
 }
 -keepclasseswithmembers class com.northfield.ductflow.** {
     kotlinx.serialization.KSerializer serializer(...);
+}
+-keepclassmembers enum com.northfield.ductflow.** {
+    *;
 }
 
 # Room Database & Entities
@@ -36,5 +39,9 @@
 -keep class com.google.android.libraries.identity.googleid.** { *; }
 
 # Jetpack Glance Widgets
--keep class * extends androidx.glance.appwidget.GlanceAppWidget
--keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver
+-keep class * extends androidx.glance.appwidget.GlanceAppWidget {
+    <init>();
+}
+-keep class * extends androidx.glance.appwidget.GlanceAppWidgetReceiver {
+    <init>();
+}

@@ -6,8 +6,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import com.northfield.ductflow.data.local.ThemeModePreference
+
+val LocalIsDarkTheme = compositionLocalOf { false }
 
 @Composable
 fun DuctFlowTheme(
@@ -30,9 +34,11 @@ fun DuctFlowTheme(
         else -> DuctFlowLightScheme
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = DuctFlowTypography,
-        content = content,
-    )
+    CompositionLocalProvider(LocalIsDarkTheme provides isDark) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = DuctFlowTypography,
+            content = content,
+        )
+    }
 }

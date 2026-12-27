@@ -32,16 +32,19 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import com.northfield.ductflow.domain.ClimateZonePreset
 import com.northfield.ductflow.domain.HvacProject
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun ProjectArchiveSheet(
     projects: List<HvacProject>,
@@ -52,9 +55,9 @@ fun ProjectArchiveSheet(
     onDeleteProject: (String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var newName by remember { mutableStateOf("") }
-    var newAddress by remember { mutableStateOf("") }
-    var newZone by remember { mutableStateOf(ClimateZonePreset.ZONE_4_MIXED) }
+    var newName by rememberSaveable { mutableStateOf("") }
+    var newAddress by rememberSaveable { mutableStateOf("") }
+    var newZone by rememberSaveable { mutableStateOf(ClimateZonePreset.ZONE_4_MIXED) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -63,6 +66,7 @@ fun ProjectArchiveSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),

@@ -352,7 +352,7 @@ private fun RoomThermalBlockCard(
                     .fillMaxWidth()
                     .height(6.dp),
                 color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.65f),
             )
         }
     }

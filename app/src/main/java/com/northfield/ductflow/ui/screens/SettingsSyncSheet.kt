@@ -3,6 +3,7 @@ package com.northfield.ductflow.ui.screens
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -30,10 +31,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.northfield.ductflow.BuildConfig
@@ -47,7 +51,7 @@ import com.northfield.ductflow.domain.HvacProject
 import com.northfield.ductflow.ui.theme.monoTelemetryStyle
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
 @Composable
 fun SettingsSyncSheet(
     activeProject: HvacProject?,
@@ -74,6 +78,7 @@ fun SettingsSyncSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .semantics { testTagsAsResourceId = true }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -151,13 +156,15 @@ fun SettingsSyncSheet(
                 onCheckedChange = onMetricDisplayChanged,
                 testTag = "metric_units_switch",
             )
-            SettingToggleRow(
-                title = "Debug / Test Pro Preview",
-                subtitle = "Preview all Pro CAD features offline (${entitlement.tier.name})",
-                checked = entitlement.isDebugPreviewEnabled,
-                onCheckedChange = onDebugProPreviewChanged,
-                testTag = "settings_debug_pro_switch",
-            )
+            if (BuildConfig.DEBUG) {
+                SettingToggleRow(
+                    title = "Debug / Test Pro Preview",
+                    subtitle = "Preview all Pro CAD features offline (${entitlement.tier.name})",
+                    checked = entitlement.isDebugPreviewEnabled,
+                    onCheckedChange = onDebugProPreviewChanged,
+                    testTag = "settings_debug_pro_switch",
+                )
+            }
 
             HorizontalDivider()
 
@@ -237,6 +244,12 @@ fun SettingsSyncSheet(
                             context.startActivity(
                                 Intent(Intent.ACTION_VIEW, Uri.parse(BuildConfig.PRIVACY_POLICY_URL)),
                             )
+                        }.onFailure {
+                            Toast.makeText(
+                                context,
+                                "No browser app found for privacy policy link.",
+                                Toast.LENGTH_SHORT,
+                            ).show()
                         }
                     },
                     modifier = Modifier

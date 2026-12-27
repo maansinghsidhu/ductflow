@@ -13,6 +13,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.northfield.ductflow.BuildConfig
 import com.northfield.ductflow.data.local.PreferencesRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -131,7 +132,7 @@ class PlayBillingEntitlementRepository(
     override fun initialize() {
         scope.launch {
             preferencesRepository.preferencesFlow.collect { prefs ->
-                isDebugPreview = prefs.debugProPreview
+                isDebugPreview = BuildConfig.DEBUG && prefs.debugProPreview
                 recomputeEntitlement()
             }
         }
@@ -162,12 +163,13 @@ class PlayBillingEntitlementRepository(
     ) {
         val details = productDetailsMap[productId]
         if (!billingClient.isReady || details == null) {
-            _state.update {
-                it.copy(
-                    statusMessage = "Google Play store catalog unavailable offline. " +
-                        "Use Debug Pro Preview in Settings to test Pro features.",
-                )
+            val offlineMsg = if (BuildConfig.DEBUG) {
+                "Google Play store catalog unavailable offline. " +
+                    "Use Debug Pro Preview in Settings to test Pro features."
+            } else {
+                "Google Play store catalog unavailable offline. Connect to verify or restore purchases."
             }
+            _state.update { it.copy(statusMessage = offlineMsg) }
             connectIfNeeded()
             return
         }
@@ -197,6 +199,7 @@ class PlayBillingEntitlementRepository(
     }
 
     override suspend fun setDebugProPreview(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         preferencesRepository.setDebugProPreview(enabled)
         isDebugPreview = enabled
         recomputeEntitlement()
@@ -285,11 +288,11 @@ class PlayBillingEntitlementRepository(
         val updated = defaultPlanOptions().map { plan ->
             val details = productDetailsMap[plan.productId] ?: return@map plan
             val livePrice = if (plan.isSubscription) {
-                details.subscriptionOfferDetails
+                val phases = details.subscriptionOfferDetails
                     ?.firstOrNull()
                     ?.pricingPhases
                     ?.pricingPhaseList
-                    ?.firstOrNull()
+                (phases?.lastOrNull { it.priceAmountMicros > 0L } ?: phases?.lastOrNull())
                     ?.formattedPrice
             } else {
                 details.oneTimePurchaseOfferDetails?.formattedPrice
@@ -372,14 +375,15 @@ class PlayBillingEntitlementRepository(
     }
 
     private fun recomputeEntitlement() {
-        val isPro = hasPlayEntitlement || isDebugPreview
+        val activeDebugPreview = BuildConfig.DEBUG && isDebugPreview
+        val isPro = hasPlayEntitlement || activeDebugPreview
         _state.update {
             it.copy(
                 tier = if (isPro) AppTier.PRO else AppTier.FREE,
                 isPro = isPro,
                 isPendingPurchase = hasPendingPlayPurchase,
-                isDebugPreviewEnabled = isDebugPreview,
-                activeProductId = activePlayProductId ?: if (isDebugPreview) "debug_preview" else null,
+                isDebugPreviewEnabled = activeDebugPreview,
+                activeProductId = activePlayProductId ?: if (activeDebugPreview) "debug_preview" else null,
             )
         }
     }
