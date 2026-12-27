@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DuctFlow</string>
+    <string name="widget_name">DuctFlow लोड सारांश</string>
+    <string name="widget_description">सक्रिय हीटिंग/कूलिंग BTU, CFM और स्थिर दबाव लक्ष्य दिखाता है।</string>
+    <string name="widget_loading">HVAC टेलीमेट्री लोड हो रही है…</string>
+    <string name="shortcut_add_room_short">+ कमरा लोड</string>
+    <string name="shortcut_add_room_long">कमरा थर्मल ब्लॉक जोड़ें</string>
+    <string name="shortcut_ductulator_short">डक्ट्यूulator डायल</string>
+    <string name="shortcut_ductulator_long">समान घर्षण डक्ट्यूulator खोलें</string>
+
+    <string name="studio_mode_floor">फ्लोर</string>
+    <string name="studio_mode_ductulator">डक्ट्यूulator</string>
+    <string name="studio_mode_schedule">अनुसूची</string>
+
+    <string name="action_add_room">कमरा जोड़ें</string>
+    <string name="action_ai_scan">AI स्कैन</string>
+    <string name="action_export_csv">CSV निर्यात</string>
+    <string name="action_export_pdf">परमिट PDF</string>
+    <string name="action_share_text">टेक्स्ट साझा करें</string>
+    <string name="action_import_json">JSON आयात</string>
+    <string name="action_export_json">JSON निर्यात</string>
+    <string name="action_reset_view">ज़ूम रीसेट करें</string>
+    <string name="action_settings">सेटिंग्स</string>
+    <string name="action_upgrade_pro">प्रो अपग्रेड</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_delete">हटाएं</string>
+    <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="action_sync_now">सिंक करें</string>
+
+    <string name="label_cooling_btu">कूलिंग</string>
+    <string name="label_heating_btu">हीटिंग</string>
+    <string name="label_total_cfm">वायु प्रवाह</string>
+    <string name="label_static_pressure">स्थिर</string>
+    <string name="label_tonnage">टनटेज</string>
+    <string name="label_rooms">कमरे</string>
+    <string name="label_pro_badge">PRO</string>
+    <string name="label_free_badge">मुफ्त</string>
+
+    <string name="empty_rooms_title">कोई थर्मल ब्लॉक नहीं</string>
+    <string name="empty_rooms_body">Manual J लोड और Manual D डक्ट की गणना के लिए अपना पहला कमरा जोड़ें या फ़्लोрप्लान स्कैन करें।</string>
+
+    <string name="paywall_title">DuctFlow Pro Studio</string>
+    <string name="paywall_subtitle">AI ब्लूप्रिंट स्कैन, परमिट PDF, मल्टी-हाउस arşiv और क्लाउड सिंक अनलॉक करें।</string>
+    <string name="settings_title">सेटिंग्स और सिंक</string>
+</resources>

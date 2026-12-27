@@ -1,0 +1,243 @@
+package com.northfield.ductflow.ui.components
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.northfield.ductflow.domain.DuctSizingResult
+import com.northfield.ductflow.domain.DuctVelocityZone
+import com.northfield.ductflow.ui.DialAdjustTarget
+import com.northfield.ductflow.ui.theme.DuctFlowColors
+import com.northfield.ductflow.ui.theme.monoTelemetryStyle
+import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.roundToInt
+import kotlin.math.sin
+
+@Composable
+fun DuctulatorDial(
+    sizing: DuctSizingResult,
+    adjustTarget: DialAdjustTarget,
+    onCfmChanged: (Int) -> Unit,
+    onFrictionChanged: (Double) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val isDark = isSystemInDarkTheme() || MaterialTheme.colorScheme.background == DuctFlowColors.DarkBackground
+    val haptics = LocalHapticFeedback.current
+    var lastHapticBucket by remember { mutableIntStateOf(-1) }
+
+    val primaryColor = MaterialTheme.colorScheme.primary
+    val secondaryColor = MaterialTheme.colorScheme.secondary
+    val trackBg = MaterialTheme.colorScheme.surfaceVariant
+    val tickColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
+
+    val zoneColor = when (sizing.velocityZone) {
+        DuctVelocityZone.QUIET -> {
+            if (isDark) DuctFlowColors.AcousticQuietDark else DuctFlowColors.AcousticQuietLight
+        }
+        DuctVelocityZone.OPTIMAL -> {
+            if (isDark) DuctFlowColors.AcousticOptimalDark else DuctFlowColors.AcousticOptimalLight
+        }
+        DuctVelocityZone.CAUTION -> {
+            if (isDark) DuctFlowColors.AcousticCautionDark else DuctFlowColors.AcousticCautionLight
+        }
+        DuctVelocityZone.NOISY -> {
+            if (isDark) DuctFlowColors.AcousticNoisyDark else DuctFlowColors.AcousticNoisyLight
+        }
+    }
+
+    val startAngleDeg = 135f
+    val sweepTotalDeg = 270f
+    val outerFraction = when (adjustTarget) {
+        DialAdjustTarget.CFM -> ((sizing.cfm - 50f) / (2500f - 50f)).coerceIn(0f, 1f)
+        DialAdjustTarget.FRICTION_RATE ->
+            (((sizing.frictionRatePer100Ft.toFloat()) - 0.04f) / (0.25f - 0.04f)).coerceIn(0f, 1f)
+    }
+    val innerVelocityFraction = (sizing.velocityFpm / 1400f).coerceIn(0f, 1f)
+
+    Box(
+        modifier = modifier
+            .size(276.dp)
+            .testTag("ductulator_dial"),
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(
+            modifier = Modifier
+                .size(276.dp)
+                .pointerInput(adjustTarget) {
+                    detectDragGestures { change, _ ->
+                        change.consume()
+                        val center = Offset(size.width / 2f, size.height / 2f)
+                        val dx = change.position.x - center.x
+                        val dy = change.position.y - center.y
+                        var deg = Math.toDegrees(atan2(dy.toDouble(), dx.toDouble())).toFloat()
+                        if (deg < 0f) deg += 360f
+                        // Normalize relative to 135° start over 270° clockwise sweep
+                        val rel = ((deg - startAngleDeg) + 360f) % 360f
+                        val clamped = when {
+                            rel <= sweepTotalDeg -> rel / sweepTotalDeg
+                            rel > 315f -> 0f
+                            else -> 1f
+                        }
+
+                        if (adjustTarget == DialAdjustTarget.CFM) {
+                            val newCfm = (50 + (clamped * 2450f)).roundToInt()
+                            val snapped = ((newCfm / 10.0).roundToInt() * 10).coerceIn(50, 2500)
+                            val bucket = snapped / 50
+                            if (bucket != lastHapticBucket) {
+                                lastHapticBucket = bucket
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
+                            onCfmChanged(snapped)
+                        } else {
+                            val rawFriction = 0.04 + clamped * 0.21
+                            val snapped = (Math.round(rawFriction * 100.0) / 100.0).coerceIn(0.04, 0.25)
+                            val bucket = (snapped * 100).roundToInt()
+                            if (bucket != lastHapticBucket) {
+                                lastHapticBucket = bucket
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            }
+                            onFrictionChanged(snapped)
+                        }
+                    }
+                },
+        ) {
+            val center = Offset(size.width / 2f, size.height / 2f)
+            val outerRadius = size.minDimension * 0.43f
+            val innerRadius = size.minDimension * 0.31f
+
+            // Outer Dial Background Track
+            drawArc(
+                color = trackBg,
+                startAngle = startAngleDeg,
+                sweepAngle = sweepTotalDeg,
+                useCenter = false,
+                topLeft = Offset(center.x - outerRadius, center.y - outerRadius),
+                size = Size(outerRadius * 2f, outerRadius * 2f),
+                style = Stroke(width = 22f, cap = StrokeCap.Round),
+            )
+
+            // Outer Dial Active Sweep
+            val activeColor = if (adjustTarget == DialAdjustTarget.CFM) primaryColor else secondaryColor
+            drawArc(
+                color = activeColor,
+                startAngle = startAngleDeg,
+                sweepAngle = sweepTotalDeg * outerFraction,
+                useCenter = false,
+                topLeft = Offset(center.x - outerRadius, center.y - outerRadius),
+                size = Size(outerRadius * 2f, outerRadius * 2f),
+                style = Stroke(width = 22f, cap = StrokeCap.Round),
+            )
+
+            // Graduated Dial Ticks around Outer Ring
+            for (i in 0..24) {
+                val frac = i / 24f
+                val angleRad = (startAngleDeg + sweepTotalDeg * frac) * (PI / 180.0)
+                val r1 = outerRadius + 16f
+                val r2 = if (i % 4 == 0) outerRadius + 26f else outerRadius + 21f
+                drawLine(
+                    color = tickColor,
+                    start = Offset(
+                        x = center.x + (r1 * cos(angleRad)).toFloat(),
+                        y = center.y + (r1 * sin(angleRad)).toFloat(),
+                    ),
+                    end = Offset(
+                        x = center.x + (r2 * cos(angleRad)).toFloat(),
+                        y = center.y + (r2 * sin(angleRad)).toFloat(),
+                    ),
+                    strokeWidth = if (i % 4 == 0) 2.5f else 1.2f,
+                )
+            }
+
+            // Inner Velocity Acoustic Threshold Arc
+            drawArc(
+                color = trackBg.copy(alpha = 0.7f),
+                startAngle = startAngleDeg,
+                sweepAngle = sweepTotalDeg,
+                useCenter = false,
+                topLeft = Offset(center.x - innerRadius, center.y - innerRadius),
+                size = Size(innerRadius * 2f, innerRadius * 2f),
+                style = Stroke(width = 12f, cap = StrokeCap.Round),
+            )
+            drawArc(
+                color = zoneColor,
+                startAngle = startAngleDeg,
+                sweepAngle = sweepTotalDeg * innerVelocityFraction,
+                useCenter = false,
+                topLeft = Offset(center.x - innerRadius, center.y - innerRadius),
+                size = Size(innerRadius * 2f, innerRadius * 2f),
+                style = Stroke(width = 12f, cap = StrokeCap.Round),
+            )
+
+            // Outer Drag Thumb Knob
+            val handleRad = (startAngleDeg + sweepTotalDeg * outerFraction) * (PI / 180.0)
+            val handlePos = Offset(
+                x = center.x + (outerRadius * cos(handleRad)).toFloat(),
+                y = center.y + (outerRadius * sin(handleRad)).toFloat(),
+            )
+            drawCircle(
+                color = Color.White,
+                radius = 13f,
+                center = handlePos,
+            )
+            drawCircle(
+                color = activeColor,
+                radius = 9f,
+                center = handlePos,
+            )
+        }
+
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Text(
+                text = "${sizing.standardRoundDiameterIn}\" Ø",
+                style = monoTelemetryStyle(30f, FontWeight.Bold),
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.testTag("dial_round_size"),
+            )
+            Text(
+                text = "${sizing.cfm} CFM · ${sizing.velocityFpm} FPM",
+                style = monoTelemetryStyle(13f, FontWeight.SemiBold),
+                color = zoneColor,
+                modifier = Modifier.testTag("dial_velocity_readout"),
+            )
+            Text(
+                text = "Rect ${sizing.rectangularWidthIn}×${sizing.rectangularHeightIn}\"",
+                style = monoTelemetryStyle(12f, FontWeight.Medium),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Text(
+                text = "${String.format(Locale.US, "%.2f", sizing.frictionRatePer100Ft)} in.wc/100ft",
+                style = monoTelemetryStyle(11f, FontWeight.Normal),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}

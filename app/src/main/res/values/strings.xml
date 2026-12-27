@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DuctFlow</string>
+    <string name="widget_name">DuctFlow Load Summary</string>
+    <string name="widget_description">Shows active residence heating/cooling BTU, CFM, and static pressure target.</string>
+    <string name="widget_loading">Loading HVAC telemetry…</string>
+    <string name="shortcut_add_room_short">+ Room Load</string>
+    <string name="shortcut_add_room_long">Add Room Thermal Block</string>
+    <string name="shortcut_ductulator_short">Ductulator Dial</string>
+    <string name="shortcut_ductulator_long">Open Equal-Friction Ductulator</string>
+
+    <string name="studio_mode_floor">Floor Studio</string>
+    <string name="studio_mode_ductulator">Ductulator</string>
+    <string name="studio_mode_schedule">Schedule</string>
+
+    <string name="action_add_room">Add Room</string>
+    <string name="action_ai_scan">AI Scan</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_export_pdf">Permit PDF</string>
+    <string name="action_share_text">Share Text</string>
+    <string name="action_import_json">Import JSON</string>
+    <string name="action_export_json">Export JSON</string>
+    <string name="action_reset_view">Reset Zoom</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_upgrade_pro">Upgrade Pro</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+    <string name="action_sync_now">Sync Cloud</string>
+
+    <string name="label_cooling_btu">Cooling</string>
+    <string name="label_heating_btu">Heating</string>
+    <string name="label_total_cfm">Airflow</string>
+    <string name="label_static_pressure">Static</string>
+    <string name="label_tonnage">Tonnage</string>
+    <string name="label_rooms">Rooms</string>
+    <string name="label_pro_badge">PRO</string>
+    <string name="label_free_badge">FREE</string>
+
+    <string name="empty_rooms_title">No Thermal Blocks Yet</string>
+    <string name="empty_rooms_body">Add your first room or scan a floorplan photo to calculate Manual J BTU loads and Manual D branch ducts.</string>
+
+    <string name="paywall_title">DuctFlow Pro Studio</string>
+    <string name="paywall_subtitle">Unlock AI blueprint scanning, branded permit PDFs, multi-house archive, and cloud estimator sync.</string>
+    <string name="settings_title">Studio Settings &amp; Sync</string>
+</resources>

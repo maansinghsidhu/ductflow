@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DuctFlow</string>
+    <string name="widget_name">DuctFlow Lastigkeitsübersicht</string>
+    <string name="widget_description">Zeigt aktive Heiz-/Kühl-BTU, CFM und statischen Solldruck an.</string>
+    <string name="widget_loading">Lade HLK-Telemetrie…</string>
+    <string name="shortcut_add_room_short">+ Raumlast</string>
+    <string name="shortcut_add_room_long">Wärmeblock für Raum hinzufügen</string>
+    <string name="shortcut_ductulator_short">Ductulator Skala</string>
+    <string name="shortcut_ductulator_long">Gleichen Reibungsverlust öffnen</string>
+
+    <string name="studio_mode_floor">Grundriss</string>
+    <string name="studio_mode_ductulator">Ductulator</string>
+    <string name="studio_mode_schedule">Zeitplan</string>
+
+    <string name="action_add_room">Raum hinzufügen</string>
+    <string name="action_ai_scan">KI-Scan</string>
+    <string name="action_export_csv">CSV Export</string>
+    <string name="action_export_pdf">Genehmigungs-PDF</string>
+    <string name="action_share_text">Text teilen</string>
+    <string name="action_import_json">JSON importieren</string>
+    <string name="action_export_json">JSON exportieren</string>
+    <string name="action_reset_view">Zoom zurücksetzen</string>
+    <string name="action_settings">Einstellungen</string>
+    <string name="action_upgrade_pro">Pro Upgraden</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_restore_purchases">Käufe wiederherstellen</string>
+    <string name="action_sync_now">Cloud-Sync</string>
+
+    <string name="label_cooling_btu">Kühlung</string>
+    <string name="label_heating_btu">Heizung</string>
+    <string name="label_total_cfm">Luftmenge</string>
+    <string name="label_static_pressure">Statisch</string>
+    <string name="label_tonnage">Tonnage</string>
+    <string name="label_rooms">Räume</string>
+    <string name="label_pro_badge">PRO</string>
+    <string name="label_free_badge">GRATIS</string>
+
+    <string name="empty_rooms_title">Keine Blöcke vorhanden</string>
+    <string name="empty_rooms_body">Fügen Sie Ihren ersten Raum hinzu oder scannen Sie einen Plan für Manual J und Manual D Berechnungen.</string>
+
+    <string name="paywall_title">DuctFlow Pro Studio</string>
+    <string name="paywall_subtitle">Schalten Sie KI-Planscan, Genehmigungs-PDFs und Cloud-Synchronisierung frei.</string>
+    <string name="settings_title">Einstellungen &amp; Sync</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DuctFlow</string>
+    <string name="widget_name">DuctFlow 负荷摘要</string>
+    <string name="widget_description">显示当前冷暖 BTU、CFM 及静压目标。</string>
+    <string name="widget_loading">正在加载 HVAC 遥测…</string>
+    <string name="shortcut_add_room_short">+ 房间负荷</string>
+    <string name="shortcut_add_room_long">添加房间热工块</string>
+    <string name="shortcut_ductulator_short">风量计算盘</string>
+    <string name="shortcut_ductulator_long">打开等摩阻风量计算器</string>
+
+    <string name="studio_mode_floor">平面图</string>
+    <string name="studio_mode_ductulator">风量计算器</string>
+    <string name="studio_mode_schedule">日程表</string>
+
+    <string name="action_add_room">添加房间</string>
+    <string name="action_ai_scan">AI 扫描</string>
+    <string name="action_export_csv">导出 CSV</string>
+    <string name="action_export_pdf">许可 PDF</string>
+    <string name="action_share_text">分享文本</string>
+    <string name="action_import_json">导入 JSON</string>
+    <string name="action_export_json">导出 JSON</string>
+    <string name="action_reset_view">重置缩放</string>
+    <string name="action_settings">设置</string>
+    <string name="action_upgrade_pro">升级 Pro</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_delete">删除</string>
+    <string name="action_restore_purchases">恢复购买</string>
+    <string name="action_sync_now">云同步</string>
+
+    <string name="label_cooling_btu">制冷</string>
+    <string name="label_heating_btu">制热</string>
+    <string name="label_total_cfm">风量</string>
+    <string name="label_static_pressure">静压</string>
+    <string name="label_tonnage">冷吨</string>
+    <string name="label_rooms">房间</string>
+    <string name="label_pro_badge">PRO</string>
+    <string name="label_free_badge">免费</string>
+
+    <string name="empty_rooms_title">暂无热工块</string>
+    <string name="empty_rooms_body">添加您的第一个房间或扫描平面图照片以计算 Manual J 负荷及 Manual D 风管。</string>
+
+    <string name="paywall_title">DuctFlow Pro Studio</string>
+    <string name="paywall_subtitle">解锁 AI 蓝图扫描、施工许可 PDF、多房屋归档及云端估算同步。</string>
+    <string name="settings_title">设置与同步</string>
+</resources>
