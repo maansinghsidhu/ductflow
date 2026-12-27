@@ -4,10 +4,13 @@ import android.content.Context
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
@@ -33,8 +36,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp-xxhdpi")
 class DuctFlowUiTest {
     @get:Rule
     val composeRule = createComposeRule()
@@ -73,9 +78,11 @@ class DuctFlowUiTest {
         }
 
         composeRule.onNodeWithTag("floor_zone_canvas").assertIsDisplayed()
+        composeRule.onNodeWithTag("floor_studio_list").performScrollToNode(hasText("Great Room"))
         composeRule.onNodeWithText("Great Room").assertIsDisplayed()
 
         // Add a new room via RoomEditorSheet
+        composeRule.onNodeWithTag("floor_studio_list").performScrollToNode(hasTestTag("add_room_button"))
         composeRule.onNodeWithTag("add_room_button").performClick()
         composeRule.onNodeWithTag("room_name_input").performTextClearance()
         composeRule.onNodeWithTag("room_name_input").performTextInput("Studio Loft")
@@ -86,6 +93,7 @@ class DuctFlowUiTest {
         composeRule.waitUntil(timeoutMillis = 3_000) {
             viewModel.uiState.value.summary?.roomResults?.any { it.room.name == "Studio Loft" } == true
         }
+        composeRule.onNodeWithTag("floor_studio_list").performScrollToNode(hasText("Studio Loft"))
         composeRule.onNodeWithText("Studio Loft").assertIsDisplayed()
 
         // Switch to Ductulator Dial and test 1000 CFM preset
@@ -117,6 +125,7 @@ class DuctFlowUiTest {
             viewModel.uiState.value.summary != null
         }
         composeRule.onNodeWithTag("telemetry_cooling").assertIsDisplayed()
+        composeRule.onNodeWithTag("floor_studio_list").performScrollToNode(hasTestTag("add_room_button"))
         composeRule.onNodeWithTag("add_room_button").assertIsDisplayed()
     }
 

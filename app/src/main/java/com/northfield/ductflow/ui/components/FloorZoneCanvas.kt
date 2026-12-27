@@ -88,7 +88,7 @@ fun FloorZoneCanvas(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .height(256.dp)
+            .height(216.dp)
             .testTag("floor_zone_canvas"),
         shape = RoundedCornerShape(14.dp),
         color = bgColor,

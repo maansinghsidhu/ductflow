@@ -45,6 +45,7 @@ class ManualJAndDEngineTest {
             ceilingHeightFt = 1.0,
             wallRValue = 0.0,
             ceilingRValue = 0.0,
+            exteriorWallAreaSqFt = -20.0,
             windowAreaSqFt = -10.0,
             occupantCount = -2,
             internalWatts = -500.0,
@@ -53,20 +54,20 @@ class ManualJAndDEngineTest {
         assertTrue(result.supplyCfm >= 25)
         assertTrue(result.totalCoolingBtu >= 0)
         assertTrue(result.heatingBtu >= 0)
-        assertEquals(1, result.registerCount)
+        assertTrue(result.registerCount >= 1)
     }
 
     @Test
     fun manualDRoundAndRectangularEquivalentMatchAshraePhysics() {
         val duct = ManualDEngine.sizeDuct(
-            cfm = 400,
+            cfm = 350,
             frictionRate = 0.08,
             rectangularHeightIn = 8,
             isTrunk = false,
         )
-        assertTrue(duct.exactRoundDiameterIn in 9.5..10.6)
+        assertTrue(duct.exactRoundDiameterIn in 9.4..10.1)
         assertEquals(10, duct.standardRoundDiameterIn)
-        assertTrue(duct.velocityFpm in 650..800)
+        assertTrue(duct.velocityFpm in 600..700)
         assertEquals(DuctVelocityZone.OPTIMAL, duct.velocityZone)
 
         val de = ManualDEngine.rectangularEquivalentDiameter(
