@@ -74,10 +74,10 @@ fun ProPaywallSheet(
             )
 
             val proBenefits = listOf(
-                "Gemini 2.5 Flash floorplan & window schedule photo scan",
-                "Branded homeowner & permit-office Manual J/D PDF report",
-                "Unlimited multi-house job archive & 2-stage/inverter matrix",
-                "Multi-device estimator-to-installer cloud sync",
+                stringResource(R.string.paywall_benefit_ai),
+                stringResource(R.string.paywall_benefit_pdf),
+                stringResource(R.string.paywall_benefit_archive),
+                stringResource(R.string.paywall_benefit_sync),
             )
             proBenefits.forEach { benefit ->
                 Row(
@@ -99,8 +99,7 @@ fun ProPaywallSheet(
                     color = MaterialTheme.colorScheme.secondaryContainer,
                 ) {
                     Text(
-                        text = "Your Google Play purchase is pending confirmation. " +
-                            "Pro unlocks automatically once cleared.",
+                        text = stringResource(R.string.paywall_pending_purchase),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(12.dp),
@@ -177,11 +176,11 @@ fun ProPaywallSheet(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Debug / Test Pro Preview",
+                                text = stringResource(R.string.paywall_debug_title),
                                 style = MaterialTheme.typography.titleMedium,
                             )
                             Text(
-                                text = "Simulate Pro entitlement offline for QA evaluation",
+                                text = stringResource(R.string.paywall_debug_subtitle),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -196,8 +195,7 @@ fun ProPaywallSheet(
             }
 
             Text(
-                text = "Subscriptions auto-renew unless canceled at least 24 hours before the end of " +
-                    "the billing period in Google Play Subscriptions.",
+                text = stringResource(R.string.paywall_auto_renew_terms),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -223,7 +221,7 @@ fun ProPaywallSheet(
                         .weight(1f)
                         .defaultMinSize(minHeight = 48.dp),
                 ) {
-                    Text("Close")
+                    Text(stringResource(R.string.action_close))
                 }
             }
             Spacer(Modifier.padding(bottom = 8.dp))

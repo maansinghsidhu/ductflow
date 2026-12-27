@@ -1,47 +1,144 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DuctFlow</string>
-    <string name="widget_name">ملخص أحمال DuctFlow</string>
-    <string name="widget_description">يعرض وحدات BTU النشطة للتدفئة والتبريد، تدفق الهواء CFM والضغط الاستاتيكي.</string>
+    <string name="widget_name">ملخص احمال DuctFlow</string>
+    <string name="widget_description">يعرض معدل BTU للتبريد/التدفئة، وCFM، والضغط الاستاتيكي المستهدف للمسكن.</string>
     <string name="widget_loading">جاري تحميل قراءات HVAC…</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">التبريد</string>
+    <string name="widget_heating_upper">التدفئة</string>
+    <string name="widget_airflow_upper">تدفق الهواء</string>
+
     <string name="shortcut_add_room_short">+ حمل الغرفة</string>
     <string name="shortcut_add_room_long">إضافة كتلة حرارية للغرفة</string>
     <string name="shortcut_ductulator_short">قرص حساب المجاري</string>
-    <string name="shortcut_ductulator_long">فتح حاسبة المجاري ذات الاحتكاك المتساوي</string>
+    <string name="shortcut_ductulator_long">فتح حاسبة المجاري المتساوية الاحتكاك</string>
 
-    <string name="studio_mode_floor">المخطط</string>
+    <string name="studio_mode_floor">استوديو المخطط</string>
     <string name="studio_mode_ductulator">حاسبة المجاري</string>
     <string name="studio_mode_schedule">الجدول</string>
 
     <string name="action_add_room">إضافة غرفة</string>
     <string name="action_ai_scan">مسح بالذكاء الاصطناعي</string>
     <string name="action_export_csv">تصدير CSV</string>
-    <string name="action_export_pdf">PDF التراخيص</string>
+    <string name="action_export_pdf">ملف التصريح PDF</string>
     <string name="action_share_text">مشاركة النص</string>
     <string name="action_import_json">استيراد JSON</string>
     <string name="action_export_json">تصدير JSON</string>
     <string name="action_reset_view">إعادة تعيين التقريب</string>
     <string name="action_settings">الإعدادات</string>
-    <string name="action_upgrade_pro">ترقية Pro</string>
+    <string name="action_upgrade_pro">الترقية إلى النسخة الاحترافية</string>
     <string name="action_save">حفظ</string>
     <string name="action_cancel">إلغاء</string>
     <string name="action_delete">حذف</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_done">تم</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_unlock_pro">فتح النسخة الاحترافية</string>
     <string name="action_restore_purchases">استعادة المشتريات</string>
-    <string name="action_sync_now">مزامنة السحاب</string>
+    <string name="action_sync_now">مزامنة السحابية</string>
+    <string name="action_google_sign_in">تسجيل الدخول بقوقل</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+    <string name="action_privacy_policy">سياسة الخصوصية</string>
 
     <string name="label_cooling_btu">التبريد</string>
     <string name="label_heating_btu">التدفئة</string>
     <string name="label_total_cfm">تدفق الهواء</string>
-    <string name="label_static_pressure">الاستاتيكي</string>
-    <string name="label_tonnage">التبريد بالطن</string>
+    <string name="label_static_pressure">الضغط الاستاتيكي</string>
+    <string name="label_tonnage">القدرة بالطن</string>
     <string name="label_rooms">الغرف</string>
     <string name="label_pro_badge">PRO</string>
     <string name="label_free_badge">مجاني</string>
 
-    <string name="empty_rooms_title">لا توجد كتل حرارية بعد</string>
-    <string name="empty_rooms_body">أضف غرفتك الأولى أو امسح مخططاً ضوئياً لحساب أحمال Manual J ومجاري Manual D.</string>
+    <string name="ribbon_fallback_project">DuctFlow CAD</string>
+    <string name="ribbon_fallback_zone">استوديو دون إنترنت</string>
 
-    <string name="paywall_title">DuctFlow Pro Studio</string>
-    <string name="paywall_subtitle">افتح مسح المخططات بالذكاء الاصطناعي، ملفات PDF للتراخيص، أرشيف المنازل والمزامنة السحابية.</string>
-    <string name="settings_title">الإعدادات والمزامنة</string>
+    <string name="floor_loading">جاري تحميل استوديو CAD الحراري…</string>
+    <string name="floor_error_title">تعذر تحميل كتل المسكن</string>
+    <string name="empty_rooms_title">لا توجد كتل حرارية حتى الآن</string>
+    <string name="empty_rooms_body">أضف غرفتك الأولى أو امسح صورة مخطط ضوئيًا لحساب أحمال BTU وفق معيار Manual J ومجاري الهواء وفق Manual D.</string>
+    <string name="pill_cool">تبريد</string>
+    <string name="pill_heat">تدفئة</string>
+    <string name="pill_supply">إمداد</string>
+    <string name="pill_branch">فرعي</string>
+    <string name="pill_regs">المخارج</string>
+
+    <string name="room_editor_title">غلاف الغرفة</string>
+    <string name="room_field_name">اسم الغرفة / المنطقة</string>
+    <string name="room_field_area">مساحة الأرضية (sq ft)</string>
+    <string name="room_field_ceiling">السقف (ft)</string>
+    <string name="room_field_ext_wall">الجدار الخارجي (sq ft)</string>
+    <string name="room_field_window">النوافذ (sq ft)</string>
+    <string name="room_field_wall_r">معامل العزل R للجدار</string>
+    <string name="room_field_ceiling_r">معامل العزل R للسقف</string>
+    <string name="room_field_shgc">معامل SHGC للنوافذ</string>
+    <string name="room_field_occupants">عدد الأشخاص</string>
+    <string name="room_field_watts">الأحمال الداخلية (واط)</string>
+    <string name="room_window_exposure">اتجاه النافذة الرئيسي</string>
+    <string name="room_dedicated_return">مجاري راجع مخصصة</string>
+    <string name="room_error_empty_name">أدخل اسم الغرفة أو المنطقة.</string>
+    <string name="room_error_invalid_area">أدخل مساحة أرضية صالحة (&gt; 0 sq ft).</string>
+
+    <string name="duct_dial_cfm">CFM القرص</string>
+    <string name="duct_dial_friction">احتكاك القرص</string>
+    <string name="duct_airflow_rate">معدل تدفق الهواء</string>
+    <string name="duct_friction_loss_rate">معدل فقد الاحتكاك</string>
+    <string name="duct_trunk_limits_title">الحدود الصوتية للمجرى الرئيسي</string>
+    <string name="duct_trunk_limits_trunk">حد المجرى الرئيسي: &lt;= 900 FPM مثالي</string>
+    <string name="duct_trunk_limits_branch">حد المجرى الفرعي: &lt;= 750 FPM مثالي</string>
+    <string name="duct_rect_depth">عمق المجرى المستطيل</string>
+    <string name="duct_exact_round">دائري دقيق</string>
+    <string name="duct_std_sheet_metal">صاج قياسي</string>
+    <string name="duct_rect_equivalent">مكافئ مستطيل</string>
+    <string name="duct_actual_friction">الاحتكاك الفعلي</string>
+    <string name="duct_acoustic_rating">التقييم الصوتي</string>
+    <string name="duct_main_trunk_chip">المجرى الرئيسي (%1$d CFM)</string>
+
+    <string name="schedule_loading">جاري تحميل جدول أحمال المسكن…</string>
+    <string name="schedule_exports_title">تصديقات التصنيع والتصاريح</string>
+    <string name="schedule_trunk_sizing_title">مقاسات المجرى الرئيسي وغرفة الضغط</string>
+    <string name="schedule_equipment_matrix_title">مقارنة مضخات الحرارة ثنائية المراحل مقابل العاكس</string>
+    <string name="schedule_equipment_upgrade_hint">الترقية إلى النسخة الاحترافية لمقارنة منحنيات التشغيل ثنائية المراحل ومتغيرة السرعة (Inverter).</string>
+
+    <string name="ai_sheet_title">ماسح المخططات وجداول النوافذ بالذكاء الاصطناعي</string>
+    <string name="ai_sheet_subtitle">يستخدم نموذج Firebase AI Logic (gemini-2.5-flash) عبر منتقي الصور بدون أذونات استخراج مساحات الغرف ومعامل SHGC وR-value ونصائح التوازن.</string>
+    <string name="ai_pick_floorplan">اختر المخطط</string>
+    <string name="ai_sample_scan">مسح تجريبي</string>
+    <string name="ai_extracting">جاري استخراج كتل الحرارة للغرف…</string>
+    <string name="ai_import_rooms">استيراد %1$d كتلة غرفة</string>
+
+    <string name="paywall_title">استوديو DuctFlow Pro</string>
+    <string name="paywall_subtitle">افتح ميزة المسح بالمخططات بالذكاء الاصطناعي، وتقارير PDF للتصاريح، وأرشيف المنازل المتعددة، والمزامنة السحابية.</string>
+    <string name="paywall_benefit_ai">مسح صور المخططات وجداول النوافذ عبر Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_pdf">تقارير Manual J/D بصيغة PDF معتمدة للمالك وجهات التصريح</string>
+    <string name="paywall_benefit_archive">أرشيف غير محدود للمشاريع ومقارنة الأنظمة ثنائية المراحل/العاكس</string>
+    <string name="paywall_benefit_sync">مزامنة سحابية للمشاريع بين الأجهزة المتعددة</string>
+    <string name="paywall_pending_purchase">عملية الشراء في Google Play بانتظار التأكيد. سيتم فتح النسخة الاحترافية تلقائيًا فور الاعتماد.</string>
+    <string name="paywall_debug_title">تصحيح / اختبار المعاينة الاحترافية</string>
+    <string name="paywall_debug_subtitle">محاكاة صلاحيات النسخة الاحترافية بدون إنترنت لأغراض التقييم</string>
+    <string name="paywall_auto_renew_terms">تتجدد الاشتراكات تلقائيًا ما لم يتم إلغاؤها قبل 24 ساعة على الأقل من نهاية فترة الفواتير في اشتراكات Google Play.</string>
+
+    <string name="settings_title">إعدادات الاستوديو والمزامنة</string>
+    <string name="settings_climate_targets">منطقة المناخ وأهداف التصميم</string>
+    <string name="settings_target_static_wc">الضغط الاستاتيكي المستهدف: %1$s in. w.g.</string>
+    <string name="settings_appearance_units">المظهر والوحدات</string>
+    <string name="settings_dynamic_color_title">الألوان الديناميكية (Material You)</string>
+    <string name="settings_dynamic_color_subtitle">استخدام درجات لون خلفية نظام Android 12+</string>
+    <string name="settings_metric_title">القياسات المترية (kW / L/s)</string>
+    <string name="settings_metric_subtitle">عرض أحمال الشريط بالكيلوواط ولتر/ثانية إلى جانب الوحدات الأمريكية</string>
+    <string name="settings_debug_title">تصحيح / اختبار المعاينة الاحترافية</string>
+    <string name="settings_debug_subtitle">معاينة جميع ميزات CAD الاحترافية بدون إنترنت (%1$s)</string>
+    <string name="settings_cloud_sync_title">مزامنة سحابية اختيارية للمقاييس</string>
+    <string name="settings_cloud_signed_in">مسجل الدخول: %1$s</string>
+    <string name="settings_cloud_tenant_hint">تسجيل دخول Google اختياري (المستأجر %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">وضع المعاينة بدون إنترنت (استوديو CAD الأساسي يعمل بنسبة 100% دون إنترنت)</string>
+    <string name="settings_no_browser_toast">تعذر العثور على متصفح لفتح رابط سياسة الخصوصية.</string>
+
+    <string name="archive_title">أرشيف مشاريع المساكن</string>
+    <string name="archive_create_pro">إنشاء مشروع مسكن جديد</string>
+    <string name="archive_create_free">إنشاء مشروع مسكن جديد (أرشيف المنازل المتعددة Pro)</string>
+    <string name="archive_field_name">اسم المسكن</string>
+    <string name="archive_field_address">عنوان الموقع (اختياري)</string>
+    <string name="archive_btn_create">إنشاء المشروع</string>
+    <string name="archive_btn_unlock">فتح المشاريع المتعددة</string>
 </resources>

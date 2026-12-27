@@ -35,11 +35,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.northfield.ductflow.R
 import com.northfield.ductflow.domain.AiBlueprintAnalysis
 import com.northfield.ductflow.ui.theme.monoTelemetryStyle
 
@@ -76,12 +78,11 @@ fun AiBlueprintSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                text = "AI Blueprint & Window Schedule Scanner",
+                text = stringResource(R.string.ai_sheet_title),
                 style = MaterialTheme.typography.titleLarge,
             )
             Text(
-                text = "Uses Firebase AI Logic (gemini-2.5-flash) via zero-permission Android Photo Picker " +
-                    "to extract room areas, glass SHGC, R-values, and balancing tips.",
+                text = stringResource(R.string.ai_sheet_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -101,7 +102,11 @@ fun AiBlueprintSheet(
                 ) {
                     Icon(Icons.Outlined.PhotoLibrary, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Pick Floorplan", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        text = stringResource(R.string.ai_pick_floorplan),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
                 FilledTonalButton(
                     onClick = onRunSampleScan,
@@ -113,7 +118,11 @@ fun AiBlueprintSheet(
                 ) {
                     Icon(Icons.Outlined.AutoAwesome, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Sample Scan")
+                    Text(
+                        text = stringResource(R.string.ai_sample_scan),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
                 }
             }
 
@@ -125,7 +134,7 @@ fun AiBlueprintSheet(
                 ) {
                     CircularProgressIndicator()
                     Spacer(Modifier.width(12.dp))
-                    Text("Extracting room thermal blocks…")
+                    Text(stringResource(R.string.ai_extracting))
                 }
             }
 
@@ -202,7 +211,7 @@ fun AiBlueprintSheet(
                         .defaultMinSize(minHeight = 48.dp)
                         .testTag("apply_ai_rooms_button"),
                 ) {
-                    Text("Import ${analysis.rooms.size} Room Blocks")
+                    Text(stringResource(R.string.ai_import_rooms, analysis.rooms.size))
                 }
             }
 
@@ -212,7 +221,7 @@ fun AiBlueprintSheet(
                     .fillMaxWidth()
                     .defaultMinSize(minHeight = 48.dp),
             ) {
-                Text("Close")
+                Text(stringResource(R.string.action_close))
             }
             Spacer(Modifier.padding(bottom = 12.dp))
         }

@@ -2,46 +2,143 @@
 <resources>
     <string name="app_name">DuctFlow</string>
     <string name="widget_name">Résumé de charge DuctFlow</string>
-    <string name="widget_description">Affiche les BTU de chauffage/climatisation actifs, CFM et pression statique cible.</string>
-    <string name="widget_loading">Chargement télémétrie HVAC…</string>
-    <string name="shortcut_add_room_short">+ Charge Pièce</string>
-    <string name="shortcut_add_room_long">Ajouter Bloc Thermique de Pièce</string>
-    <string name="shortcut_ductulator_short">Cadran Ductulator</string>
-    <string name="shortcut_ductulator_long">Ouvrir Ductulator à Frottement Constant</string>
+    <string name="widget_description">Affiche les BTU de chauffage/climatisation de la résidence active, le CFM et la pression statique cible.</string>
+    <string name="widget_loading">Chargement de la télémétrie HVAC…</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">CLIMATISATION</string>
+    <string name="widget_heating_upper">CHAUFFAGE</string>
+    <string name="widget_airflow_upper">DÉBIT D\'AIR</string>
 
-    <string name="studio_mode_floor">Plan</string>
+    <string name="shortcut_add_room_short">+ Ch. Thermique</string>
+    <string name="shortcut_add_room_long">Ajouter un bloc thermique de pièce</string>
+    <string name="shortcut_ductulator_short">Cadran Ductulator</string>
+    <string name="shortcut_ductulator_long">Ouvrir le Ductulator à friction égale</string>
+
+    <string name="studio_mode_floor">Studio de Plan</string>
     <string name="studio_mode_ductulator">Ductulator</string>
     <string name="studio_mode_schedule">Calendrier</string>
 
     <string name="action_add_room">Ajouter Pièce</string>
     <string name="action_ai_scan">Scan IA</string>
     <string name="action_export_csv">Exporter CSV</string>
-    <string name="action_export_pdf">PDF Permis</string>
+    <string name="action_export_pdf">PDF de Permis</string>
     <string name="action_share_text">Partager Texte</string>
     <string name="action_import_json">Importer JSON</string>
     <string name="action_export_json">Exporter JSON</string>
     <string name="action_reset_view">Réinitialiser Zoom</string>
     <string name="action_settings">Paramètres</string>
-    <string name="action_upgrade_pro">Passer Pro</string>
+    <string name="action_upgrade_pro">Passer à Pro</string>
     <string name="action_save">Enregistrer</string>
     <string name="action_cancel">Annuler</string>
     <string name="action_delete">Supprimer</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_done">Terminé</string>
+    <string name="action_retry">Réessayer</string>
+    <string name="action_unlock_pro">Déverrouiller Pro</string>
     <string name="action_restore_purchases">Restaurer Achats</string>
-    <string name="action_sync_now">Synchroniser</string>
+    <string name="action_sync_now">Synchroniser Cloud</string>
+    <string name="action_google_sign_in">Connexion Google</string>
+    <string name="action_sign_out">Déconnexion</string>
+    <string name="action_privacy_policy">Politique de Confidentialité</string>
 
     <string name="label_cooling_btu">Climatisation</string>
     <string name="label_heating_btu">Chauffage</string>
-    <string name="label_total_cfm">Débit d\'Air</string>
+    <string name="label_total_cfm">Débit d\'air</string>
     <string name="label_static_pressure">Statique</string>
     <string name="label_tonnage">Tonnage</string>
     <string name="label_rooms">Pièces</string>
     <string name="label_pro_badge">PRO</string>
     <string name="label_free_badge">GRATUIT</string>
 
-    <string name="empty_rooms_title">Aucun Bloc Thermique</string>
-    <string name="empty_rooms_body">Ajoutez votre première pièce ou scannez un plan pour calculer les charges Manual J et conduits Manual D.</string>
+    <string name="ribbon_fallback_project">DAO DuctFlow</string>
+    <string name="ribbon_fallback_zone">Studio Hors Ligne</string>
 
-    <string name="paywall_title">DuctFlow Pro Studio</string>
-    <string name="paywall_subtitle">Débloquez le scan IA de plans, PDF de permis, multi-logement et synchronisation cloud.</string>
-    <string name="settings_title">Paramètres &amp; Synchronisation</string>
+    <string name="floor_loading">Chargement du studio DAO thermique…</string>
+    <string name="floor_error_title">Impossible de charger les blocs de la résidence</string>
+    <string name="empty_rooms_title">Aucun Bloc Thermique</string>
+    <string name="empty_rooms_body">Ajoutez votre première pièce ou scannez une photo de plan pour calculer les charges BTU Manual J et les conduits Manual D.</string>
+    <string name="pill_cool">Froid</string>
+    <string name="pill_heat">Chaud</string>
+    <string name="pill_supply">Alim.</string>
+    <string name="pill_branch">Branche</string>
+    <string name="pill_regs">Regs</string>
+
+    <string name="room_editor_title">Enveloppe de la Pièce</string>
+    <string name="room_field_name">Nom de Pièce / Zone</string>
+    <string name="room_field_area">Surface de Plancher (sq ft)</string>
+    <string name="room_field_ceiling">Plafond (ft)</string>
+    <string name="room_field_ext_wall">Mur Ext. (sq ft)</string>
+    <string name="room_field_window">Fenêtre (sq ft)</string>
+    <string name="room_field_wall_r">Valeur R du Mur</string>
+    <string name="room_field_ceiling_r">Valeur R du Plafond</string>
+    <string name="room_field_shgc">SHGC de Fenêtre</string>
+    <string name="room_field_occupants">Occupants</string>
+    <string name="room_field_watts">Watts Internes</string>
+    <string name="room_window_exposure">Exposition Dominante de la Fenêtre</string>
+    <string name="room_dedicated_return">Conduit de Retour Dédié</string>
+    <string name="room_error_empty_name">Entrez un nom de pièce ou de zone.</string>
+    <string name="room_error_invalid_area">Entrez une surface de plancher valide (&gt; 0 sq ft).</string>
+
+    <string name="duct_dial_cfm">CFM du Cadran</string>
+    <string name="duct_dial_friction">Friction du Cadran</string>
+    <string name="duct_airflow_rate">Taux de Débit d\'Air</string>
+    <string name="duct_friction_loss_rate">Taux de Perte par Friction</string>
+    <string name="duct_trunk_limits_title">Limites Acoustiques du Conduit Principal</string>
+    <string name="duct_trunk_limits_trunk">Seuil du tronc : &lt;= 900 FPM optimal</string>
+    <string name="duct_trunk_limits_branch">Seuil de branche : &lt;= 750 FPM optimal</string>
+    <string name="duct_rect_depth">Profondeur de Tronc Rectangulaire</string>
+    <string name="duct_exact_round">Rond Exact</string>
+    <string name="duct_std_sheet_metal">Tôle Métallique Standard</string>
+    <string name="duct_rect_equivalent">Rectangulaire Équivalent</string>
+    <string name="duct_actual_friction">Friction Réelle</string>
+    <string name="duct_acoustic_rating">Classement Acoustique</string>
+    <string name="duct_main_trunk_chip">Trond Principal (%1$d CFM)</string>
+
+    <string name="schedule_loading">Chargement du calendrier de charges de la résidence…</string>
+    <string name="schedule_exports_title">Exportations de Fabrication et Permis</string>
+    <string name="schedule_trunk_sizing_title">Dimensionnement de Tronc et Plénum</string>
+    <string name="schedule_equipment_matrix_title">Matrice Pompe à Chaleur 2 Étages vs Inverter</string>
+    <string name="schedule_equipment_upgrade_hint">Passez à Pro pour comparer les courbes de modulation 2 étages et vitesse variable Inverter.</string>
+
+    <string name="ai_sheet_title">Scanner IA de Plans et Calendrier de Fenêtres</string>
+    <string name="ai_sheet_subtitle">Utilise Firebase AI Logic (gemini-2.5-flash) via le sélecteur photo Android sans permission pour extraire les surfaces, SHGC, valeurs R et conseils.</string>
+    <string name="ai_pick_floorplan">Choisir un Plan</string>
+    <string name="ai_sample_scan">Scan d\'Exemple</string>
+    <string name="ai_extracting">Extraction des blocs thermiques des pièces…</string>
+    <string name="ai_import_rooms">Importer %1$d Blocs de Pièces</string>
+
+    <string name="paywall_title">Studio DuctFlow Pro</string>
+    <string name="paywall_subtitle">Déverrouillez le scan IA de plans, les PDF de permis personnalisés, l\'archive multi-maison et la synchro cloud.</string>
+    <string name="paywall_benefit_ai">Scan photo de plans et calendrier de fenêtres avec Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_pdf">Rapport PDF pro Manual J/D pour propriétaire et service d\'urbanisme</string>
+    <string name="paywall_benefit_archive">Archive de chantiers illimitée et matrice 2 étages/inverter</string>
+    <string name="paywall_benefit_sync">Synchronisation cloud multi-appareil de l\'estimateur à l\'installateur</string>
+    <string name="paywall_pending_purchase">Votre achat Google Play est en attente de confirmation. Pro se déverrouille automatiquement une fois validé.</string>
+    <string name="paywall_debug_title">Déboguer / Tester Aperçu Pro</string>
+    <string name="paywall_debug_subtitle">Simuler l\'accès Pro hors ligne pour évaluation QA</string>
+    <string name="paywall_auto_renew_terms">Les abonnements se renouvellent automatiquement sauf annulation 24 heures avant la fin de la période dans Google Play.</string>
+
+    <string name="settings_title">Paramètres du Studio et Synchro</string>
+    <string name="settings_climate_targets">Zone Climatique et Objectifs de Conception</string>
+    <string name="settings_target_static_wc">Pression Statique Cible : %1$s in. w.g.</string>
+    <string name="settings_appearance_units">Apparence et Unités</string>
+    <string name="settings_dynamic_color_title">Couleur Dynamique Material You</string>
+    <string name="settings_dynamic_color_subtitle">Utiliser les accents de fond d\'écran Android 12+</string>
+    <string name="settings_metric_title">Télémétrie Métrique (kW / L/s)</string>
+    <string name="settings_metric_subtitle">Afficher les charges en kW et L/s en plus des unités US</string>
+    <string name="settings_debug_title">Déboguer / Tester Aperçu Pro</string>
+    <string name="settings_debug_subtitle">Prévisualiser toutes les fonctions DAO Pro hors ligne (%1$s)</string>
+    <string name="settings_cloud_sync_title">Synchronisation Cloud Optionnelle</string>
+    <string name="settings_cloud_signed_in">Connecté : %1$s</string>
+    <string name="settings_cloud_tenant_hint">Connexion Google Optionnelle (Locataire %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">Mode Aperçu Hors Ligne (le studio DAO fonctionne 100% hors ligne)</string>
+    <string name="settings_no_browser_toast">Aucun navigateur trouvé pour le lien de politique de confidentialité.</string>
+
+    <string name="archive_title">Archive de Chantiers de Résidences</string>
+    <string name="archive_create_pro">Créer un Nouveau Chantier de Résidence</string>
+    <string name="archive_create_free">Créer un Chantier (Archive Pro Multi-Maison)</string>
+    <string name="archive_field_name">Nom de la Résidence</string>
+    <string name="archive_field_address">Adresse du Chantier (Optionnel)</string>
+    <string name="archive_btn_create">Créer Chantier</string>
+    <string name="archive_btn_unlock">Déverrouiller Multi-Chantier</string>
 </resources>

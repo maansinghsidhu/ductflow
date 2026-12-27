@@ -67,7 +67,7 @@ fun ScheduleExportScreen(
             color = MaterialTheme.colorScheme.surface,
         ) {
             Text(
-                text = "Loading residence load schedule…",
+                text = stringResource(R.string.schedule_loading),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(16.dp),
             )
@@ -93,7 +93,7 @@ fun ScheduleExportScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Text(
-                        text = "Fabrication & Permit Exports",
+                        text = stringResource(R.string.schedule_exports_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
                     FlowRow(
@@ -179,7 +179,10 @@ fun ScheduleExportScreen(
                     modifier = Modifier.padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Text("Main Trunk & Plenum Sizing", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        text = stringResource(R.string.schedule_trunk_sizing_title),
+                        style = MaterialTheme.typography.titleMedium,
+                    )
                     Text(
                         text = "Design Load: ${String.format(Locale.US, "%.2f", summary.designTons)} Tons · " +
                             "Sensible ${summary.totalSensibleCoolingBtu} / Latent ${summary.totalLatentCoolingBtu} BTU",
@@ -264,7 +267,7 @@ fun ScheduleExportScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = "2-Stage vs. Inverter Heat Pump Matrix",
+                            text = stringResource(R.string.schedule_equipment_matrix_title),
                             style = MaterialTheme.typography.titleMedium,
                             modifier = Modifier.weight(1f).padding(end = 8.dp),
                         )
@@ -273,7 +276,7 @@ fun ScheduleExportScreen(
                                 onClick = onOpenPaywall,
                                 modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                             ) {
-                                Text("Unlock Pro")
+                                Text(stringResource(R.string.action_unlock_pro))
                             }
                         }
                     }
@@ -297,7 +300,7 @@ fun ScheduleExportScreen(
                     }
                     if (!isPro) {
                         Text(
-                            text = "Upgrade to Pro to compare 2-Stage Variable & Inverter Modulating staging curves.",
+                            text = stringResource(R.string.schedule_equipment_upgrade_hint),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.secondary,
                         )

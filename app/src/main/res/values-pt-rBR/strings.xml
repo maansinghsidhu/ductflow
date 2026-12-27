@@ -2,32 +2,44 @@
 <resources>
     <string name="app_name">DuctFlow</string>
     <string name="widget_name">Resumo de Carga DuctFlow</string>
-    <string name="widget_description">Mostra BTU de aquecimento/resfriamento ativo, CFM e pressão estática alvo.</string>
+    <string name="widget_description">Exibe BTU de aquecimento/resfriamento da residência ativa, CFM e pressão estática alvo.</string>
     <string name="widget_loading">Carregando telemetria HVAC…</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">RESFRIAMENTO</string>
+    <string name="widget_heating_upper">AQUECIMENTO</string>
+    <string name="widget_airflow_upper">VAZÃO</string>
+
     <string name="shortcut_add_room_short">+ Carga de Cômodo</string>
     <string name="shortcut_add_room_long">Adicionar Bloco Térmico de Cômodo</string>
     <string name="shortcut_ductulator_short">Dial Ductulator</string>
-    <string name="shortcut_ductulator_long">Abrir Ductulator de Fricção Igual</string>
+    <string name="shortcut_ductulator_long">Abrir Ductulator de Atrito Igual</string>
 
-    <string name="studio_mode_floor">Planta</string>
+    <string name="studio_mode_floor">Estúdio de Planta</string>
     <string name="studio_mode_ductulator">Ductulator</string>
     <string name="studio_mode_schedule">Cronograma</string>
 
     <string name="action_add_room">Adicionar Cômodo</string>
     <string name="action_ai_scan">Varredura IA</string>
     <string name="action_export_csv">Exportar CSV</string>
-    <string name="action_export_pdf">PDF Permissão</string>
+    <string name="action_export_pdf">PDF de Permissão</string>
     <string name="action_share_text">Compartilhar Texto</string>
     <string name="action_import_json">Importar JSON</string>
     <string name="action_export_json">Exportar JSON</string>
     <string name="action_reset_view">Redefinir Zoom</string>
     <string name="action_settings">Configurações</string>
-    <string name="action_upgrade_pro">Atualizar Pro</string>
+    <string name="action_upgrade_pro">Atualizar para Pro</string>
     <string name="action_save">Salvar</string>
     <string name="action_cancel">Cancelar</string>
     <string name="action_delete">Excluir</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_done">Concluído</string>
+    <string name="action_retry">Tentar Novamente</string>
+    <string name="action_unlock_pro">Desbloquear Pro</string>
     <string name="action_restore_purchases">Restaurar Compras</string>
     <string name="action_sync_now">Sincronizar Nuvem</string>
+    <string name="action_google_sign_in">Entrar com o Google</string>
+    <string name="action_sign_out">Sair</string>
+    <string name="action_privacy_policy">Política de Privacidade</string>
 
     <string name="label_cooling_btu">Resfriamento</string>
     <string name="label_heating_btu">Aquecimento</string>
@@ -38,10 +50,95 @@
     <string name="label_pro_badge">PRO</string>
     <string name="label_free_badge">GRÁTIS</string>
 
-    <string name="empty_rooms_title">Nenhum Bloco Térmico Ainda</string>
-    <string name="empty_rooms_body">Adicione seu primeiro cômodo ou escaneie uma foto de planta para calcular cargas Manual J e dutos Manual D.</string>
+    <string name="ribbon_fallback_project">CAD DuctFlow</string>
+    <string name="ribbon_fallback_zone">Estúdio Offline</string>
 
-    <string name="paywall_title">DuctFlow Pro Studio</string>
-    <string name="paywall_subtitle">Desbloqueie escaneamento de planta por IA, PDFs de licença, arquivo multi-casa e sincronização cloud.</string>
-    <string name="settings_title">Configurações &amp; Sincronização</string>
+    <string name="floor_loading">Carregando estúdio CAD térmico…</string>
+    <string name="floor_error_title">Não foi possível carregar blocos da residência</string>
+    <string name="empty_rooms_title">Nenhum Bloco Térmico Ainda</string>
+    <string name="empty_rooms_body">Adicione seu primeiro cômodo ou escaneie uma foto de planta para calcular cargas BTU Manual J e dutos Manual D.</string>
+    <string name="pill_cool">Frio</string>
+    <string name="pill_heat">Calor</string>
+    <string name="pill_supply">Insul.</string>
+    <string name="pill_branch">Ramal</string>
+    <string name="pill_regs">Regs</string>
+
+    <string name="room_editor_title">Envoltória do Cômodo</string>
+    <string name="room_field_name">Nome do Cômodo / Zona</string>
+    <string name="room_field_area">Área do Piso (sq ft)</string>
+    <string name="room_field_ceiling">Pé-direito (ft)</string>
+    <string name="room_field_ext_wall">Parede Ext. (sq ft)</string>
+    <string name="room_field_window">Janela (sq ft)</string>
+    <string name="room_field_wall_r">Valor R da Parede</string>
+    <string name="room_field_ceiling_r">Valor R do Teto</string>
+    <string name="room_field_shgc">SHGC da Janela</string>
+    <string name="room_field_occupants">Ocupantes</string>
+    <string name="room_field_watts">Watts Internos</string>
+    <string name="room_window_exposure">Exposição Dominante da Janela</string>
+    <string name="room_dedicated_return">Duto de Retorno Dedicado</string>
+    <string name="room_error_empty_name">Insira um nome para o cômodo ou zona.</string>
+    <string name="room_error_invalid_area">Insira uma área de piso válida (&gt; 0 sq ft).</string>
+
+    <string name="duct_dial_cfm">CFM do Dial</string>
+    <string name="duct_dial_friction">Atrito do Dial</string>
+    <string name="duct_airflow_rate">Taxa de Vazão de Ar</string>
+    <string name="duct_friction_loss_rate">Taxa de Perda por Atrito</string>
+    <string name="duct_trunk_limits_title">Limites Acústicos do Tronco Principal</string>
+    <string name="duct_trunk_limits_trunk">Limite do tronco: &lt;= 900 FPM ótimo</string>
+    <string name="duct_trunk_limits_branch">Limite do ramal: &lt;= 750 FPM ótimo</string>
+    <string name="duct_rect_depth">Profundidade do Tronco Retangular</string>
+    <string name="duct_exact_round">Redondo Exato</string>
+    <string name="duct_std_sheet_metal">Chapa Metálica Padrão</string>
+    <string name="duct_rect_equivalent">Retangular Equivalente</string>
+    <string name="duct_actual_friction">Atrito Real</string>
+    <string name="duct_acoustic_rating">Classificação Acústica</string>
+    <string name="duct_main_trunk_chip">Tronco Principal (%1$d CFM)</string>
+
+    <string name="schedule_loading">Carregando cronograma de cargas da residência…</string>
+    <string name="schedule_exports_title">Exportações de Fabricação e Permissões</string>
+    <string name="schedule_trunk_sizing_title">Dimensionamento de Tronco e Plenum</string>
+    <string name="schedule_equipment_matrix_title">Matriz de Bomba de Calor 2 Estágios vs Inverter</string>
+    <string name="schedule_equipment_upgrade_hint">Atualize para o Pro para comparar curvas de modulação de 2 estágios e velocidade variável Inverter.</string>
+
+    <string name="ai_sheet_title">Scanner IA de Plantas e Cronograma de Janelas</string>
+    <string name="ai_sheet_subtitle">Usa Firebase AI Logic (gemini-2.5-flash) via seletor de fotos Android sem permissões para extrair áreas, SHGC, valores R e dicas.</string>
+    <string name="ai_pick_floorplan">Escolher Planta</string>
+    <string name="ai_sample_scan">Varredura de Amostra</string>
+    <string name="ai_extracting">Extraindo blocos térmicos dos cômodos…</string>
+    <string name="ai_import_rooms">Importar %1$d Blocos de Cômodos</string>
+
+    <string name="paywall_title">Estúdio DuctFlow Pro</string>
+    <string name="paywall_subtitle">Desbloqueie escaneamento IA de plantas, PDFs de permissão com marca, arquivo multi-casa e sincronização.</string>
+    <string name="paywall_benefit_ai">Escaneamento fotográfico de plantas e janelas com Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_pdf">Relatório PDF profissional Manual J/D para proprietário e prefeitura</string>
+    <string name="paywall_benefit_archive">Arquivo ilimitado de projetos e matriz de 2 estágios/inverter</string>
+    <string name="paywall_benefit_sync">Sincronização em nuvem entre estimador e instalador</string>
+    <string name="paywall_pending_purchase">Sua compra no Google Play está pendente. O Pro é desbloqueado automaticamente após a confirmação.</string>
+    <string name="paywall_debug_title">Depurar / Testar Pré-visualização Pro</string>
+    <string name="paywall_debug_subtitle">Simular direito Pro offline para avaliação de QA</string>
+    <string name="paywall_auto_renew_terms">As assinaturas renovam-se automaticamente, a menos que sejam canceladas até 24 horas antes do fim do período no Google Play.</string>
+
+    <string name="settings_title">Configurações e Sincronização</string>
+    <string name="settings_climate_targets">Zona Climática e Alvos de Projeto</string>
+    <string name="settings_target_static_wc">Pressão Estática Alvo: %1$s in. w.g.</string>
+    <string name="settings_appearance_units">Aparência e Unidades</string>
+    <string name="settings_dynamic_color_title">Cor Dinâmica Material You</string>
+    <string name="settings_dynamic_color_subtitle">Usar acentos de papel de parede do Android 12+</string>
+    <string name="settings_metric_title">Telemetria Métricas (kW / L/s)</string>
+    <string name="settings_metric_subtitle">Exibir cargas em kW e L/s junto com unidades dos EUA</string>
+    <string name="settings_debug_title">Depurar / Testar Pré-visualização Pro</string>
+    <string name="settings_debug_subtitle">Visualizar todos os recursos CAD Pro offline (%1$s)</string>
+    <string name="settings_cloud_sync_title">Sincronização em Nuvem Opcional</string>
+    <string name="settings_cloud_signed_in">Conectado: %1$s</string>
+    <string name="settings_cloud_tenant_hint">Google Sign-In Opcional (Locatário %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">Modo de Pré-visualização Offline (o estúdio CAD funciona 100% offline)</string>
+    <string name="settings_no_browser_toast">Nenhum navegador encontrado para o link de política de privacidade.</string>
+
+    <string name="archive_title">Arquivo de Projetos Residenciais</string>
+    <string name="archive_create_pro">Criar Nova Residência</string>
+    <string name="archive_create_free">Criar Nova Residência (Arquivo Pro Multi-Casa)</string>
+    <string name="archive_field_name">Nome da Residência</string>
+    <string name="archive_field_address">Endereço da Obra (Opcional)</string>
+    <string name="archive_btn_create">Criar Projeto</string>
+    <string name="archive_btn_unlock">Desbloquear Multi-Projeto</string>
 </resources>

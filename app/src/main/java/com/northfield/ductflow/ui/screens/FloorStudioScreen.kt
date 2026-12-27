@@ -76,7 +76,7 @@ fun FloorStudioScreen(
                 ) {
                     CircularProgressIndicator()
                     Text(
-                        text = "Loading thermal CAD studio…",
+                        text = stringResource(R.string.floor_loading),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -100,7 +100,7 @@ fun FloorStudioScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         Text(
-                            text = "Unable to load residence blocks",
+                            text = stringResource(R.string.floor_error_title),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.error,
                         )
@@ -113,7 +113,7 @@ fun FloorStudioScreen(
                             onClick = onRetry,
                             modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                         ) {
-                            Text("Retry")
+                            Text(stringResource(R.string.action_retry))
                         }
                     }
                 }
@@ -330,16 +330,28 @@ private fun RoomThermalBlockCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                MetricPill("Cool", "${result.totalCoolingBtu} BTU", MaterialTheme.colorScheme.primary)
-                MetricPill("Heat", "${result.heatingBtu} BTU", MaterialTheme.colorScheme.secondary)
-                MetricPill("Supply", "${result.supplyCfm} CFM", MaterialTheme.colorScheme.tertiary)
                 MetricPill(
-                    "Branch",
+                    stringResource(R.string.pill_cool),
+                    "${result.totalCoolingBtu} BTU",
+                    MaterialTheme.colorScheme.primary,
+                )
+                MetricPill(
+                    stringResource(R.string.pill_heat),
+                    "${result.heatingBtu} BTU",
+                    MaterialTheme.colorScheme.secondary,
+                )
+                MetricPill(
+                    stringResource(R.string.pill_supply),
+                    "${result.supplyCfm} CFM",
+                    MaterialTheme.colorScheme.tertiary,
+                )
+                MetricPill(
+                    stringResource(R.string.pill_branch),
                     "${result.branchDuct.standardRoundDiameterIn}\" Rd · ${result.branchDuct.velocityFpm} FPM",
                     MaterialTheme.colorScheme.onSurface,
                 )
                 MetricPill(
-                    "Regs",
+                    stringResource(R.string.pill_regs),
                     "${result.registerCount}×${result.cfmPerRegister} CFM",
                     MaterialTheme.colorScheme.onSurfaceVariant,
                 )

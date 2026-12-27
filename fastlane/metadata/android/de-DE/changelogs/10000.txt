@@ -1,1 +1,1 @@
-Initial release of DuctFlow: offline ACCA Manual J block-load BTU calculations, interactive equal-friction Ductulator dial, spatial floor-zone canvas, CSV schedule export, and AI floorplan blueprint scanner.
+Erstveröffentlichung von DuctFlow: Offline ACCA Manual J Heizlastberechnungen, interaktives Ductulator-Rädchen, räumliche Grundriss-Leinwand, CSV-Zeitgebotsexport und KI-Grundriss-Scanner.

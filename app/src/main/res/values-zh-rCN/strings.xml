@@ -2,15 +2,20 @@
 <resources>
     <string name="app_name">DuctFlow</string>
     <string name="widget_name">DuctFlow 负荷摘要</string>
-    <string name="widget_description">显示当前冷暖 BTU、CFM 及静压目标。</string>
-    <string name="widget_loading">正在加载 HVAC 遥测…</string>
-    <string name="shortcut_add_room_short">+ 房间负荷</string>
-    <string name="shortcut_add_room_long">添加房间热工块</string>
-    <string name="shortcut_ductulator_short">风量计算盘</string>
-    <string name="shortcut_ductulator_long">打开等摩阻风量计算器</string>
+    <string name="widget_description">显示当前住宅的冷暖 BTU、CFM 和静压目标。</string>
+    <string name="widget_loading">正在加载 HVAC 遥测数据…</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">制冷</string>
+    <string name="widget_heating_upper">制热</string>
+    <string name="widget_airflow_upper">风量</string>
 
-    <string name="studio_mode_floor">平面图</string>
-    <string name="studio_mode_ductulator">风量计算器</string>
+    <string name="shortcut_add_room_short">+ 房间负荷</string>
+    <string name="shortcut_add_room_long">添加房间热负荷块</string>
+    <string name="shortcut_ductulator_short">风量计算盘</string>
+    <string name="shortcut_ductulator_long">打开等摩擦风量计算盘</string>
+
+    <string name="studio_mode_floor">平面图工作室</string>
+    <string name="studio_mode_ductulator">风量计算盘</string>
     <string name="studio_mode_schedule">日程表</string>
 
     <string name="action_add_room">添加房间</string>
@@ -22,26 +27,118 @@
     <string name="action_export_json">导出 JSON</string>
     <string name="action_reset_view">重置缩放</string>
     <string name="action_settings">设置</string>
-    <string name="action_upgrade_pro">升级 Pro</string>
+    <string name="action_upgrade_pro">升级专业版</string>
     <string name="action_save">保存</string>
     <string name="action_cancel">取消</string>
     <string name="action_delete">删除</string>
+    <string name="action_close">关闭</string>
+    <string name="action_done">完成</string>
+    <string name="action_retry">重试</string>
+    <string name="action_unlock_pro">解锁专业版</string>
     <string name="action_restore_purchases">恢复购买</string>
-    <string name="action_sync_now">云同步</string>
+    <string name="action_sync_now">云端同步</string>
+    <string name="action_google_sign_in">谷歌登录</string>
+    <string name="action_sign_out">登出</string>
+    <string name="action_privacy_policy">隐私政策</string>
 
     <string name="label_cooling_btu">制冷</string>
     <string name="label_heating_btu">制热</string>
     <string name="label_total_cfm">风量</string>
     <string name="label_static_pressure">静压</string>
-    <string name="label_tonnage">冷吨</string>
+    <string name="label_tonnage">冷量吨位</string>
     <string name="label_rooms">房间</string>
     <string name="label_pro_badge">PRO</string>
-    <string name="label_free_badge">免费</string>
+    <string name="label_free_badge">FREE</string>
 
-    <string name="empty_rooms_title">暂无热工块</string>
-    <string name="empty_rooms_body">添加您的第一个房间或扫描平面图照片以计算 Manual J 负荷及 Manual D 风管。</string>
+    <string name="ribbon_fallback_project">DuctFlow CAD</string>
+    <string name="ribbon_fallback_zone">离线工作室</string>
 
-    <string name="paywall_title">DuctFlow Pro Studio</string>
-    <string name="paywall_subtitle">解锁 AI 蓝图扫描、施工许可 PDF、多房屋归档及云端估算同步。</string>
-    <string name="settings_title">设置与同步</string>
+    <string name="floor_loading">正在加载热力 CAD 工作室…</string>
+    <string name="floor_error_title">无法加载住宅模块</string>
+    <string name="empty_rooms_title">尚无热负荷模块</string>
+    <string name="empty_rooms_body">添加您的第一个房间或扫描平面图照片以计算 Manual J BTU 负荷和 Manual D 分支风管。</string>
+    <string name="pill_cool">冷</string>
+    <string name="pill_heat">热</string>
+    <string name="pill_supply">送风</string>
+    <string name="pill_branch">支管</string>
+    <string name="pill_regs">风口</string>
+
+    <string name="room_editor_title">房间围护结构</string>
+    <string name="room_field_name">房间 / 区域名称</string>
+    <string name="room_field_area">地板面积 (sq ft)</string>
+    <string name="room_field_ceiling">吊顶高度 (ft)</string>
+    <string name="room_field_ext_wall">外墙面积 (sq ft)</string>
+    <string name="room_field_window">窗户面积 (sq ft)</string>
+    <string name="room_field_wall_r">墙体 R 值</string>
+    <string name="room_field_ceiling_r">吊顶 R 值</string>
+    <string name="room_field_shgc">窗户 SHGC</string>
+    <string name="room_field_occupants">居住人数</string>
+    <string name="room_field_watts">内部散热 (W)</string>
+    <string name="room_window_exposure">主要窗户朝向</string>
+    <string name="room_dedicated_return">专用回风管</string>
+    <string name="room_error_empty_name">请输入房间或区域名称。</string>
+    <string name="room_error_invalid_area">请输入有效 Floor 面积 (&gt; 0 sq ft)。</string>
+
+    <string name="duct_dial_cfm">拨盘 CFM</string>
+    <string name="duct_dial_friction">拨盘摩擦</string>
+    <string name="duct_airflow_rate">气流速率</string>
+    <string name="duct_friction_loss_rate">摩擦损失率</string>
+    <string name="duct_trunk_limits_title">主干管声学限制</string>
+    <string name="duct_trunk_limits_trunk">主干阈值: &lt;= 900 FPM 最佳</string>
+    <string name="duct_trunk_limits_branch">支管阈值: &lt;= 750 FPM 最佳</string>
+    <string name="duct_rect_depth">矩形主干深度</string>
+    <string name="duct_exact_round">精确圆管</string>
+    <string name="duct_std_sheet_metal">标准镀锌铁皮</string>
+    <string name="duct_rect_equivalent">矩形等效</string>
+    <string name="duct_actual_friction">实际摩擦</string>
+    <string name="duct_acoustic_rating">声学等级</string>
+    <string name="duct_main_trunk_chip">主干管 (%1$d CFM)</string>
+
+    <string name="schedule_loading">正在加载住宅负荷明细表…</string>
+    <string name="schedule_exports_title">制作与许可导出</string>
+    <string name="schedule_trunk_sizing_title">主干管与静压箱尺寸</string>
+    <string name="schedule_equipment_matrix_title">两级与变频热泵矩阵</string>
+    <string name="schedule_equipment_upgrade_hint">升级到专业版以比较两级变速和变频调节曲线。</string>
+
+    <string name="ai_sheet_title">AI 蓝图与窗户日程表扫描仪</string>
+    <string name="ai_sheet_subtitle">通过无需权限的 Android 照片选择器使用 Firebase AI Logic (gemini-2.5-flash) 来提取房间面积、玻璃 SHGC、R 值和平衡提示。</string>
+    <string name="ai_pick_floorplan">选择平面图</string>
+    <string name="ai_sample_scan">示例扫描</string>
+    <string name="ai_extracting">正在提取房间热负荷模块…</string>
+    <string name="ai_import_rooms">导入 %1$d 个房间模块</string>
+
+    <string name="paywall_title">DuctFlow 专业版工作室</string>
+    <string name="paywall_subtitle">解锁 AI 蓝图扫描、品牌化许可 PDF、多住宅存档和云端估算器同步。</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash 平面图与窗户日程表照片扫描</string>
+    <string name="paywall_benefit_pdf">业主及审批部门专用的 Manual J/D PDF 报告</string>
+    <string name="paywall_benefit_archive">无限制多住宅作业存档与两级/变频矩阵</string>
+    <string name="paywall_benefit_sync">多设备估算员到安装人员的云端同步</string>
+    <string name="paywall_pending_purchase">您的 Google Play 购买正在等待确认。一旦清除，专业版将自动解锁。</string>
+    <string name="paywall_debug_title">调试 / 测试专业版预览</string>
+    <string name="paywall_debug_subtitle">离线模拟专业版权益以进行 QA 评估</string>
+    <string name="paywall_auto_renew_terms">订阅会自动续订，除非在 Google Play 订阅中计费周期结束前至少 24 小时取消。</string>
+
+    <string name="settings_title">工作室设置与同步</string>
+    <string name="settings_climate_targets">气候区与设计目标</string>
+    <string name="settings_target_static_wc">目标静压: %1$s in. w.g.</string>
+    <string name="settings_appearance_units">外观与单位</string>
+    <string name="settings_dynamic_color_title">Material You 动态色彩</string>
+    <string name="settings_dynamic_color_subtitle">使用 Android 12+ 壁纸色调</string>
+    <string name="settings_metric_title">公制遥测 (kW / L/s)</string>
+    <string name="settings_metric_subtitle">在美制单位旁以 kW 和 L/s 显示带状负荷</string>
+    <string name="settings_debug_title">调试 / 测试专业版预览</string>
+    <string name="settings_debug_subtitle">离线预览所有专业版 CAD 功能 (%1$s)</string>
+    <string name="settings_cloud_sync_title">可选云端估算器同步</string>
+    <string name="settings_cloud_signed_in">已登录: %1$s</string>
+    <string name="settings_cloud_tenant_hint">可选谷歌登录 (租户 %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">离线预览模式 (核心 CAD 工作室 100% 离线工作)</string>
+    <string name="settings_no_browser_toast">未找到用于打开隐私政策链接的浏览器应用。</string>
+
+    <string name="archive_title">住宅作业存档</string>
+    <string name="archive_create_pro">创建新住宅作业</string>
+    <string name="archive_create_free">创建新住宅作业 (专业版多住宅存档)</string>
+    <string name="archive_field_name">住宅名称</string>
+    <string name="archive_field_address">作业现场地址 (可选)</string>
+    <string name="archive_btn_create">创建作业</string>
+    <string name="archive_btn_unlock">解锁多作业</string>
 </resources>

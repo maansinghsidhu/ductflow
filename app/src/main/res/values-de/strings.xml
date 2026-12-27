@@ -1,33 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">DuctFlow</string>
-    <string name="widget_name">DuctFlow Lastigkeitsübersicht</string>
-    <string name="widget_description">Zeigt aktive Heiz-/Kühl-BTU, CFM und statischen Solldruck an.</string>
-    <string name="widget_loading">Lade HLK-Telemetrie…</string>
-    <string name="shortcut_add_room_short">+ Raumlast</string>
-    <string name="shortcut_add_room_long">Wärmeblock für Raum hinzufügen</string>
-    <string name="shortcut_ductulator_short">Ductulator Skala</string>
-    <string name="shortcut_ductulator_long">Gleichen Reibungsverlust öffnen</string>
+    <string name="widget_name">DuctFlow Lastzusammenfassung</string>
+    <string name="widget_description">Zeigt aktive Wohnungs-Heiz-/Kühl-BTUs, CFM und statischen Zieldruck an.</string>
+    <string name="widget_loading">Lade HVAC-Telemetrie…</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">KÜHLUNG</string>
+    <string name="widget_heating_upper">HEIZUNG</string>
+    <string name="widget_airflow_upper">LUFTMENGE</string>
 
-    <string name="studio_mode_floor">Grundriss</string>
+    <string name="shortcut_add_room_short">+ Raumlaste</string>
+    <string name="shortcut_add_room_long">Wärmeblock für Raum hinzufügen</string>
+    <string name="shortcut_ductulator_short">Ductulator-Wahl</string>
+    <string name="shortcut_ductulator_long">Gleichen-Reibungs-Ductulator öffnen</string>
+
+    <string name="studio_mode_floor">Grundriss-Studio</string>
     <string name="studio_mode_ductulator">Ductulator</string>
     <string name="studio_mode_schedule">Zeitplan</string>
 
     <string name="action_add_room">Raum hinzufügen</string>
     <string name="action_ai_scan">KI-Scan</string>
-    <string name="action_export_csv">CSV Export</string>
+    <string name="action_export_csv">CSV exportieren</string>
     <string name="action_export_pdf">Genehmigungs-PDF</string>
     <string name="action_share_text">Text teilen</string>
     <string name="action_import_json">JSON importieren</string>
     <string name="action_export_json">JSON exportieren</string>
     <string name="action_reset_view">Zoom zurücksetzen</string>
     <string name="action_settings">Einstellungen</string>
-    <string name="action_upgrade_pro">Pro Upgraden</string>
+    <string name="action_upgrade_pro">Auf Pro upgraden</string>
     <string name="action_save">Speichern</string>
     <string name="action_cancel">Abbrechen</string>
     <string name="action_delete">Löschen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_done">Fertig</string>
+    <string name="action_retry">Wiederholen</string>
+    <string name="action_unlock_pro">Pro freischalten</string>
     <string name="action_restore_purchases">Käufe wiederherstellen</string>
     <string name="action_sync_now">Cloud-Sync</string>
+    <string name="action_google_sign_in">Mit Google anmelden</string>
+    <string name="action_sign_out">Abmelden</string>
+    <string name="action_privacy_policy">Datenschutzrichtlinie</string>
 
     <string name="label_cooling_btu">Kühlung</string>
     <string name="label_heating_btu">Heizung</string>
@@ -38,10 +50,95 @@
     <string name="label_pro_badge">PRO</string>
     <string name="label_free_badge">GRATIS</string>
 
-    <string name="empty_rooms_title">Keine Blöcke vorhanden</string>
-    <string name="empty_rooms_body">Fügen Sie Ihren ersten Raum hinzu oder scannen Sie einen Plan für Manual J und Manual D Berechnungen.</string>
+    <string name="ribbon_fallback_project">DuctFlow CAD</string>
+    <string name="ribbon_fallback_zone">Offline-Studio</string>
+
+    <string name="floor_loading">Lade thermisches CAD-Studio…</string>
+    <string name="floor_error_title">Wohnungsblöcke konnten nicht geladen werden</string>
+    <string name="empty_rooms_title">Noch keine Wärmeblöcke</string>
+    <string name="empty_rooms_body">Fügen Sie Ihren ersten Raum hinzu oder scannen Sie einen Grundriss, um Manual J BTU-Lasten und Manual D Kanäle zu berechnen.</string>
+    <string name="pill_cool">Kühl</string>
+    <string name="pill_heat">Heiz</string>
+    <string name="pill_supply">Zufuhr</string>
+    <string name="pill_branch">Zweig</string>
+    <string name="pill_regs">Regs</string>
+
+    <string name="room_editor_title">Raumhülle</string>
+    <string name="room_field_name">Raum- / Zonenname</string>
+    <string name="room_field_area">Grundfläche (sq ft)</string>
+    <string name="room_field_ceiling">Decke (ft)</string>
+    <string name="room_field_ext_wall">Außenwand (sq ft)</string>
+    <string name="room_field_window">Fenster (sq ft)</string>
+    <string name="room_field_wall_r">Wand R-Wert</string>
+    <string name="room_field_ceiling_r">Decken R-Wert</string>
+    <string name="room_field_shgc">Fenster SHGC</string>
+    <string name="room_field_occupants">Personen</string>
+    <string name="room_field_watts">Interne Watt</string>
+    <string name="room_window_exposure">Dominante Fensterausrichtung</string>
+    <string name="room_dedicated_return">Dedizierter Rückluftkanal</string>
+    <string name="room_error_empty_name">Geben Sie einen Raum- oder Zonennamen ein.</string>
+    <string name="room_error_invalid_area">Geben Sie eine gültige Grundfläche ein (&gt; 0 sq ft).</string>
+
+    <string name="duct_dial_cfm">Dial CFM</string>
+    <string name="duct_dial_friction">Dial Reibung</string>
+    <string name="duct_airflow_rate">Luftstromrate</string>
+    <string name="duct_friction_loss_rate">Reibungsverlustrate</string>
+    <string name="duct_trunk_limits_title">Akustische Hauptkanal-Grenzwerte</string>
+    <string name="duct_trunk_limits_trunk">Hauptkanal-Schwelle: &lt;= 900 FPM optimal</string>
+    <string name="duct_trunk_limits_branch">Zweigkanal-Schwelle: &lt;= 750 FPM optimal</string>
+    <string name="duct_rect_depth">Rechteckige Kanaltiefe</string>
+    <string name="duct_exact_round">Exakt Rund</string>
+    <string name="duct_std_sheet_metal">Standard-Blech</string>
+    <string name="duct_rect_equivalent">Rechteck Äquivalent</string>
+    <string name="duct_actual_friction">Tatsächliche Reibung</string>
+    <string name="duct_acoustic_rating">Akustische Bewertung</string>
+    <string name="duct_main_trunk_chip">Hauptkanal (%1$d CFM)</string>
+
+    <string name="schedule_loading">Lade Wohnungs-Lastenplan…</string>
+    <string name="schedule_exports_title">Fertigungs- und Genehmigungsexporte</string>
+    <string name="schedule_trunk_sizing_title">Hauptkanal- und Plenum-Dimensionierung</string>
+    <string name="schedule_equipment_matrix_title">Matrix 2-Stufige vs. Inverter-Wärmepumpe</string>
+    <string name="schedule_equipment_upgrade_hint">Upgrade auf Pro, um 2-stufige und variable Inverter-Modulationskurven zu vergleichen.</string>
+
+    <string name="ai_sheet_title">KI-Grundriss- &amp; Fensterplannungs-Scanner</string>
+    <string name="ai_sheet_subtitle">Nutzt Firebase AI Logic (gemini-2.5-flash) via barrierefreiem Android Photo Picker zum Extrahieren von Flächen, SHGC, R-Werten und Tipps.</string>
+    <string name="ai_pick_floorplan">Grundriss wählen</string>
+    <string name="ai_sample_scan">Beispielscan</string>
+    <string name="ai_extracting">Extrahiere Raum-Wärmeblöcke…</string>
+    <string name="ai_import_rooms">%1$d Raumblöcke importieren</string>
 
     <string name="paywall_title">DuctFlow Pro Studio</string>
-    <string name="paywall_subtitle">Schalten Sie KI-Planscan, Genehmigungs-PDFs und Cloud-Synchronisierung frei.</string>
-    <string name="settings_title">Einstellungen &amp; Sync</string>
+    <string name="paywall_subtitle">Schalten Sie KI-Grundriss-Scans, gebrandete Genehmigungs-PDFs, Multi-Haus-Archiv und Cloud-Sync frei.</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash Grundriss- &amp; Fensterplan-Fotomessung</string>
+    <string name="paywall_benefit_pdf">Professioneller Manual J/D PDF-Bericht für Bauherren &amp; Behörden</string>
+    <string name="paywall_benefit_archive">Unbegrenztes Multi-Haus-Projektarchiv &amp; 2-Stufen/Inverter-Matrix</string>
+    <string name="paywall_benefit_sync">Geräteübergreifende Cloud-Synchronisierung von Planer zu Installateur</string>
+    <string name="paywall_pending_purchase">Ihr Google Play Kauf wartet auf Bestätigung. Pro schaltet sich automatisch frei.</string>
+    <string name="paywall_debug_title">Debug / Pro-Vorschau testen</string>
+    <string name="paywall_debug_subtitle">Pro-Berechtigung offline für QA-Evaluierung simulieren</string>
+    <string name="paywall_auto_renew_terms">Abonnements verlängern sich automatisch, wenn sie nicht 24 Stunden vor Ende im Google Play Konto gekündigt werden.</string>
+
+    <string name="settings_title">Studio-Einstellungen &amp; Sync</string>
+    <string name="settings_climate_targets">Klimazone &amp; Designziele</string>
+    <string name="settings_target_static_wc">Statischen Zieldruck: %1$s in. w.g.</string>
+    <string name="settings_appearance_units">Erscheinungsbild &amp; Einheiten</string>
+    <string name="settings_dynamic_color_title">Material You Dynamische Farbe</string>
+    <string name="settings_dynamic_color_subtitle">Android 12+ Hintergrund-Akzente verwenden</string>
+    <string name="settings_metric_title">Metrische Telemetrie (kW / L/s)</string>
+    <string name="settings_metric_subtitle">Bandlasten in kW und L/s neben US-Einheiten anzeigen</string>
+    <string name="settings_debug_title">Debug / Pro-Vorschau testen</string>
+    <string name="settings_debug_subtitle">Alle CAD Pro-Funktionen offline vorab testen (%1$s)</string>
+    <string name="settings_cloud_sync_title">Optionale Cloud-Planer-Synchronisierung</string>
+    <string name="settings_cloud_signed_in">Angemeldet als: %1$s</string>
+    <string name="settings_cloud_tenant_hint">Optionaler Google-Login (Mandant %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">Offline-Vorschaumodus (CAD-Studio funktioniert 100% offline)</string>
+    <string name="settings_no_browser_toast">Keine Browser-App für den Datenschutzlink gefunden.</string>
+
+    <string name="archive_title">Wohnungs-Projektarchiv</string>
+    <string name="archive_create_pro">Neues Wohnprojekt erstellen</string>
+    <string name="archive_create_free">Neues Projekt erstellen (Pro Multi-Haus-Archiv)</string>
+    <string name="archive_field_name">Wohnungsname</string>
+    <string name="archive_field_address">Baustellenadresse (Optional)</string>
+    <string name="archive_btn_create">Projekt erstellen</string>
+    <string name="archive_btn_unlock">Multi-Projekt freischalten</string>
 </resources>

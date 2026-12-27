@@ -38,9 +38,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import com.northfield.ductflow.R
 import com.northfield.ductflow.domain.ClimateZonePreset
 import com.northfield.ductflow.domain.HvacProject
 
@@ -72,7 +74,7 @@ fun ProjectArchiveSheet(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                text = "Residence Job Archive",
+                text = stringResource(R.string.archive_title),
                 style = MaterialTheme.typography.titleLarge,
             )
 
@@ -129,20 +131,24 @@ fun ProjectArchiveSheet(
             }
 
             Text(
-                text = if (isPro) "Create New Residence Job" else "Create New Residence Job (Pro Multi-House Archive)",
+                text = if (isPro) {
+                    stringResource(R.string.archive_create_pro)
+                } else {
+                    stringResource(R.string.archive_create_free)
+                },
                 style = MaterialTheme.typography.titleMedium,
             )
             OutlinedTextField(
                 value = newName,
                 onValueChange = { newName = it },
-                label = { Text("Residence Name") },
+                label = { Text(stringResource(R.string.archive_field_name)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
             OutlinedTextField(
                 value = newAddress,
                 onValueChange = { newAddress = it },
-                label = { Text("Jobsite Address (Optional)") },
+                label = { Text(stringResource(R.string.archive_field_address)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -169,7 +175,7 @@ fun ProjectArchiveSheet(
                         .weight(1f)
                         .defaultMinSize(minHeight = 48.dp),
                 ) {
-                    Text("Close")
+                    Text(stringResource(R.string.action_close))
                 }
                 Button(
                     onClick = {
@@ -182,7 +188,13 @@ fun ProjectArchiveSheet(
                         .defaultMinSize(minHeight = 48.dp)
                         .testTag("create_project_button"),
                 ) {
-                    Text(if (isPro) "Create Job" else "Unlock Multi-Job")
+                    Text(
+                        if (isPro) {
+                            stringResource(R.string.archive_btn_create)
+                        } else {
+                            stringResource(R.string.archive_btn_unlock)
+                        },
+                    )
                 }
             }
             Spacer(Modifier.padding(bottom = 8.dp))

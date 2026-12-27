@@ -2,19 +2,24 @@
 <resources>
     <string name="app_name">DuctFlow</string>
     <string name="widget_name">Ringkasan Beban DuctFlow</string>
-    <string name="widget_description">Menampilkan BTU pemanas/pendingin aktif, CFM, dan target tekanan statis.</string>
+    <string name="widget_description">Menampilkan BTU pemanasan/pendinginan hunian aktif, CFM, dan target tekanan statis.</string>
     <string name="widget_loading">Memuat telemetri HVAC…</string>
+    <string name="widget_brand_title">DUCTFLOW</string>
+    <string name="widget_cooling_upper">PENDINGINAN</string>
+    <string name="widget_heating_upper">PEMANASAN</string>
+    <string name="widget_airflow_upper">ALIRAN UDARA</string>
+
     <string name="shortcut_add_room_short">+ Beban Ruangan</string>
     <string name="shortcut_add_room_long">Tambah Blok Termal Ruangan</string>
     <string name="shortcut_ductulator_short">Dial Ductulator</string>
-    <string name="shortcut_ductulator_long">Buka Ductulator Gesekan Setara</string>
+    <string name="shortcut_ductulator_long">Buka Ductulator Gesekan-Setara</string>
 
-    <string name="studio_mode_floor">Denah</string>
+    <string name="studio_mode_floor">Studio Denah</string>
     <string name="studio_mode_ductulator">Ductulator</string>
     <string name="studio_mode_schedule">Jadwal</string>
 
     <string name="action_add_room">Tambah Ruangan</string>
-    <string name="action_ai_scan">Pemindaian AI</string>
+    <string name="action_ai_scan">Pindai AI</string>
     <string name="action_export_csv">Ekspor CSV</string>
     <string name="action_export_pdf">PDF Izin</string>
     <string name="action_share_text">Bagikan Teks</string>
@@ -22,26 +27,118 @@
     <string name="action_export_json">Ekspor JSON</string>
     <string name="action_reset_view">Reset Zoom</string>
     <string name="action_settings">Pengaturan</string>
-    <string name="action_upgrade_pro">Tingkatkan Pro</string>
+    <string name="action_upgrade_pro">Tingkatkan ke Pro</string>
     <string name="action_save">Simpan</string>
     <string name="action_cancel">Batal</string>
     <string name="action_delete">Hapus</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="action_unlock_pro">Buka Pro</string>
     <string name="action_restore_purchases">Pulihkan Pembelian</string>
-    <string name="action_sync_now">Sinkronkan</string>
+    <string name="action_sync_now">Sinkronisasi Cloud</string>
+    <string name="action_google_sign_in">Masuk Google</string>
+    <string name="action_sign_out">Keluar</string>
+    <string name="action_privacy_policy">Kebijakan Privasi</string>
 
     <string name="label_cooling_btu">Pendinginan</string>
     <string name="label_heating_btu">Pemanasan</string>
     <string name="label_total_cfm">Aliran Udara</string>
     <string name="label_static_pressure">Statis</string>
-    <string name="label_tonnage">Tonase</string>
+    <string name="label_tonnage">Kapasitas (Ton)</string>
     <string name="label_rooms">Ruangan</string>
     <string name="label_pro_badge">PRO</string>
-    <string name="label_free_badge">GRATIS</string>
+    <string name="label_free_badge">BEBAS</string>
 
+    <string name="ribbon_fallback_project">DuctFlow CAD</string>
+    <string name="ribbon_fallback_zone">Studio Offline</string>
+
+    <string name="floor_loading">Memuat studio CAD termal…</string>
+    <string name="floor_error_title">Gagal memuat blok hunian</string>
     <string name="empty_rooms_title">Belum Ada Blok Termal</string>
-    <string name="empty_rooms_body">Tambahkan ruangan pertama Anda atau pindai denah untuk menghitung beban Manual J dan saluran Manual D.</string>
+    <string name="empty_rooms_body">Tambahkan ruangan pertama Anda atau pindai foto denah untuk menghitung beban BTU Manual J dan saluran cabang Manual D.</string>
+    <string name="pill_cool">Dingin</string>
+    <string name="pill_heat">Panas</string>
+    <string name="pill_supply">Suplai</string>
+    <string name="pill_branch">Cabang</string>
+    <string name="pill_regs">Regs</string>
 
-    <string name="paywall_title">DuctFlow Pro Studio</string>
-    <string name="paywall_subtitle">Buka pemindaian denah AI, PDF izin, arsip multi-rumah, dan sinkronisasi cloud.</string>
-    <string name="settings_title">Pengaturan &amp; Sinkronisasi</string>
+    <string name="room_editor_title">Amplop Ruangan</string>
+    <string name="room_field_name">Nama Ruangan / Zona</string>
+    <string name="room_field_area">Luas Lantai (sq ft)</string>
+    <string name="room_field_ceiling">Plafon (ft)</string>
+    <string name="room_field_ext_wall">Dinding Luar (sq ft)</string>
+    <string name="room_field_window">Jendela (sq ft)</string>
+    <string name="room_field_wall_r">Nilai-R Dinding</string>
+    <string name="room_field_ceiling_r">Nilai-R Plafon</string>
+    <string name="room_field_shgc">SHGC Jendela</string>
+    <string name="room_field_occupants">Penghuni</string>
+    <string name="room_field_watts">Watt Internal</string>
+    <string name="room_window_exposure">Paparan Jendela Dominan</string>
+    <string name="room_dedicated_return">Saluran Kembali Khusus</string>
+    <string name="room_error_empty_name">Masukkan nama ruangan atau zona.</string>
+    <string name="room_error_invalid_area">Masukkan luas lantai yang valid (&gt; 0 sq ft).</string>
+
+    <string name="duct_dial_cfm">Dial CFM</string>
+    <string name="duct_dial_friction">Dial Gesekan</string>
+    <string name="duct_airflow_rate">Laju Aliran Udara</string>
+    <string name="duct_friction_loss_rate">Laju Kehilangan Gesekan</string>
+    <string name="duct_trunk_limits_title">Batas Akustik Batang Utama</string>
+    <string name="duct_trunk_limits_trunk">Ambang batas batang: &lt;= 900 FPM optimal</string>
+    <string name="duct_trunk_limits_branch">Ambang batas cabang: &lt;= 750 FPM optimal</string>
+    <string name="duct_rect_depth">Kedalaman Batang Persegi Panjang</string>
+    <string name="duct_exact_round">Bulat Eksak</string>
+    <string name="duct_std_sheet_metal">Logam Lembaran Standar</string>
+    <string name="duct_rect_equivalent">Ekuivalen Persegi Panjang</string>
+    <string name="duct_actual_friction">Gesekan Aktual</string>
+    <string name="duct_acoustic_rating">Peringkat Akustik</string>
+    <string name="duct_main_trunk_chip">Batang Utama (%1$d CFM)</string>
+
+    <string name="schedule_loading">Memuat jadwal beban hunian…</string>
+    <string name="schedule_exports_title">Ekspor Pabrikasi &amp; Izin</string>
+    <string name="schedule_trunk_sizing_title">Ukuran Batang Utama &amp; Plenum</string>
+    <string name="schedule_equipment_matrix_title">Matriks Pompa Panas 2-Tahap vs Inverter</string>
+    <string name="schedule_equipment_upgrade_hint">Tingkatkan ke Pro untuk membandingkan kurva staging Variabel 2-Tahap &amp; Inverter Modulasi.</string>
+
+    <string name="ai_sheet_title">Pemindai Blueprint &amp; Jadwal Jendela AI</string>
+    <string name="ai_sheet_subtitle">Menggunakan Firebase AI Logic (gemini-2.5-flash) melalui Pemilih Foto Android tanpa izin untuk mengekstrak luas ruangan, SHGC kaca, nilai-R, dan kiat penyeimbangan.</string>
+    <string name="ai_pick_floorplan">Pilih Denah</string>
+    <string name="ai_sample_scan">Pindai Sampel</string>
+    <string name="ai_extracting">Mengekstrak blok termal ruangan…</string>
+    <string name="ai_import_rooms">Impor %1$d Blok Ruangan</string>
+
+    <string name="paywall_title">Studio DuctFlow Pro</string>
+    <string name="paywall_subtitle">Buka pemindaian blueprint AI, PDF izin bermerek, arsip multi-rumah, dan sinkronisasi cloud.</string>
+    <string name="paywall_benefit_ai">Pemindaian foto denah &amp; jadwal jendela Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_pdf">Laporan PDF Manual J/D pemilik rumah &amp; kantor izin bermerek</string>
+    <string name="paywall_benefit_archive">Arsip pekerjaan multi-rumah tak terbatas &amp; matriks 2-tahap/inverter</string>
+    <string name="paywall_benefit_sync">Sinkronisasi cloud estimator-ke-pemasang multi-perangkat</string>
+    <string name="paywall_pending_purchase">Pembelian Google Play Anda sedang menunggu konfirmasi. Pro terbuka otomatis setelah disetujui.</string>
+    <string name="paywall_debug_title">Debug / Uji Pratinjau Pro</string>
+    <string name="paywall_debug_subtitle">Simulasikan hak istimewa Pro secara offline untuk evaluasi QA</string>
+    <string name="paywall_auto_renew_terms">Langganan diperpanjang otomatis kecuali dibatalkan setidaknya 24 jam sebelum akhir periode penagihan di Langganan Google Play.</string>
+
+    <string name="settings_title">Pengaturan Studio &amp; Sinkronisasi</string>
+    <string name="settings_climate_targets">Zona Iklim &amp; Target Desain</string>
+    <string name="settings_target_static_wc">Target Tekanan Statis: %1$s in. w.g.</string>
+    <string name="settings_appearance_units">Tampilan &amp; Unit</string>
+    <string name="settings_dynamic_color_title">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_subtitle">Gunakan aksen wallpaper Android 12+</string>
+    <string name="settings_metric_title">Telemetri Metrik (kW / L/s)</string>
+    <string name="settings_metric_subtitle">Tampilkan beban pita dalam kW dan L/s berdampingan dengan unit US</string>
+    <string name="settings_debug_title">Debug / Uji Pratinjau Pro</string>
+    <string name="settings_debug_subtitle">Pratinjau semua fitur CAD Pro secara offline (%1$s)</string>
+    <string name="settings_cloud_sync_title">Sinkronisasi Cloud Estimator Opsional</string>
+    <string name="settings_cloud_signed_in">Masuk sebagai: %1$s</string>
+    <string name="settings_cloud_tenant_hint">Masuk Google Opsional (Tenant %1$s)</string>
+    <string name="settings_cloud_offline_hint" formatted="false">Mode Pratinjau Offline (studio CAD inti bekerja 100% offline)</string>
+    <string name="settings_no_browser_toast">Tidak ada aplikasi browser yang ditemukan untuk tautan kebijakan privasi.</string>
+
+    <string name="archive_title">Arsip Pekerjaan Hunian</string>
+    <string name="archive_create_pro">Buat Pekerjaan Hunian Baru</string>
+    <string name="archive_create_free">Buat Pekerjaan Hunian Baru (Arsip Multi-Rumah Pro)</string>
+    <string name="archive_field_name">Nama Hunian</string>
+    <string name="archive_field_address">Alamat Lokasi Kerja (Opsional)</string>
+    <string name="archive_btn_create">Buat Pekerjaan</string>
+    <string name="archive_btn_unlock">Buka Multi-Pekerjaan</string>
 </resources>

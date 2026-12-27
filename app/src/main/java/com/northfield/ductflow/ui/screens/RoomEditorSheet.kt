@@ -93,22 +93,24 @@ fun RoomEditorSheet(
                     Text(stringResource(R.string.action_cancel))
                 }
                 Text(
-                    text = "Room Envelope",
+                    text = stringResource(R.string.room_editor_title),
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
                 )
+                val emptyNameErr = stringResource(R.string.room_error_empty_name)
+                val invalidAreaErr = stringResource(R.string.room_error_invalid_area)
                 Button(
                     onClick = {
                         val trimmedName = name.trim()
                         val area = areaText.toDoubleOrNull()
                         if (trimmedName.isEmpty()) {
-                            validationError = "Enter a room or zone name."
+                            validationError = emptyNameErr
                             return@Button
                         }
                         if (area == null || area <= 0.0) {
-                            validationError = "Enter a valid floor area (> 0 sq ft)."
+                            validationError = invalidAreaErr
                             return@Button
                         }
                         val updated = initialRoom.copy(
@@ -156,7 +158,7 @@ fun RoomEditorSheet(
                         name = it
                         validationError = null
                     },
-                    label = { Text("Room / Zone Name") },
+                    label = { Text(stringResource(R.string.room_field_name)) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -170,7 +172,7 @@ fun RoomEditorSheet(
                             areaText = it
                             validationError = null
                         },
-                        label = { Text("Floor Area (sq ft)") },
+                        label = { Text(stringResource(R.string.room_field_area)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
                         modifier = Modifier
@@ -180,7 +182,7 @@ fun RoomEditorSheet(
                     OutlinedTextField(
                         value = heightText,
                         onValueChange = { heightText = it },
-                        label = { Text("Ceiling (ft)") },
+                        label = { Text(stringResource(R.string.room_field_ceiling)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
                         modifier = Modifier.weight(1f),
@@ -191,7 +193,7 @@ fun RoomEditorSheet(
                     OutlinedTextField(
                         value = wallAreaText,
                         onValueChange = { wallAreaText = it },
-                        label = { Text("Ext. Wall (sq ft)") },
+                        label = { Text(stringResource(R.string.room_field_ext_wall)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
                         modifier = Modifier.weight(1f),
@@ -199,7 +201,7 @@ fun RoomEditorSheet(
                     OutlinedTextField(
                         value = windowAreaText,
                         onValueChange = { windowAreaText = it },
-                        label = { Text("Window (sq ft)") },
+                        label = { Text(stringResource(R.string.room_field_window)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
                         modifier = Modifier
@@ -212,7 +214,7 @@ fun RoomEditorSheet(
                     OutlinedTextField(
                         value = wallRText,
                         onValueChange = { wallRText = it },
-                        label = { Text("Wall R-Value") },
+                        label = { Text(stringResource(R.string.room_field_wall_r)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
                         modifier = Modifier.weight(1f),
@@ -220,7 +222,7 @@ fun RoomEditorSheet(
                     OutlinedTextField(
                         value = ceilingRText,
                         onValueChange = { ceilingRText = it },
-                        label = { Text("Ceiling R-Value") },
+                        label = { Text(stringResource(R.string.room_field_ceiling_r)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
                         modifier = Modifier.weight(1f),
@@ -231,7 +233,7 @@ fun RoomEditorSheet(
                     OutlinedTextField(
                         value = shgcText,
                         onValueChange = { shgcText = it },
-                        label = { Text("Window SHGC") },
+                        label = { Text(stringResource(R.string.room_field_shgc)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         singleLine = true,
                         modifier = Modifier.weight(1f),
@@ -239,7 +241,7 @@ fun RoomEditorSheet(
                     OutlinedTextField(
                         value = occupantsText,
                         onValueChange = { occupantsText = it },
-                        label = { Text("Occupants") },
+                        label = { Text(stringResource(R.string.room_field_occupants)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
                         modifier = Modifier.weight(1f),
@@ -249,13 +251,13 @@ fun RoomEditorSheet(
                 OutlinedTextField(
                     value = wattsText,
                     onValueChange = { wattsText = it },
-                    label = { Text("Internal Watts") },
+                    label = { Text(stringResource(R.string.room_field_watts)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                 )
 
-                Text("Dominant Window Exposure", style = MaterialTheme.typography.labelLarge)
+                Text(stringResource(R.string.room_window_exposure), style = MaterialTheme.typography.labelLarge)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     WindowOrientation.entries.forEach { dir ->
                         FilterChip(
@@ -273,7 +275,7 @@ fun RoomEditorSheet(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Dedicated Return Duct",
+                        text = stringResource(R.string.room_dedicated_return),
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f).padding(end = 12.dp),
                     )

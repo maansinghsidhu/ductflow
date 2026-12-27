@@ -27,9 +27,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.northfield.ductflow.R
 import com.northfield.ductflow.domain.ProjectLoadSummary
 import com.northfield.ductflow.ui.DialAdjustTarget
 import com.northfield.ductflow.ui.DuctulatorState
@@ -69,7 +71,7 @@ fun DuctulatorScreen(
                     .defaultMinSize(minHeight = 48.dp)
                     .testTag("dial_mode_cfm"),
             ) {
-                Text("Dial CFM", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.duct_dial_cfm), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             SegmentedButton(
                 selected = state.adjustTarget == DialAdjustTarget.FRICTION_RATE,
@@ -79,7 +81,7 @@ fun DuctulatorScreen(
                     .defaultMinSize(minHeight = 48.dp)
                     .testTag("dial_mode_friction"),
             ) {
-                Text("Dial Friction", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.duct_dial_friction), maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
 
@@ -101,7 +103,7 @@ fun DuctulatorScreen(
                 FilterChip(
                     selected = state.isTrunkMode && state.linkedRoomId == null,
                     onClick = onSyncToTrunk,
-                    label = { Text("Main Trunk (${summary.totalSupplyCfm} CFM)") },
+                    label = { Text(stringResource(R.string.duct_main_trunk_chip, summary.totalSupplyCfm)) },
                     modifier = Modifier
                         .defaultMinSize(minHeight = 48.dp)
                         .testTag("sync_main_trunk_chip"),
@@ -134,7 +136,7 @@ fun DuctulatorScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Airflow Rate",
+                        text = stringResource(R.string.duct_airflow_rate),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f).padding(end = 8.dp),
                     )
@@ -172,7 +174,7 @@ fun DuctulatorScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = "Friction Loss Rate",
+                        text = stringResource(R.string.duct_friction_loss_rate),
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f).padding(end = 8.dp),
                     )
@@ -195,12 +197,15 @@ fun DuctulatorScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text("Main Trunk Acoustic Limits", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = stringResource(R.string.duct_trunk_limits_title),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
                         Text(
                             text = if (state.isTrunkMode) {
-                                "Trunk threshold: <= 900 FPM optimal"
+                                stringResource(R.string.duct_trunk_limits_trunk)
                             } else {
-                                "Branch threshold: <= 750 FPM optimal"
+                                stringResource(R.string.duct_trunk_limits_branch)
                             },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -213,7 +218,7 @@ fun DuctulatorScreen(
                     )
                 }
 
-                Text("Rectangular Trunk Depth", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.duct_rect_depth), style = MaterialTheme.typography.titleMedium)
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -241,17 +246,26 @@ fun DuctulatorScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                TelemetryBlock("Exact Round", "${state.sizingResult.exactRoundDiameterIn}\"")
-                TelemetryBlock("Std Sheet Metal", "${state.sizingResult.standardRoundDiameterIn}\" Ø")
                 TelemetryBlock(
-                    "Rect Equivalent",
+                    stringResource(R.string.duct_exact_round),
+                    "${state.sizingResult.exactRoundDiameterIn}\"",
+                )
+                TelemetryBlock(
+                    stringResource(R.string.duct_std_sheet_metal),
+                    "${state.sizingResult.standardRoundDiameterIn}\" Ø",
+                )
+                TelemetryBlock(
+                    stringResource(R.string.duct_rect_equivalent),
                     "${state.sizingResult.rectangularWidthIn}×${state.sizingResult.rectangularHeightIn}\"",
                 )
                 TelemetryBlock(
-                    "Actual Friction",
+                    stringResource(R.string.duct_actual_friction),
                     "${String.format(Locale.US, "%.3f", state.sizingResult.actualFrictionPer100Ft)}\" wc",
                 )
-                TelemetryBlock("Acoustic Rating", state.sizingResult.velocityZone.label)
+                TelemetryBlock(
+                    stringResource(R.string.duct_acoustic_rating),
+                    state.sizingResult.velocityZone.label,
+                )
             }
         }
     }
