@@ -47,7 +47,9 @@ fun RoomEditorSheet(
     var name by remember(initialRoom.id) { mutableStateOf(initialRoom.name) }
     var areaText by remember(initialRoom.id) { mutableStateOf(initialRoom.floorAreaSqFt.toInt().toString()) }
     var heightText by remember(initialRoom.id) { mutableStateOf(initialRoom.ceilingHeightFt.toString()) }
-    var wallAreaText by remember(initialRoom.id) { mutableStateOf(initialRoom.exteriorWallAreaSqFt.toInt().toString()) }
+    var wallAreaText by remember(initialRoom.id) {
+        mutableStateOf(initialRoom.exteriorWallAreaSqFt.toInt().toString())
+    }
     var windowAreaText by remember(initialRoom.id) { mutableStateOf(initialRoom.windowAreaSqFt.toInt().toString()) }
     var wallRText by remember(initialRoom.id) { mutableStateOf(initialRoom.wallRValue.toInt().toString()) }
     var ceilingRText by remember(initialRoom.id) { mutableStateOf(initialRoom.ceilingRValue.toInt().toString()) }
@@ -67,165 +69,24 @@ fun RoomEditorSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(
-                text = "Room Thermal Envelope",
-                style = MaterialTheme.typography.titleLarge,
-            )
-
-            OutlinedTextField(
-                value = name,
-                onValueChange = {
-                    name = it
-                    validationError = null
-                },
-                label = { Text("Room / Zone Name") },
-                singleLine = true,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .testTag("room_name_input"),
-            )
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = areaText,
-                    onValueChange = {
-                        areaText = it
-                        validationError = null
-                    },
-                    label = { Text("Floor Area (sq ft)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("room_area_input"),
-                )
-                OutlinedTextField(
-                    value = heightText,
-                    onValueChange = { heightText = it },
-                    label = { Text("Ceiling (ft)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = wallAreaText,
-                    onValueChange = { wallAreaText = it },
-                    label = { Text("Ext. Wall (sq ft)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = windowAreaText,
-                    onValueChange = { windowAreaText = it },
-                    label = { Text("Window (sq ft)") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("room_window_input"),
-                )
-            }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = wallRText,
-                    onValueChange = { wallRText = it },
-                    label = { Text("Wall R-Value") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = ceilingRText,
-                    onValueChange = { ceilingRText = it },
-                    label = { Text("Ceiling R-Value") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = shgcText,
-                    onValueChange = { shgcText = it },
-                    label = { Text("SHGC") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = occupantsText,
-                    onValueChange = { occupantsText = it },
-                    label = { Text("Occupants") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedTextField(
-                    value = wattsText,
-                    onValueChange = { wattsText = it },
-                    label = { Text("Internal Watts") },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    singleLine = true,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-
-            Text("Dominant Window Exposure", style = MaterialTheme.typography.labelLarge)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                WindowOrientation.entries.forEach { dir ->
-                    FilterChip(
-                        selected = orientation == dir,
-                        onClick = { orientation = dir },
-                        label = { Text(dir.label) },
-                        modifier = Modifier.defaultMinSize(minHeight = 48.dp),
-                    )
-                }
-            }
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Dedicated Return Duct", style = MaterialTheme.typography.bodyMedium)
-                Switch(
-                    checked = hasReturn,
-                    onCheckedChange = { hasReturn = it },
-                )
-            }
-
-            if (validationError != null) {
-                Text(
-                    text = validationError!!,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodySmall,
-                )
-            }
-
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
                 OutlinedButton(
                     onClick = onDismiss,
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minHeight = 48.dp),
+                    modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                 ) {
                     Text(stringResource(R.string.action_cancel))
                 }
+                Text(
+                    text = "Room Envelope",
+                    style = MaterialTheme.typography.titleMedium,
+                )
                 Button(
                     onClick = {
                         val trimmedName = name.trim()
@@ -255,14 +116,157 @@ fun RoomEditorSheet(
                         onSave(updated)
                     },
                     modifier = Modifier
-                        .weight(1f)
                         .defaultMinSize(minHeight = 48.dp)
                         .testTag("room_save_button"),
                 ) {
                     Text(stringResource(R.string.action_save))
                 }
             }
-            Spacer(modifier = Modifier.padding(bottom = 8.dp))
+
+            if (validationError != null) {
+                Text(
+                    text = validationError!!,
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = {
+                        name = it
+                        validationError = null
+                    },
+                    label = { Text("Room / Zone Name") },
+                    singleLine = true,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("room_name_input"),
+                )
+
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = areaText,
+                        onValueChange = {
+                            areaText = it
+                            validationError = null
+                        },
+                        label = { Text("Floor Area (sq ft)") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("room_area_input"),
+                    )
+                    OutlinedTextField(
+                        value = heightText,
+                        onValueChange = { heightText = it },
+                        label = { Text("Ceiling (ft)") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = wallAreaText,
+                        onValueChange = { wallAreaText = it },
+                        label = { Text("Ext. Wall (sq ft)") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                    )
+                    OutlinedTextField(
+                        value = windowAreaText,
+                        onValueChange = { windowAreaText = it },
+                        label = { Text("Window (sq ft)") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("room_window_input"),
+                    )
+                }
+
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = wallRText,
+                        onValueChange = { wallRText = it },
+                        label = { Text("Wall R-Value") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                    )
+                    OutlinedTextField(
+                        value = ceilingRText,
+                        onValueChange = { ceilingRText = it },
+                        label = { Text("Ceiling R-Value") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                    )
+                    OutlinedTextField(
+                        value = shgcText,
+                        onValueChange = { shgcText = it },
+                        label = { Text("SHGC") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = occupantsText,
+                        onValueChange = { occupantsText = it },
+                        label = { Text("Occupants") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                    )
+                    OutlinedTextField(
+                        value = wattsText,
+                        onValueChange = { wattsText = it },
+                        label = { Text("Internal Watts") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+
+                Text("Dominant Window Exposure", style = MaterialTheme.typography.labelLarge)
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    WindowOrientation.entries.forEach { dir ->
+                        FilterChip(
+                            selected = orientation == dir,
+                            onClick = { orientation = dir },
+                            label = { Text(dir.label) },
+                            modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                        )
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("Dedicated Return Duct", style = MaterialTheme.typography.bodyMedium)
+                    Switch(
+                        checked = hasReturn,
+                        onCheckedChange = { hasReturn = it },
+                    )
+                }
+                Spacer(modifier = Modifier.padding(bottom = 8.dp))
+            }
         }
     }
 }

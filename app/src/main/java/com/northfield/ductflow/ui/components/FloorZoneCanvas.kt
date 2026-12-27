@@ -351,14 +351,18 @@ private fun velocityColor(
     isDark: Boolean,
 ): Color =
     when (zone) {
-        DuctVelocityZone.QUIET ->
+        DuctVelocityZone.QUIET -> {
             if (isDark) DuctFlowColors.AcousticQuietDark else DuctFlowColors.AcousticQuietLight
-        DuctVelocityZone.OPTIMAL ->
+        }
+        DuctVelocityZone.OPTIMAL -> {
             if (isDark) DuctFlowColors.AcousticOptimalDark else DuctFlowColors.AcousticOptimalLight
-        DuctVelocityZone.CAUTION ->
+        }
+        DuctVelocityZone.CAUTION -> {
             if (isDark) DuctFlowColors.AcousticCautionDark else DuctFlowColors.AcousticCautionLight
-        DuctVelocityZone.NOISY ->
+        }
+        DuctVelocityZone.NOISY -> {
             if (isDark) DuctFlowColors.AcousticNoisyDark else DuctFlowColors.AcousticNoisyLight
+        }
     }
 
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCompactLabel(

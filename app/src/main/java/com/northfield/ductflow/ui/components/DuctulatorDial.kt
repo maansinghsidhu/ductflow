@@ -57,14 +57,18 @@ fun DuctulatorDial(
     val tickColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
 
     val zoneColor = when (sizing.velocityZone) {
-        DuctVelocityZone.QUIET ->
+        DuctVelocityZone.QUIET -> {
             if (isDark) DuctFlowColors.AcousticQuietDark else DuctFlowColors.AcousticQuietLight
-        DuctVelocityZone.OPTIMAL ->
+        }
+        DuctVelocityZone.OPTIMAL -> {
             if (isDark) DuctFlowColors.AcousticOptimalDark else DuctFlowColors.AcousticOptimalLight
-        DuctVelocityZone.CAUTION ->
+        }
+        DuctVelocityZone.CAUTION -> {
             if (isDark) DuctFlowColors.AcousticCautionDark else DuctFlowColors.AcousticCautionLight
-        DuctVelocityZone.NOISY ->
+        }
+        DuctVelocityZone.NOISY -> {
             if (isDark) DuctFlowColors.AcousticNoisyDark else DuctFlowColors.AcousticNoisyLight
+        }
     }
 
     val startAngleDeg = 135f
