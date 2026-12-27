@@ -27,6 +27,7 @@ subprojects {
         kotlinGradle {
             target("*.gradle.kts")
             ktlint("1.5.0")
+                .setEditorConfigPath(rootProject.file(".editorconfig"))
         }
     }
 

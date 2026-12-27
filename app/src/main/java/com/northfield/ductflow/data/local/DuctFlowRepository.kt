@@ -26,126 +26,9 @@ class DuctFlowRepository(
 
     suspend fun ensureSeededAndResolveActiveProject(): String =
         withContext(Dispatchers.IO) {
-            val count = dao.getProjectCount()
-            if (count == 0) {
-                val seedProjectId = "proj-oakridge-ranch"
-                val now = System.currentTimeMillis()
-                val seedProject = HvacProject(
-                    id = seedProjectId,
-                    name = "Oakridge Ranch · 2,140 sf",
-                    address = "412 Maple Ridge Ct",
-                    climateZone = ClimateZonePreset.ZONE_4_MIXED,
-                    summerOutdoorF = 92.0,
-                    winterOutdoorF = 18.0,
-                    indoorCoolingF = 75.0,
-                    indoorHeatingF = 70.0,
-                    designGrainsDiff = 42.0,
-                    targetFrictionRate = 0.08,
-                    targetStaticPressureWc = 0.50,
-                    trunkHeightInches = 8,
-                    updatedAtEpochMs = now,
-                )
-                val seedRooms = listOf(
-                    RoomBlock(
-                        id = "room-great-room",
-                        projectId = seedProjectId,
-                        name = "Great Room",
-                        floorAreaSqFt = 540.0,
-                        ceilingHeightFt = 10.0,
-                        exteriorWallAreaSqFt = 260.0,
-                        wallRValue = 15.0,
-                        ceilingRValue = 38.0,
-                        floorRValue = 19.0,
-                        windowAreaSqFt = 88.0,
-                        windowUValue = 0.32,
-                        windowShgc = 0.30,
-                        primaryWindowOrientation = WindowOrientation.WEST,
-                        shadingMultiplier = 0.85,
-                        infiltrationAch = 0.35,
-                        occupantCount = 3,
-                        internalWatts = 450.0,
-                        hasDedicatedReturn = true,
-                        canvasX = 40f,
-                        canvasY = 40f,
-                        sortOrder = 0,
-                    ),
-                    RoomBlock(
-                        id = "room-kitchen-nook",
-                        projectId = seedProjectId,
-                        name = "Kitchen & Nook",
-                        floorAreaSqFt = 360.0,
-                        ceilingHeightFt = 9.0,
-                        exteriorWallAreaSqFt = 180.0,
-                        wallRValue = 15.0,
-                        ceilingRValue = 38.0,
-                        floorRValue = 19.0,
-                        windowAreaSqFt = 42.0,
-                        windowUValue = 0.32,
-                        windowShgc = 0.30,
-                        primaryWindowOrientation = WindowOrientation.SOUTH,
-                        shadingMultiplier = 0.85,
-                        infiltrationAch = 0.40,
-                        occupantCount = 2,
-                        internalWatts = 1100.0,
-                        hasDedicatedReturn = true,
-                        canvasX = 330f,
-                        canvasY = 40f,
-                        sortOrder = 1,
-                    ),
-                    RoomBlock(
-                        id = "room-primary-suite",
-                        projectId = seedProjectId,
-                        name = "Primary Suite",
-                        floorAreaSqFt = 410.0,
-                        ceilingHeightFt = 9.0,
-                        exteriorWallAreaSqFt = 240.0,
-                        wallRValue = 15.0,
-                        ceilingRValue = 38.0,
-                        floorRValue = 19.0,
-                        windowAreaSqFt = 54.0,
-                        windowUValue = 0.30,
-                        windowShgc = 0.28,
-                        primaryWindowOrientation = WindowOrientation.EAST,
-                        shadingMultiplier = 0.80,
-                        infiltrationAch = 0.30,
-                        occupantCount = 2,
-                        internalWatts = 240.0,
-                        hasDedicatedReturn = true,
-                        canvasX = 40f,
-                        canvasY = 230f,
-                        sortOrder = 2,
-                    ),
-                    RoomBlock(
-                        id = "room-north-bed",
-                        projectId = seedProjectId,
-                        name = "North Bedroom",
-                        floorAreaSqFt = 260.0,
-                        ceilingHeightFt = 8.5,
-                        exteriorWallAreaSqFt = 150.0,
-                        wallRValue = 15.0,
-                        ceilingRValue = 38.0,
-                        floorRValue = 19.0,
-                        windowAreaSqFt = 28.0,
-                        windowUValue = 0.32,
-                        windowShgc = 0.32,
-                        primaryWindowOrientation = WindowOrientation.NORTH,
-                        shadingMultiplier = 0.90,
-                        infiltrationAch = 0.30,
-                        occupantCount = 1,
-                        internalWatts = 180.0,
-                        hasDedicatedReturn = true,
-                        canvasX = 330f,
-                        canvasY = 230f,
-                        sortOrder = 3,
-                    ),
-                )
-                dao.upsertProject(seedProject.toEntity())
-                dao.upsertRooms(seedRooms.map { it.toEntity() })
-                preferences.setActiveProjectId(seedProjectId)
-                refreshWidgetsSafely()
-                return@withContext seedProjectId
+            if (dao.getProjectCount() == 0) {
+                return@withContext seedInitialResidence()
             }
-
             val savedActive = preferences.getSnapshot().activeProjectId
             val allProjects = dao.getAllProjects()
             val resolved = allProjects.firstOrNull { it.id == savedActive }?.id
@@ -155,6 +38,124 @@ class DuctFlowRepository(
             }
             resolved
         }
+
+    private suspend fun seedInitialResidence(): String {
+        val seedProjectId = "proj-oakridge-ranch"
+        val seedProject = HvacProject(
+            id = seedProjectId,
+            name = "Oakridge Ranch · 2,140 sf",
+            address = "412 Maple Ridge Ct",
+            climateZone = ClimateZonePreset.ZONE_4_MIXED,
+            summerOutdoorF = 92.0,
+            winterOutdoorF = 18.0,
+            indoorCoolingF = 75.0,
+            indoorHeatingF = 70.0,
+            designGrainsDiff = 42.0,
+            targetFrictionRate = 0.08,
+            targetStaticPressureWc = 0.50,
+            trunkHeightInches = 8,
+            updatedAtEpochMs = System.currentTimeMillis(),
+        )
+        val seedRooms = listOf(
+            RoomBlock(
+                id = "room-great-room",
+                projectId = seedProjectId,
+                name = "Great Room",
+                floorAreaSqFt = 540.0,
+                ceilingHeightFt = 10.0,
+                exteriorWallAreaSqFt = 260.0,
+                wallRValue = 15.0,
+                ceilingRValue = 38.0,
+                floorRValue = 19.0,
+                windowAreaSqFt = 88.0,
+                windowUValue = 0.32,
+                windowShgc = 0.30,
+                primaryWindowOrientation = WindowOrientation.WEST,
+                shadingMultiplier = 0.85,
+                infiltrationAch = 0.35,
+                occupantCount = 3,
+                internalWatts = 450.0,
+                hasDedicatedReturn = true,
+                canvasX = 40f,
+                canvasY = 40f,
+                sortOrder = 0,
+            ),
+            RoomBlock(
+                id = "room-kitchen-nook",
+                projectId = seedProjectId,
+                name = "Kitchen & Nook",
+                floorAreaSqFt = 360.0,
+                ceilingHeightFt = 9.0,
+                exteriorWallAreaSqFt = 180.0,
+                wallRValue = 15.0,
+                ceilingRValue = 38.0,
+                floorRValue = 19.0,
+                windowAreaSqFt = 42.0,
+                windowUValue = 0.32,
+                windowShgc = 0.30,
+                primaryWindowOrientation = WindowOrientation.SOUTH,
+                shadingMultiplier = 0.85,
+                infiltrationAch = 0.40,
+                occupantCount = 2,
+                internalWatts = 1100.0,
+                hasDedicatedReturn = true,
+                canvasX = 330f,
+                canvasY = 40f,
+                sortOrder = 1,
+            ),
+            RoomBlock(
+                id = "room-primary-suite",
+                projectId = seedProjectId,
+                name = "Primary Suite",
+                floorAreaSqFt = 410.0,
+                ceilingHeightFt = 9.0,
+                exteriorWallAreaSqFt = 240.0,
+                wallRValue = 15.0,
+                ceilingRValue = 38.0,
+                floorRValue = 19.0,
+                windowAreaSqFt = 54.0,
+                windowUValue = 0.30,
+                windowShgc = 0.28,
+                primaryWindowOrientation = WindowOrientation.EAST,
+                shadingMultiplier = 0.80,
+                infiltrationAch = 0.30,
+                occupantCount = 2,
+                internalWatts = 240.0,
+                hasDedicatedReturn = true,
+                canvasX = 40f,
+                canvasY = 230f,
+                sortOrder = 2,
+            ),
+            RoomBlock(
+                id = "room-north-bed",
+                projectId = seedProjectId,
+                name = "North Bedroom",
+                floorAreaSqFt = 260.0,
+                ceilingHeightFt = 8.5,
+                exteriorWallAreaSqFt = 150.0,
+                wallRValue = 15.0,
+                ceilingRValue = 38.0,
+                floorRValue = 19.0,
+                windowAreaSqFt = 28.0,
+                windowUValue = 0.32,
+                windowShgc = 0.32,
+                primaryWindowOrientation = WindowOrientation.NORTH,
+                shadingMultiplier = 0.90,
+                infiltrationAch = 0.30,
+                occupantCount = 1,
+                internalWatts = 180.0,
+                hasDedicatedReturn = true,
+                canvasX = 330f,
+                canvasY = 230f,
+                sortOrder = 3,
+            ),
+        )
+        dao.upsertProject(seedProject.toEntity())
+        dao.upsertRooms(seedRooms.map { it.toEntity() })
+        preferences.setActiveProjectId(seedProjectId)
+        refreshWidgetsSafely()
+        return seedProjectId
+    }
 
     suspend fun saveProject(project: HvacProject) {
         withContext(Dispatchers.IO) {

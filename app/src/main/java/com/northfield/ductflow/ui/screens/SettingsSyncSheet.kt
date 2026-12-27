@@ -103,8 +103,9 @@ fun SettingsSyncSheet(
                     }
                 }
 
+                val wcText = String.format(Locale.US, "%.2f", activeProject.targetStaticPressureWc)
                 Text(
-                    text = "Target Static Pressure: ${String.format(Locale.US, "%.2f", activeProject.targetStaticPressureWc)} in. w.g.",
+                    text = "Target Static Pressure: $wcText in. w.g.",
                     style = monoTelemetryStyle(13f, FontWeight.SemiBold),
                 )
                 Slider(
@@ -268,7 +269,11 @@ private fun SettingToggleRow(
     ) {
         Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
             Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         Switch(
             checked = checked,

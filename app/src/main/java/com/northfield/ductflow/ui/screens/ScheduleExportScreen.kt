@@ -161,18 +161,20 @@ fun ScheduleExportScreen(
                         style = monoTelemetryStyle(12f, FontWeight.Medium),
                         color = MaterialTheme.colorScheme.onSurface,
                     )
+                    val supplyRect = "${summary.mainTrunkDuct.rectangularWidthIn}×" +
+                        "${summary.mainTrunkDuct.rectangularHeightIn}\" Rect"
                     Text(
                         text = "Supply Trunk: ${summary.totalSupplyCfm} CFM -> " +
-                            "${summary.mainTrunkDuct.standardRoundDiameterIn}\" Rd / " +
-                            "${summary.mainTrunkDuct.rectangularWidthIn}×${summary.mainTrunkDuct.rectangularHeightIn}\" Rect " +
+                            "${summary.mainTrunkDuct.standardRoundDiameterIn}\" Rd / $supplyRect " +
                             "(${summary.mainTrunkDuct.velocityFpm} FPM · ${summary.mainTrunkDuct.velocityZone.label})",
                         style = monoTelemetryStyle(12f, FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.primary,
                     )
+                    val returnRect = "${summary.mainReturnDuct.rectangularWidthIn}×" +
+                        "${summary.mainReturnDuct.rectangularHeightIn}\" Rect"
                     Text(
                         text = "Return Trunk: ${summary.totalReturnCfm} CFM -> " +
-                            "${summary.mainReturnDuct.standardRoundDiameterIn}\" Rd / " +
-                            "${summary.mainReturnDuct.rectangularWidthIn}×${summary.mainReturnDuct.rectangularHeightIn}\" Rect " +
+                            "${summary.mainReturnDuct.standardRoundDiameterIn}\" Rd / $returnRect " +
                             "(${summary.mainReturnDuct.velocityFpm} FPM)",
                         style = monoTelemetryStyle(12f, FontWeight.SemiBold),
                         color = MaterialTheme.colorScheme.secondary,

@@ -2,6 +2,7 @@ package com.northfield.ductflow.data.export
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
@@ -34,159 +35,152 @@ class ExportCoordinator(private val context: Context) {
             val doc = PdfDocument()
             val pageInfo = PdfDocument.PageInfo.Builder(612, 792, 1).create()
             val page = doc.startPage(pageInfo)
-            val canvas = page.canvas
+            val paints = PdfPaints()
 
-            val headerBgPaint = Paint().apply { color = Color.rgb(13, 27, 42) }
-            val accentPaint = Paint().apply { color = Color.rgb(0, 131, 143) }
-            val titlePaint = Paint().apply {
-                color = Color.WHITE
-                textSize = 18f
-                typeface = Typeface.DEFAULT_BOLD
-                isAntiAlias = true
-            }
-            val subHeaderPaint = Paint().apply {
-                color = Color.rgb(181, 197, 214)
-                textSize = 10f
-                isAntiAlias = true
-            }
-            val sectionPaint = Paint().apply {
-                color = Color.rgb(0, 109, 119)
-                textSize = 12f
-                typeface = Typeface.DEFAULT_BOLD
-                isAntiAlias = true
-            }
-            val bodyPaint = Paint().apply {
-                color = Color.rgb(15, 30, 46)
-                textSize = 9.5f
-                isAntiAlias = true
-            }
-            val monoPaint = Paint().apply {
-                color = Color.rgb(15, 30, 46)
-                textSize = 9f
-                typeface = Typeface.MONOSPACE
-                isAntiAlias = true
-            }
-            val rulePaint = Paint().apply {
-                color = Color.rgb(205, 216, 228)
-                strokeWidth = 1f
-            }
-
-            canvas.drawRect(0f, 0f, 612f, 84f, headerBgPaint)
-            canvas.drawRect(0f, 80f, 612f, 84f, accentPaint)
-            canvas.drawText("DuctFlow Permit Heat-Load & Duct Report", 32f, 36f, titlePaint)
-            canvas.drawText(
-                "${summary.project.name}  |  ${summary.project.climateZone.label}",
-                32f,
-                58f,
-                subHeaderPaint,
-            )
-
-            var y = 112f
-            canvas.drawText("1. Manual J Block-Load & Static Pressure Summary", 32f, y, sectionPaint)
-            y += 18f
-            canvas.drawText(
-                "Total Cooling: ${summary.totalCoolingBtu} BTU/h (${String.format(Locale.US, "%.2f", summary.designTons)} Tons)   " +
-                    "Sensible: ${summary.totalSensibleCoolingBtu}   Latent: ${summary.totalLatentCoolingBtu}",
-                32f,
-                y,
-                monoPaint,
-            )
-            y += 15f
-            canvas.drawText(
-                "Total Heating: ${summary.totalHeatingBtu} BTU/h   " +
-                    "Supply CFM: ${summary.totalSupplyCfm}   Return CFM: ${summary.totalReturnCfm}",
-                32f,
-                y,
-                monoPaint,
-            )
-            y += 15f
-            canvas.drawText(
-                "Main Supply Trunk @ ${String.format(Locale.US, "%.2f", summary.project.targetFrictionRate)} in.wc/100ft: " +
-                    "${summary.mainTrunkDuct.standardRoundDiameterIn}\" Rd / " +
-                    "${summary.mainTrunkDuct.rectangularWidthIn}x${summary.mainTrunkDuct.rectangularHeightIn}\" Rect " +
-                    "(${summary.mainTrunkDuct.velocityFpm} FPM)",
-                32f,
-                y,
-                monoPaint,
-            )
-            y += 22f
-            canvas.drawLine(32f, y, 580f, y, rulePaint)
-            y += 20f
-
-            canvas.drawText("2. Room-by-Room Load & Manual D Fabrication Schedule", 32f, y, sectionPaint)
-            y += 18f
-            canvas.drawText(
-                String.format(
-                    Locale.US,
-                    "%-18s %6s %8s %8s %6s %5s %8s %7s",
-                    "Zone",
-                    "SqFt",
-                    "CoolBTU",
-                    "HeatBTU",
-                    "CFM",
-                    "Regs",
-                    "Branch",
-                    "FPM",
-                ),
-                32f,
-                y,
-                monoPaint,
-            )
-            y += 8f
-            canvas.drawLine(32f, y, 580f, y, rulePaint)
-            y += 14f
-
-            for (row in summary.roomResults.take(22)) {
-                val label = row.room.name.take(17)
-                val branch = "${row.branchDuct.standardRoundDiameterIn}\"/${row.branchDuct.rectangularWidthIn}x${row.branchDuct.rectangularHeightIn}"
-                canvas.drawText(
-                    String.format(
-                        Locale.US,
-                        "%-18s %6.0f %8d %8d %6d %5d %8s %7d",
-                        label,
-                        row.room.floorAreaSqFt,
-                        row.totalCoolingBtu,
-                        row.heatingBtu,
-                        row.supplyCfm,
-                        row.registerCount,
-                        branch,
-                        row.branchDuct.velocityFpm,
-                    ),
-                    32f,
-                    y,
-                    monoPaint,
-                )
-                y += 15f
-            }
-
-            y += 10f
-            canvas.drawLine(32f, y, 580f, y, rulePaint)
-            y += 20f
-            canvas.drawText("3. Heat Pump Staging & Static Headroom Matrix", 32f, y, sectionPaint)
-            y += 18f
-            for (eq in summary.equipmentComparison) {
-                canvas.drawText(
-                    "${eq.stageName}: ${eq.ratedTons}T | Part-Load ${eq.partLoadCfm} CFM | " +
-                        "Headroom ${String.format(Locale.US, "%.2f", eq.staticPressureHeadroomWc)} in.wc | ${eq.annualEnergyDelta}",
-                    32f,
-                    y,
-                    bodyPaint,
-                )
-                y += 14f
-            }
-
-            canvas.drawText(
+            drawPdfHeader(page.canvas, summary, paints)
+            var y = drawSummarySection(page.canvas, summary, paints, startY = 112f)
+            y = drawRoomScheduleSection(page.canvas, summary, paints, startY = y)
+            drawEquipmentSection(page.canvas, summary, paints, startY = y)
+            page.canvas.drawText(
                 "Generated offline by DuctFlow CAD Studio · Northfield Software LTD",
                 32f,
                 764f,
-                subHeaderPaint.apply { color = Color.rgb(90, 108, 125) },
+                paints.footer,
             )
+
             doc.finishPage(page)
             file.outputStream().use { out -> doc.writeTo(out) }
             doc.close()
-
             FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         }
+
+    private fun drawPdfHeader(
+        canvas: Canvas,
+        summary: ProjectLoadSummary,
+        paints: PdfPaints,
+    ) {
+        canvas.drawRect(0f, 0f, 612f, 84f, paints.headerBg)
+        canvas.drawRect(0f, 80f, 612f, 84f, paints.accent)
+        canvas.drawText("DuctFlow Permit Heat-Load & Duct Report", 32f, 36f, paints.title)
+        canvas.drawText(
+            "${summary.project.name}  |  ${summary.project.climateZone.label}",
+            32f,
+            58f,
+            paints.subHeader,
+        )
+    }
+
+    private fun drawSummarySection(
+        canvas: Canvas,
+        summary: ProjectLoadSummary,
+        paints: PdfPaints,
+        startY: Float,
+    ): Float {
+        var y = startY
+        val tons = String.format(Locale.US, "%.2f", summary.designTons)
+        val friction = String.format(Locale.US, "%.2f", summary.project.targetFrictionRate)
+        val trunk = summary.mainTrunkDuct
+        canvas.drawText("1. Manual J Block-Load & Static Pressure Summary", 32f, y, paints.section)
+        y += 18f
+        canvas.drawText(
+            "Total Cooling: ${summary.totalCoolingBtu} BTU/h ($tons Tons)   " +
+                "Sensible: ${summary.totalSensibleCoolingBtu}   Latent: ${summary.totalLatentCoolingBtu}",
+            32f,
+            y,
+            paints.mono,
+        )
+        y += 15f
+        canvas.drawText(
+            "Total Heating: ${summary.totalHeatingBtu} BTU/h   " +
+                "Supply CFM: ${summary.totalSupplyCfm}   Return CFM: ${summary.totalReturnCfm}",
+            32f,
+            y,
+            paints.mono,
+        )
+        y += 15f
+        canvas.drawText(
+            "Main Supply Trunk @ $friction in.wc/100ft: ${trunk.standardRoundDiameterIn}\" Rd / " +
+                "${trunk.rectangularWidthIn}x${trunk.rectangularHeightIn}\" Rect (${trunk.velocityFpm} FPM)",
+            32f,
+            y,
+            paints.mono,
+        )
+        y += 22f
+        canvas.drawLine(32f, y, 580f, y, paints.rule)
+        return y + 20f
+    }
+
+    private fun drawRoomScheduleSection(
+        canvas: Canvas,
+        summary: ProjectLoadSummary,
+        paints: PdfPaints,
+        startY: Float,
+    ): Float {
+        var y = startY
+        canvas.drawText("2. Room-by-Room Load & Manual D Fabrication Schedule", 32f, y, paints.section)
+        y += 18f
+        val header = String.format(
+            Locale.US,
+            "%-18s %6s %8s %8s %6s %5s %8s %7s",
+            "Zone",
+            "SqFt",
+            "CoolBTU",
+            "HeatBTU",
+            "CFM",
+            "Regs",
+            "Branch",
+            "FPM",
+        )
+        canvas.drawText(header, 32f, y, paints.mono)
+        y += 8f
+        canvas.drawLine(32f, y, 580f, y, paints.rule)
+        y += 14f
+
+        for (row in summary.roomResults.take(22)) {
+            val branch = "${row.branchDuct.standardRoundDiameterIn}\"/" +
+                "${row.branchDuct.rectangularWidthIn}x${row.branchDuct.rectangularHeightIn}"
+            val line = String.format(
+                Locale.US,
+                "%-18s %6.0f %8d %8d %6d %5d %8s %7d",
+                row.room.name.take(17),
+                row.room.floorAreaSqFt,
+                row.totalCoolingBtu,
+                row.heatingBtu,
+                row.supplyCfm,
+                row.registerCount,
+                branch,
+                row.branchDuct.velocityFpm,
+            )
+            canvas.drawText(line, 32f, y, paints.mono)
+            y += 15f
+        }
+
+        y += 10f
+        canvas.drawLine(32f, y, 580f, y, paints.rule)
+        return y + 20f
+    }
+
+    private fun drawEquipmentSection(
+        canvas: Canvas,
+        summary: ProjectLoadSummary,
+        paints: PdfPaints,
+        startY: Float,
+    ) {
+        var y = startY
+        canvas.drawText("3. Heat Pump Staging & Static Headroom Matrix", 32f, y, paints.section)
+        y += 18f
+        for (eq in summary.equipmentComparison) {
+            val headroom = String.format(Locale.US, "%.2f", eq.staticPressureHeadroomWc)
+            canvas.drawText(
+                "${eq.stageName}: ${eq.ratedTons}T | Part-Load ${eq.partLoadCfm} CFM | " +
+                    "Headroom $headroom in.wc | ${eq.annualEnergyDelta}",
+                32f,
+                y,
+                paints.body,
+            )
+            y += 14f
+        }
+    }
 
     fun launchShareUri(
         uri: Uri,
@@ -224,4 +218,46 @@ class ExportCoordinator(private val context: Context) {
             .trim('-')
             .take(36)
             .ifBlank { "ductflow-project" }
+
+    private class PdfPaints {
+        val headerBg = Paint().apply { color = Color.rgb(13, 27, 42) }
+        val accent = Paint().apply { color = Color.rgb(0, 131, 143) }
+        val title = Paint().apply {
+            color = Color.WHITE
+            textSize = 18f
+            typeface = Typeface.DEFAULT_BOLD
+            isAntiAlias = true
+        }
+        val subHeader = Paint().apply {
+            color = Color.rgb(181, 197, 214)
+            textSize = 10f
+            isAntiAlias = true
+        }
+        val footer = Paint().apply {
+            color = Color.rgb(90, 108, 125)
+            textSize = 10f
+            isAntiAlias = true
+        }
+        val section = Paint().apply {
+            color = Color.rgb(0, 109, 119)
+            textSize = 12f
+            typeface = Typeface.DEFAULT_BOLD
+            isAntiAlias = true
+        }
+        val body = Paint().apply {
+            color = Color.rgb(15, 30, 46)
+            textSize = 9.5f
+            isAntiAlias = true
+        }
+        val mono = Paint().apply {
+            color = Color.rgb(15, 30, 46)
+            textSize = 9f
+            typeface = Typeface.MONOSPACE
+            isAntiAlias = true
+        }
+        val rule = Paint().apply {
+            color = Color.rgb(205, 216, 228)
+            strokeWidth = 1f
+        }
+    }
 }

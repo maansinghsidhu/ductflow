@@ -82,7 +82,11 @@ fun ProjectArchiveSheet(
                     },
                     border = BorderStroke(
                         width = if (isActive) 2.dp else 1.dp,
-                        color = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+                        color = if (isActive) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.outline.copy(alpha = 0.4f)
+                        },
                     ),
                 ) {
                     Row(
@@ -93,8 +97,9 @@ fun ProjectArchiveSheet(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(project.name, style = MaterialTheme.typography.titleMedium)
+                            val addrSuffix = if (project.address.isNotBlank()) " · ${project.address}" else ""
                             Text(
-                                text = "${project.climateZone.label}${if (project.address.isNotBlank()) " · ${project.address}" else ""}",
+                                text = "${project.climateZone.label}$addrSuffix",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

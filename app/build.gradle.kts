@@ -31,31 +31,40 @@ android {
         )
     }
 
-    val keystorePropsFile = rootProject.file("keystore.properties")
     val envStorePath = System.getenv("PLAY_KEYSTORE_PATH")
-    val hasEnvKeystore = !envStorePath.isNullOrBlank() && file(envStorePath).exists()
-    val hasPropsKeystore = keystorePropsFile.exists()
+    val keystorePropsFile = rootProject.file("keystore.properties")
+    val releaseSigningProps = if (!envStorePath.isNullOrBlank() && file(envStorePath).exists()) {
+        listOf(
+            file(envStorePath),
+            System.getenv("PLAY_KEYSTORE_PASSWORD") ?: "",
+            System.getenv("PLAY_KEY_ALIAS") ?: "",
+            System.getenv("PLAY_KEY_PASSWORD") ?: "",
+        )
+    } else if (keystorePropsFile.exists()) {
+        val props = Properties()
+        keystorePropsFile.inputStream().use { props.load(it) }
+        val storePath = props.getProperty("storeFile")
+        if (!storePath.isNullOrBlank() && rootProject.file(storePath).exists()) {
+            listOf(
+                rootProject.file(storePath),
+                props.getProperty("storePassword") ?: "",
+                props.getProperty("keyAlias") ?: "",
+                props.getProperty("keyPassword") ?: "",
+            )
+        } else {
+            null
+        }
+    } else {
+        null
+    }
 
     signingConfigs {
-        if (hasEnvKeystore) {
+        if (releaseSigningProps != null) {
             create("release") {
-                storeFile = file(envStorePath!!)
-                storePassword = System.getenv("PLAY_KEYSTORE_PASSWORD") ?: ""
-                keyAlias = System.getenv("PLAY_KEY_ALIAS") ?: ""
-                keyPassword = System.getenv("PLAY_KEY_PASSWORD") ?: ""
-            }
-        } else if (hasPropsKeystore) {
-            val props = Properties().apply {
-                keystorePropsFile.inputStream().use { load(it) }
-            }
-            val storeFilePath = props.getProperty("storeFile")
-            if (!storeFilePath.isNullOrBlank() && rootProject.file(storeFilePath).exists()) {
-                create("release") {
-                    storeFile = rootProject.file(storeFilePath)
-                    storePassword = props.getProperty("storePassword") ?: ""
-                    keyAlias = props.getProperty("keyAlias") ?: ""
-                    keyPassword = props.getProperty("keyPassword") ?: ""
-                }
+                storeFile = releaseSigningProps[0] as java.io.File
+                storePassword = releaseSigningProps[1] as String
+                keyAlias = releaseSigningProps[2] as String
+                keyPassword = releaseSigningProps[3] as String
             }
         }
     }

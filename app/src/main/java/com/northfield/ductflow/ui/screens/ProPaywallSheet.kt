@@ -90,7 +90,8 @@ fun ProPaywallSheet(
                     color = MaterialTheme.colorScheme.secondaryContainer,
                 ) {
                     Text(
-                        text = "Your Google Play purchase is pending confirmation. Pro unlocks automatically once cleared.",
+                        text = "Your Google Play purchase is pending confirmation. " +
+                            "Pro unlocks automatically once cleared.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.padding(12.dp),

@@ -57,17 +57,22 @@ fun DuctulatorDial(
     val tickColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
 
     val zoneColor = when (sizing.velocityZone) {
-        DuctVelocityZone.QUIET -> if (isDark) DuctFlowColors.AcousticQuietDark else DuctFlowColors.AcousticQuietLight
-        DuctVelocityZone.OPTIMAL -> if (isDark) DuctFlowColors.AcousticOptimalDark else DuctFlowColors.AcousticOptimalLight
-        DuctVelocityZone.CAUTION -> if (isDark) DuctFlowColors.AcousticCautionDark else DuctFlowColors.AcousticCautionLight
-        DuctVelocityZone.NOISY -> if (isDark) DuctFlowColors.AcousticNoisyDark else DuctFlowColors.AcousticNoisyLight
+        DuctVelocityZone.QUIET ->
+            if (isDark) DuctFlowColors.AcousticQuietDark else DuctFlowColors.AcousticQuietLight
+        DuctVelocityZone.OPTIMAL ->
+            if (isDark) DuctFlowColors.AcousticOptimalDark else DuctFlowColors.AcousticOptimalLight
+        DuctVelocityZone.CAUTION ->
+            if (isDark) DuctFlowColors.AcousticCautionDark else DuctFlowColors.AcousticCautionLight
+        DuctVelocityZone.NOISY ->
+            if (isDark) DuctFlowColors.AcousticNoisyDark else DuctFlowColors.AcousticNoisyLight
     }
 
     val startAngleDeg = 135f
     val sweepTotalDeg = 270f
     val outerFraction = when (adjustTarget) {
         DialAdjustTarget.CFM -> ((sizing.cfm - 50f) / (2500f - 50f)).coerceIn(0f, 1f)
-        DialAdjustTarget.FRICTION_RATE -> (((sizing.frictionRatePer100Ft.toFloat()) - 0.04f) / (0.25f - 0.04f)).coerceIn(0f, 1f)
+        DialAdjustTarget.FRICTION_RATE ->
+            (((sizing.frictionRatePer100Ft.toFloat()) - 0.04f) / (0.25f - 0.04f)).coerceIn(0f, 1f)
     }
     val innerVelocityFraction = (sizing.velocityFpm / 1400f).coerceIn(0f, 1f)
 

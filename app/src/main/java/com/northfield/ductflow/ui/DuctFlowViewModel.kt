@@ -125,10 +125,10 @@ class DuctFlowViewModel(
             Triple(projects, active, prefs)
         }.flatMapLatest { (projects, active, prefs) ->
             if (active == null) {
-                flowOf(Quadruple(projects, null, emptyList<RoomBlock>(), prefs))
+                flowOf(StudioSnapshot(projects, null, emptyList(), prefs))
             } else {
                 repository.observeRooms(active.id).combine(flowOf(Unit)) { rooms, _ ->
-                    Quadruple(projects, active, rooms, prefs)
+                    StudioSnapshot(projects, active, rooms, prefs)
                 }
             }
         }
@@ -138,23 +138,24 @@ class DuctFlowViewModel(
                 activeRoomsFlow,
                 entitlementRepository.state,
                 cloudSyncRepository.state,
-            ) { quad, entitlement, cloudSync ->
-                Triple(quad, entitlement, cloudSync)
-            }.collect { (quad, entitlement, cloudSync) ->
-                val (projects, active, rooms, prefs) = quad
-                val summary = active?.let { ManualJEngine.calculateProjectSummary(it, rooms) }
+            ) { snapshot, entitlement, cloudSync ->
+                Triple(snapshot, entitlement, cloudSync)
+            }.collect { (snapshot, entitlement, cloudSync) ->
+                val summary = snapshot.active?.let {
+                    ManualJEngine.calculateProjectSummary(it, snapshot.rooms)
+                }
                 _uiState.update { current ->
                     val resolvedSelectedRoom = current.selectedRoomId
-                        ?.takeIf { id -> rooms.any { it.id == id } }
-                        ?: rooms.firstOrNull()?.id
+                        ?.takeIf { id -> snapshot.rooms.any { it.id == id } }
+                        ?: snapshot.rooms.firstOrNull()?.id
                     current.copy(
                         isLoading = false,
                         errorMessage = null,
-                        projects = projects,
-                        activeProject = active,
+                        projects = snapshot.projects,
+                        activeProject = snapshot.active,
                         summary = summary,
                         selectedRoomId = resolvedSelectedRoom,
-                        preferences = prefs,
+                        preferences = snapshot.prefs,
                         entitlement = entitlement,
                         cloudSync = cloudSync,
                     )
@@ -542,11 +543,11 @@ class DuctFlowViewModel(
         entitlementRepository.refreshEntitlements()
     }
 
-    private data class Quadruple<A, B, C, D>(
-        val first: A,
-        val second: B,
-        val third: C,
-        val fourth: D,
+    private data class StudioSnapshot(
+        val projects: List<HvacProject>,
+        val active: HvacProject?,
+        val rooms: List<RoomBlock>,
+        val prefs: StudioPreferences,
     )
 
     companion object {

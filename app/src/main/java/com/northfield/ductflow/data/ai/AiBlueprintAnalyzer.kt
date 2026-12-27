@@ -147,7 +147,8 @@ class AiBlueprintAnalyzer(private val context: Context) {
         AiBlueprintAnalysis(
             sourceLabel = sourceLabel,
             isLiveModel = false,
-            summaryNote = "Extracted 3 envelope zones with West solar glazing compensation and jumper/dedicated return balancing notes.",
+            summaryNote = "Extracted 3 envelope zones with West solar glazing compensation " +
+                "and jumper/dedicated return balancing notes.",
             rooms = listOf(
                 ExtractedRoomSpec(
                     name = "Bonus Loft",
@@ -160,7 +161,8 @@ class AiBlueprintAnalyzer(private val context: Context) {
                     windowShgc = 0.28,
                     orientation = WindowOrientation.WEST,
                     occupantCount = 2,
-                    ductBalancingNote = "Run dedicated 8\" flex branch + high-sidewall return to offset knee-wall solar gain.",
+                    ductBalancingNote = "Run dedicated 8\" flex branch + high-sidewall return " +
+                        "to offset knee-wall solar gain.",
                 ),
                 ExtractedRoomSpec(
                     name = "Corner Study",
@@ -173,7 +175,8 @@ class AiBlueprintAnalyzer(private val context: Context) {
                     windowShgc = 0.30,
                     orientation = WindowOrientation.SOUTH,
                     occupantCount = 1,
-                    ductBalancingNote = "Size 6\" branch at <= 550 FPM for quiet office acoustics; include transfer grille.",
+                    ductBalancingNote = "Size 6\" branch at <= 550 FPM for quiet office acoustics; " +
+                        "include transfer grille.",
                 ),
                 ExtractedRoomSpec(
                     name = "Sunroom Addition",
@@ -186,7 +189,8 @@ class AiBlueprintAnalyzer(private val context: Context) {
                     windowShgc = 0.26,
                     orientation = WindowOrientation.WEST,
                     occupantCount = 2,
-                    ductBalancingNote = "Split into 2 floor perimeter registers (7\" trunk tap) to wash low-SHGC glazing.",
+                    ductBalancingNote = "Split into 2 floor perimeter registers (7\" trunk tap) " +
+                        "to wash low-SHGC glazing.",
                 ),
             ),
         )

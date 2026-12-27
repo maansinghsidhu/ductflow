@@ -93,9 +93,10 @@ object ScheduleCodec {
         val sb = StringBuilder()
         sb.appendLine("DUCTFLOW SHEET-METAL & LOAD SCHEDULE")
         sb.appendLine("Project: ${summary.project.name}")
+        val tons = String.format(Locale.US, "%.2f", summary.designTons)
         sb.appendLine(
             "Design: ${summary.project.climateZone.label} | " +
-                "Cooling ${summary.totalCoolingBtu} BTU/h (${String.format(Locale.US, "%.2f", summary.designTons)} T) | " +
+                "Cooling ${summary.totalCoolingBtu} BTU/h ($tons T) | " +
                 "Heating ${summary.totalHeatingBtu} BTU/h",
         )
         sb.appendLine(
@@ -112,11 +113,12 @@ object ScheduleCodec {
         )
         sb.appendLine("----------------------------------------")
         for (row in summary.roomResults) {
+            val branchDesc = "${row.branchDuct.standardRoundDiameterIn}\" Rd " +
+                "(${row.branchDuct.velocityFpm} FPM ${row.branchDuct.velocityZone.label})"
             sb.appendLine(
                 "${row.room.name}: ${row.supplyCfm} CFM | " +
                     "${row.registerCount} reg @ ${row.cfmPerRegister} CFM | " +
-                    "Branch ${row.branchDuct.standardRoundDiameterIn}\" Rd (${row.branchDuct.velocityFpm} FPM ${row.branchDuct.velocityZone.label}) | " +
-                    "Cool ${row.totalCoolingBtu} / Heat ${row.heatingBtu} BTU",
+                    "Branch $branchDesc | Cool ${row.totalCoolingBtu} / Heat ${row.heatingBtu} BTU",
             )
         }
         return sb.toString().trimEnd()

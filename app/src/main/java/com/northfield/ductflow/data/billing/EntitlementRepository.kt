@@ -164,7 +164,8 @@ class PlayBillingEntitlementRepository(
         if (!billingClient.isReady || details == null) {
             _state.update {
                 it.copy(
-                    statusMessage = "Google Play store catalog unavailable offline. Use Debug Pro Preview in Settings to test Pro features.",
+                    statusMessage = "Google Play store catalog unavailable offline. " +
+                        "Use Debug Pro Preview in Settings to test Pro features.",
                 )
             }
             connectIfNeeded()

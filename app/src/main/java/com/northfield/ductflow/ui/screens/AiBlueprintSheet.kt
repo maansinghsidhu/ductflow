@@ -69,7 +69,8 @@ fun AiBlueprintSheet(
                 style = MaterialTheme.typography.titleLarge,
             )
             Text(
-                text = "Uses Firebase AI Logic (gemini-2.5-flash) via zero-permission Android Photo Picker to extract room areas, glass SHGC, R-values, and balancing tips.",
+                text = "Uses Firebase AI Logic (gemini-2.5-flash) via zero-permission Android Photo Picker " +
+                    "to extract room areas, glass SHGC, R-values, and balancing tips.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -162,7 +163,9 @@ fun AiBlueprintSheet(
                                 )
                             }
                             Text(
-                                text = "Wall R-${room.wallRValue.toInt()} · Clg R-${room.ceilingRValue.toInt()} · Glass ${room.windowAreaSqFt.toInt()} sf (SHGC ${room.windowShgc})",
+                                text = "Wall R-${room.wallRValue.toInt()} · " +
+                                    "Clg R-${room.ceilingRValue.toInt()} · " +
+                                    "Glass ${room.windowAreaSqFt.toInt()} sf (SHGC ${room.windowShgc})",
                                 style = monoTelemetryStyle(11f, FontWeight.Normal),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
