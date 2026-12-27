@@ -33,38 +33,35 @@ android {
 
     val envStorePath = System.getenv("PLAY_KEYSTORE_PATH")
     val keystorePropsFile = rootProject.file("keystore.properties")
-    val releaseSigningProps = if (!envStorePath.isNullOrBlank() && file(envStorePath).exists()) {
-        listOf(
-            file(envStorePath),
-            System.getenv("PLAY_KEYSTORE_PASSWORD") ?: "",
-            System.getenv("PLAY_KEY_ALIAS") ?: "",
-            System.getenv("PLAY_KEY_PASSWORD") ?: "",
-        )
+    var releaseStoreFile: java.io.File? = null
+    var releaseStorePassword = ""
+    var releaseKeyAlias = ""
+    var releaseKeyPassword = ""
+
+    if (!envStorePath.isNullOrBlank() && file(envStorePath).exists()) {
+        releaseStoreFile = file(envStorePath)
+        releaseStorePassword = System.getenv("PLAY_KEYSTORE_PASSWORD") ?: ""
+        releaseKeyAlias = System.getenv("PLAY_KEY_ALIAS") ?: ""
+        releaseKeyPassword = System.getenv("PLAY_KEY_PASSWORD") ?: ""
     } else if (keystorePropsFile.exists()) {
         val props = Properties()
         keystorePropsFile.inputStream().use { props.load(it) }
         val storePath = props.getProperty("storeFile")
         if (!storePath.isNullOrBlank() && rootProject.file(storePath).exists()) {
-            listOf(
-                rootProject.file(storePath),
-                props.getProperty("storePassword") ?: "",
-                props.getProperty("keyAlias") ?: "",
-                props.getProperty("keyPassword") ?: "",
-            )
-        } else {
-            null
+            releaseStoreFile = rootProject.file(storePath)
+            releaseStorePassword = props.getProperty("storePassword") ?: ""
+            releaseKeyAlias = props.getProperty("keyAlias") ?: ""
+            releaseKeyPassword = props.getProperty("keyPassword") ?: ""
         }
-    } else {
-        null
     }
 
     signingConfigs {
-        if (releaseSigningProps != null) {
+        if (releaseStoreFile != null) {
             create("release") {
-                storeFile = releaseSigningProps[0] as java.io.File
-                storePassword = releaseSigningProps[1] as String
-                keyAlias = releaseSigningProps[2] as String
-                keyPassword = releaseSigningProps[3] as String
+                storeFile = releaseStoreFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
             }
         }
     }

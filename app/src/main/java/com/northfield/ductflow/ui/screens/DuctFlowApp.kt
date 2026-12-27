@@ -12,8 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ListAlt
 import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.ListAlt
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -303,7 +303,7 @@ private fun StudioBottomBar(
         NavigationBarItem(
             selected = activeMode == StudioMode.SCHEDULE,
             onClick = { onSelectMode(StudioMode.SCHEDULE) },
-            icon = { Icon(Icons.Outlined.ListAlt, contentDescription = null) },
+            icon = { Icon(Icons.AutoMirrored.Outlined.ListAlt, contentDescription = null) },
             label = { Text(stringResource(R.string.studio_mode_schedule)) },
             modifier = Modifier.testTag("mode_schedule"),
         )
@@ -333,7 +333,7 @@ private fun StudioSideRail(
         NavigationRailItem(
             selected = activeMode == StudioMode.SCHEDULE,
             onClick = { onSelectMode(StudioMode.SCHEDULE) },
-            icon = { Icon(Icons.Outlined.ListAlt, contentDescription = null) },
+            icon = { Icon(Icons.AutoMirrored.Outlined.ListAlt, contentDescription = null) },
             label = { Text(stringResource(R.string.studio_mode_schedule)) },
             modifier = Modifier.testTag("mode_schedule"),
         )

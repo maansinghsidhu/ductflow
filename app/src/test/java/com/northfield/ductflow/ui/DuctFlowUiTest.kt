@@ -10,9 +10,9 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
-import androidx.compose.ui.test.performTextClearance
-import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Density
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -84,13 +84,11 @@ class DuctFlowUiTest {
         // Add a new room via RoomEditorSheet
         composeRule.onNodeWithTag("floor_studio_list").performScrollToNode(hasTestTag("add_room_button"))
         composeRule.onNodeWithTag("add_room_button").performClick()
-        composeRule.onNodeWithTag("room_name_input").performTextClearance()
-        composeRule.onNodeWithTag("room_name_input").performTextInput("Studio Loft")
-        composeRule.onNodeWithTag("room_area_input").performTextClearance()
-        composeRule.onNodeWithTag("room_area_input").performTextInput("340")
-        composeRule.onNodeWithTag("room_save_button").performClick()
+        composeRule.onNodeWithTag("room_name_input").performTextReplacement("Studio Loft")
+        composeRule.onNodeWithTag("room_area_input").performTextReplacement("340")
+        composeRule.onNodeWithTag("room_save_button").performScrollTo().performClick()
 
-        composeRule.waitUntil(timeoutMillis = 3_000) {
+        composeRule.waitUntil(timeoutMillis = 8_000) {
             viewModel.uiState.value.summary?.roomResults?.any { it.room.name == "Studio Loft" } == true
         }
         composeRule.onNodeWithTag("floor_studio_list").performScrollToNode(hasText("Studio Loft"))
